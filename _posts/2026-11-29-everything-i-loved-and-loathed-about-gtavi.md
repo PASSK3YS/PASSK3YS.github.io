@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Everything I Loved and Loathed About GTA VI"
-description:
+description: My thoughts about GTA VI after 130 hours of playtime
 image: "https://files.horizon.pics/c176815c-fa68-4611-8612-adedeef652d7?a=480&region=eu-central&mime1=image&mime2=jpeg"
 permalink: /blog/everything-i-loved-and-loathed-about-gtavi
 ---
