@@ -6,6 +6,8 @@ image: "https://files.horizon.pics/7d645512-e92b-4daf-b130-2632de11bd47?a=480&re
 permalink: /blog/awesome-things-you-can-do-with-an-old-usb-drive/
 ---
 
+![USB](https://files.horizon.pics/7d645512-e92b-4daf-b130-2632de11bd47?a=480&region=eu-central&mime1=image&mime2=jpeg)
+
 Years ago, USB flash drives were amazing for storing and transferring files like music and movies with friends and family. All you had to do was hand over the USB flash drive and plug it into a computer. Today, USB flash drives have more or less become obsolete as cloud storage and transfer solutions like Google Drive, Dropbox & iCloud make it easier than ever to send larger files – eliminating the need of carrying a flash drive. As a result, most USB devices people own are stored in a random drawer somewhere, collecting a whole lot of dust.
 
 Well, it’s time to undust those old USB flash dives you’ve got stored away somewhere, as there are some cool things you can do with them that still make them super handy today.
