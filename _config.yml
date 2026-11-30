@@ -5,9 +5,6 @@ url: "https://kieran.colfer.net"
 markdown: kramdown
 permalink: /blog/:title/
 
-plugins:
-  - jekyll-github-metadata
-
 collections:
   docs:
     output: true
