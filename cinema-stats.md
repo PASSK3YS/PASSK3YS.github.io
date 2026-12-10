@@ -5,69 +5,45 @@ permalink: /cinema-stats/
 ---
 
 <style>
-.cs-back {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    letter-spacing: 0.5px;
-    margin-bottom: 18px;
-    transition: color 0.2s ease;
-}
-.cs-back:hover { color: var(--accent); text-shadow: none; }
-
-.cs-prompt-line { display: none; }
-.term-cursor { display: none; }
+.cs-prompt-line { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; }
+.cs-prompt { color: var(--accent); white-space: nowrap; }
+.cs-command-name { color: var(--accent); }
+.cs-cmd { color: var(--text); }
 
 .cs-panels { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 26px; }
 
 .cs-panel {
-    background: var(--nav-bg, transparent);
+    background: var(--nav-bg);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 20px 22px;
-    transition: border-color 0.2s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .cs-panel:hover {
-    transform: none;
+    transform: translateY(-3px);
     border-color: var(--accent);
-    box-shadow: none;
+    box-shadow: 0 0 20px -6px var(--accent-glow);
 }
 
-/* panel headings become the micro-label pattern */
 .cs-panel-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 0 16px 0;
+    display: flex; gap: 10px; align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    margin: 0 0 14px 0;
 }
-.cs-panel-head .prompt { display: none; }
+.cs-panel-head .prompt { color: var(--accent); white-space: nowrap; font-size: 0.95rem; font-weight: 700; }
 .cs-panel-head h2 {
     margin: 0;
-    font-family: 'Atkinson Hyperlegible Next', sans-serif;
-    font-size: 0.74rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-faint, var(--text-muted));
-    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
 }
-.cs-panel-head h2::after {
-    content: '';
-    display: block;
-    width: 100%;
-    height: 1px;
-    background: var(--border);
-    margin-left: 12px;
-}
-/* widen the fake rule via flex trickery */
-.cs-panel-head { position: relative; }
-.cs-panel-head h2 { position: relative; }
 
 .cs-hero {
     display: flex;
-    gap: 40px;
+    gap: 26px;
     flex-wrap: wrap;
 }
 .cs-stat { min-width: 110px; }
@@ -80,15 +56,15 @@ permalink: /cinema-stats/
     margin-bottom: 4px;
 }
 .cs-stat .stat-value {
-    font-family: 'Atkinson Hyperlegible Next', sans-serif;
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.6rem;
+    font-weight: 700;
     color: var(--text);
     line-height: 1.1;
 }
 .cs-stat .stat-sub {
-    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
     color: var(--text-muted);
     margin-top: 2px;
 }
@@ -99,10 +75,11 @@ permalink: /cinema-stats/
     grid-template-columns: 52px 1fr 96px;
     gap: 10px;
     align-items: center;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
     padding: 6px 0;
 }
-.cs-bar-year { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.cs-bar-year { color: var(--text-muted); font-weight: 700; }
 .cs-bar-track {
     background: var(--bg-solid);
     border: 1px solid var(--border);
@@ -113,10 +90,10 @@ permalink: /cinema-stats/
 .cs-bar-fill {
     height: 100%;
     background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
     border-radius: 2px;
-    box-shadow: none;
 }
-.cs-bar-metric { color: var(--text); white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
+.cs-bar-metric { color: var(--text); white-space: nowrap; }
 .cs-bar-metric .dim { color: var(--text-muted); }
 
 .cs-list { list-style: none; padding: 0; margin: 0; }
@@ -124,27 +101,47 @@ permalink: /cinema-stats/
     display: flex;
     gap: 8px;
     align-items: baseline;
-    padding: 8px 0;
-    font-size: 0.95rem;
+    padding: 5px 0;
+    font-size: 0.85rem;
     color: var(--text);
-    border-bottom: 1px solid var(--border);
-    font-family: 'Atkinson Hyperlegible Next', sans-serif;
 }
-.cs-list li:last-child { border-bottom: none; }
-.cs-list li::before { content: none; }
-.cs-list .rank { color: var(--text-faint, var(--text-muted)); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; min-width: 2.4em; }
+.cs-list li::before {
+    content: ">>";
+    color: var(--accent);
+    opacity: 0.6;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8em;
+}
+.cs-list .rank { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; min-width: 2.4em; }
 
+.cs-mono { font-family: 'JetBrains Mono', monospace; }
 .cs-dim { color: var(--text-muted); }
 
+.cs-back {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.cs-back:hover { color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
+
+.term-cursor {
+    display: inline-block;
+    width: 0.55em; height: 1.05em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: cs-blink 1s step-end infinite;
+}
+@keyframes cs-blink { 50% { opacity: 0; } }
 .tline { opacity: 0; animation: cs-in 0.4s ease forwards; }
 @keyframes cs-in { to { opacity: 1; } }
-
-@media (prefers-reduced-motion: reduce) {
-    .tline { opacity: 1 !important; animation: none !important; }
-}
 </style>
 
-<div class="tline">
+<div class="cs-mono tline">
 <a href="/cinema-watchlist/2026/" class="cs-back">&larr; cd /cinema/</a>
 
 <div class="cs-prompt-line">
@@ -176,7 +173,7 @@ permalink: /cinema-stats/
 
 {% comment %}================== hero stats =================={% endcomment %}
 <div class="cs-panel tline">
-    <div class="cs-panel-head"><span class="prompt">$</span><h2>Cinema &mdash; Summary</h2></div>
+    <div class="cs-panel-head"><span class="prompt">$</span><h2>cinema --summary</h2></div>
     <div class="cs-hero">
         <div class="cs-stat">
             <div class="stat-label">Films rated</div>
@@ -196,7 +193,7 @@ permalink: /cinema-stats/
      automatically. Bar width = avg rating × 10 (so 10/10 = 100%).
      ====================================================={% endcomment %}
 <div class="cs-panel tline">
-    <div class="cs-panel-head"><span class="prompt">$</span><h2>By Year</h2></div>
+    <div class="cs-panel-head"><span class="prompt">$</span><h2>cinema-stats --by-year</h2></div>
 
     {% assign years = all_movies | map: "year" | uniq | sort %}
     {% for yr in years reversed %}
@@ -221,7 +218,7 @@ permalink: /cinema-stats/
 
 {% comment %}================== top-rated =================={% endcomment %}
 <div class="cs-panel tline">
-    <div class="cs-panel-head"><span class="prompt">$</span><h2>Top Rated</h2></div>
+    <div class="cs-panel-head"><span class="prompt">$</span><h2>cinema-stats --top-rated</h2></div>
     <ul class="cs-list">
         {% assign rank = 0 %}
         {% for m in all_movies %}
@@ -234,5 +231,9 @@ permalink: /cinema-stats/
     </ul>
 </div>
 
+</div>
+
+<div class="cs-mono tline" style="margin-top: 22px;">
+    <span class="cs-prompt">$</span><span class="term-cursor"></span>
 </div>
 </div>

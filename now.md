@@ -6,58 +6,75 @@ last_updated: 2026-11-27
 ---
 
 <style>
-.now-shell { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+.now-shell { font-family: 'JetBrains Mono', monospace; }
 
-.now-cmd { display: none; }
+.now-cmd {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin: 0 0 6px 0;
+    flex-wrap: wrap;
+}
+.now-cmd .prompt { color: var(--accent); white-space: nowrap; }
+.now-cmd .cmd { color: var(--text); }
+.now-cmd .command-name { color: var(--accent); }
 
 .now-intro {
+    font-family: 'SUSE', sans-serif;
     color: var(--text-muted);
-    font-size: 1.02rem;
-    line-height: 1.7;
+    font-size: 0.95rem;
     margin: 0 0 30px 0;
 }
 
-.now-section { margin-top: 40px; position: relative; }
-.now-section + .now-section { margin-top: 32px; }
+.now-section {
+    margin-top: 26px;
+}
 
-/* section label with hairline rule, matching the homepage rhythm */
 .now-section .sec-head {
-    font-size: 0.74rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-faint, var(--text-muted));
-    margin: 0 0 16px 0;
-    display: flex; align-items: center; gap: 12px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    opacity: 0.75;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    transition: opacity 0.25s ease;
 }
-.now-section .sec-head::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-}
+.now-section:hover .sec-head { opacity: 1; }
 
 .now-list {
     list-style: none;
     padding: 0;
     margin: 0;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
 }
 
 .now-list li {
-    padding: 13px 18px;
-    line-height: 1.5;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 5px 0;
+    opacity: 0.9;
+    line-height: 1.4;
+    font-family: 'SUSE', sans-serif;
     font-size: 0.95rem;
-    color: var(--text-muted);
-    border-bottom: 1px solid var(--border);
-    background: var(--nav-bg, transparent);
-    transition: background 0.15s ease;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    width: fit-content;
+    max-width: 100%;
 }
-.now-list li:last-child { border-bottom: none; }
-.now-list li:hover { background: rgba(128, 128, 160, 0.05); }
-.now-list li strong { color: var(--text); font-weight: 700; }
+.now-list li:hover { transform: translateX(8px); }
+
+.now-list li::before {
+    content: ">>";
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 0.9em;
+    opacity: 0.75;
+    transition: opacity 0.25s ease;
+}
+.now-list li:hover::before { opacity: 1; }
+
+.now-list li strong { color: var(--text); }
 
 .now-meta {
     text-align: right;
@@ -69,14 +86,14 @@ last_updated: 2026-11-27
     text-transform: uppercase;
 }
 
-.term-cursor { display: none; }
-
-.tline { opacity: 0; animation: now-rise 0.4s ease forwards; }
-@keyframes now-rise { to { opacity: 1; } }
-
-@media (prefers-reduced-motion: reduce) {
-    .tline { opacity: 1 !important; animation: none !important; }
+.term-cursor {
+    display: inline-block;
+    width: 0.55em; height: 1.05em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: now-blink 1s step-end infinite;
 }
+@keyframes now-blink { 50% { opacity: 0; } }
 </style>
 
 <div class="page-content now-shell">
@@ -85,32 +102,37 @@ last_updated: 2026-11-27
     </div>
     <p class="now-intro">A snapshot of what is currently occupying my time and attention.</p>
 
-    <div class="now-section tline">
-        <h3 class="sec-head">working on</h3>
+    <div class="now-section">
+        <h3 class="sec-head">&gt;_ working on</h3>
         <ul class="now-list">
             <li><strong>Editing my website</strong></li>
         </ul>
     </div>
 
-    <div class="now-section tline">
-        <h3 class="sec-head">playing</h3>
+    <div class="now-section">
+        <h3 class="sec-head">&gt;_ playing</h3>
         <ul class="now-list">
             <li><strong>Grand Theft Auto VI</strong></li>
         </ul>
     </div>
 
-    <div class="now-section tline">
-        <h3 class="sec-head">watching</h3>
+    <div class="now-section">
+        <h3 class="sec-head">&gt;_ watching</h3>
         <ul class="now-list">
             <li><strong>A Knight of the Seven Kingdoms </strong> on HBO Max</li>
         </ul>
     </div>
 
-    <div class="now-section tline">
-        <h3 class="sec-head">listening to</h3>
+    <div class="now-section">
+        <h3 class="sec-head">&gt;_ listening to</h3>
         <ul class="now-list">
             <li><strong>Any Batmobile song</strong></li>
         </ul>
+    </div>
+
+    <div style="display: flex; gap: 10px; align-items: baseline; margin-top: 34px;">
+        <span style="color: var(--accent); font-family: 'JetBrains Mono', monospace;">$</span>
+        <span class="term-cursor"></span>
     </div>
 
     <div class="now-meta">
