@@ -49,56 +49,55 @@ permalink: /contact/
 </div>
 
 <style>
-    /* Contact page — terminal styling (shared with homepage) */
-    .prompt-line { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
-    .prompt { color: var(--accent); white-space: nowrap; }
-    .cmd { color: var(--text); font-family: 'JetBrains Mono', monospace; }
-    .command-name { color: var(--accent); }
+    /* Contact page — glass styling (shares homepage row styles from glass.css,
+       adds only the page-specific bits here) */
+    .prompt-line { display: none; }
 
-    .dim { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .section-cmd { margin-top: 40px; position: relative; }
+    .section-cmd:first-of-type { margin-top: 0; }
+
+    /* hairline rule above each section, mirroring the homepage */
+    .section-cmd + .section-cmd::before {
+        content: '';
+        display: block;
+        height: 1px;
+        background: var(--border);
+        margin-bottom: 18px;
+    }
+
+    .dim { color: var(--text-muted); font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+
+    .command-name { color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    .cmd { font-family: 'JetBrains Mono', monospace; }
+    .prompt { font-family: 'JetBrains Mono', monospace; }
 
     .tr .tr-v a {
         color: var(--accent);
         text-decoration: none;
-        border-bottom: 1px dashed var(--accent);
-        transition: border-color 0.2s ease, text-shadow 0.2s ease;
+        border-bottom: none;
     }
     .tr .tr-v a:hover {
-        border-bottom-style: solid;
-        text-shadow: 0 0 14px var(--accent-glow);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-shadow: none;
     }
 
-    .term-cursor {
-        display: inline-block;
-        width: 0.55em; height: 1.05em;
-        background: var(--accent);
-        vertical-align: text-bottom;
-        animation: term-blink 1s step-end infinite;
-    }
-    @keyframes term-blink { 50% { opacity: 0; } }
+    .term-cursor { display: none; }
 
-    .tr {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        padding: 5px 0;
-        width: fit-content;
-        max-width: 100%;
-        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .tr:hover { transform: translateX(8px); }
-    .tr .tr-k { color: var(--accent); opacity: 0.75; transition: color 0.25s ease, opacity 0.25s ease; font-family: 'JetBrains Mono', monospace; }
-    .tr:hover .tr-k { opacity: 1; }
-    .tr .tr-v { color: var(--text); font-family: 'JetBrains Mono', monospace; }
-
+    /* Rows reuse the shared .tr grid look via glass.css; tighten notes */
     .tr-note {
-        font-size: 0.8rem;
-        margin: 2px 0 0 0;
+        font-size: 0.82rem;
+        margin: 10px 0 0 0;
         line-height: 1.5;
         width: fit-content;
         max-width: 100%;
+        color: var(--text-faint, var(--text-muted));
     }
 
     .tline { opacity: 0; animation: contact-type-in 0.4s ease forwards; }
     @keyframes contact-type-in { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tline { opacity: 1 !important; animation: none !important; }
+    }
 </style>
