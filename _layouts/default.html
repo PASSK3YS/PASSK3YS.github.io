@@ -42,11 +42,12 @@
     {% else %}
         <meta name="twitter:card" content="summary">
     {% endif %}
-    
+
     <meta property="og:url" content="https://kieran.colfer.net{{ page.url }}">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/glass.css">
 
     <style>
         @font-face {
@@ -111,73 +112,66 @@
         }
 
         /* ============================================================
-           Terminal window shell — wraps every page
+           Layout shell — wraps every page (glass theme)
            ============================================================ */
 
         body > .term-window {
-            max-width: 880px;
-            margin: 0 auto;
-            padding-top: 2.5rem;
-            background: var(--nav-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.06);
-            overflow: hidden;
-        }
-
-        [data-theme="dark"] body > .term-window {
-            background: rgba(16, 16, 22, 0.94);
-            border: 1px solid rgba(139, 124, 255, 0.25);
-            box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(139, 124, 255, 0.08), 0 0 60px -20px rgba(139, 124, 255, 0.25);
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: visible;
         }
 
         .term-strip {
+            position: sticky; top: 0; z-index: 100;
             display: flex;
             align-items: center;
             gap: 14px;
-            padding: 10px 16px;
+            padding: 0 24px;
+            height: 56px;
+            background: var(--glass, rgba(11, 11, 18, 0.72));
+            backdrop-filter: blur(16px) saturate(1.2);
+            -webkit-backdrop-filter: blur(16px) saturate(1.2);
             border-bottom: 1px solid var(--border);
-            background: rgba(139, 124, 255, 0.06);
         }
 
-        .term-dots { display: flex; gap: 8px; flex-shrink: 0; }
-        .term-dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-        .term-dots i:nth-child(1) { background: #ff5f57; }
-        .term-dots i:nth-child(2) { background: #febc2e; }
-        .term-dots i:nth-child(3) { background: #28c840; }
+        .term-dots { display: none; }
 
         .term-tabs {
             display: flex;
-            gap: 6px;
-            margin-left: 6px;
-            flex-wrap: wrap;
+            gap: 2px;
+            margin-left: 0;
+            flex-wrap: nowrap;
+            overflow-x: auto;
         }
         .term-tabs a {
-            font-family: 'JetBrains Mono', monospace !important;
-            font-size: 0.74rem;
-            letter-spacing: 1px;
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+            font-size: 0.88rem;
+            letter-spacing: normal;
             color: var(--text-muted);
             text-decoration: none;
-            padding: 5px 12px;
-            border-radius: 6px 6px 0 0;
-            border: 1px solid transparent;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
             border-bottom: none;
             position: relative;
-            top: 1px;
-            transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            top: 0;
+            white-space: nowrap;
+            transition: color 0.15s ease;
         }
         .term-tabs a:hover {
             color: var(--text);
-            background: rgba(139, 124, 255, 0.10);
-            border-color: var(--border);
+            background: rgba(128, 128, 160, 0.10);
         }
         .term-tabs a.active {
-            color: var(--accent);
-            background: var(--nav-bg);
-            border-color: var(--border);
-            border-bottom-color: transparent;
+            color: var(--text);
+            background: rgba(128, 128, 160, 0.14);
+            border-color: transparent;
+            border-bottom: none;
         }
 
         .term-theme-toggle {
@@ -192,65 +186,64 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: all 0.2s ease, transform 0.2s ease;
+            transition: all 0.2s ease;
         }
         .term-theme-toggle:hover {
             background: var(--accent-glow);
             border-color: var(--accent);
             color: var(--accent);
-            transform: translateY(-1px);
         }
 
         .term-body {
-            padding: 26px 28px 34px;
+            padding: 0;
             line-height: 1.75;
-            font-size: 0.92rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+            max-width: 720px;
+            margin: 0 auto;
         }
+
+        .term-body main { padding: 72px 24px 48px; }
 
         .term-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            padding: 10px 16px;
+            padding: 24px 24px 60px;
+            max-width: 720px;
+            margin: 40px auto 0;
             border-top: 1px solid var(--border);
-            background: rgba(139, 124, 255, 0.06);
+            background: transparent;
         }
         .term-copyright {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            letter-spacing: 1px;
+            font-size: 0.8rem;
+            color: var(--text-faint, var(--text-muted));
         }
         .term-privacy-link {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             text-decoration: none;
-            letter-spacing: 1px;
-            transition: color 0.2s ease, text-shadow 0.2s ease;
+            transition: color 0.2s ease;
             margin-left: auto;
             margin-right: 18px;
         }
         .term-privacy-link:hover {
             color: var(--accent);
-            text-shadow: 0 0 12px var(--accent-glow);
         }
         .term-version-link {
             display: inline-flex;
             align-items: center;
             gap: 5px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             text-decoration: none !important;
             letter-spacing: 1px;
-            transition: color 0.2s ease, text-shadow 0.2s ease;
+            transition: color 0.2s ease;
         }
         .term-version-link:hover {
             color: var(--accent);
-            text-shadow: 0 0 12px var(--accent-glow);
         }
 
         /* Content helpers shared with homepage */
@@ -269,198 +262,29 @@
         }
 
         @media (max-width: 640px) {
-            body > .term-window { margin: 0 10px; }
-            .term-body { padding: 20px 16px 28px; font-size: 0.84rem; }
-            .term-footer { flex-direction: column; gap: 6px; }
-            .term-privacy-link { margin: 0; }
+            .term-strip { padding: 0 16px; }
+            .term-body main { padding: 48px 24px; }
         }
 
         /* ============================================================
-           Floating "now playing" player — terminal styling
+           Scroll to top
            ============================================================ */
-
-        .floating-player-wrapper {
-            position: fixed; bottom: 90px; left: 30px; width: 300px;
-            background: rgba(16, 16, 22, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(139, 124, 255, 0.35);
-            border-radius: 6px; z-index: 1000;
-            box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.8), 0 0 40px -18px rgba(139, 124, 255, 0.4);
-            transform: translateY(20px); opacity: 0; visibility: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        [data-theme="light"] .floating-player-wrapper {
-            background: var(--nav-bg, #ffffff);
-            border: 1px solid var(--border, #d5d0f0);
-            box-shadow: 0 12px 30px -12px rgba(109, 74, 255, 0.25);
-        }
-
-        .floating-player-wrapper.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
-        .floating-player-wrapper.ytm-active { display: block; }
-        .ytm-maximized-content { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-        .ytm-link-wrapper { display: flex; flex-direction: row; align-items: center; text-decoration: none !important; gap: 14px; }
-        .ytm-art {
-            width: 60px; height: 60px; object-fit: cover; border-radius: 4px;
-            border: 1px solid rgba(139, 124, 255, 0.35);
-            padding: 2px; background: rgba(139, 124, 255, 0.10);
-            box-sizing: border-box;
-        }
-        .ytm-info { display: flex; flex-direction: column; overflow: hidden; width: 100%; }
-        .ytm-status {
-            font-family: 'JetBrains Mono', monospace !important;
-            font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent); margin-bottom: 4px; display: flex; align-items: center;
-        }
-
-        .ytm-title-container { overflow: hidden; width: 100%; position: relative; white-space: nowrap; }
-        .ytm-title {
-            font-family: 'JetBrains Mono', monospace !important;
-            font-weight: 700; font-size: 0.88rem;
-            color: #eceafc;
-            display: inline-block;
-        }
-        [data-theme="light"] .ytm-title { color: #2b2640; }
-        .scrolling-title { padding-left: 100%; animation: scroll-text 10s linear infinite; }
-        @keyframes scroll-text { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
-
-        .ytm-artist {
-            font-family: 'JetBrains Mono', monospace !important;
-            font-size: 0.76rem; color: #9a93c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        [data-theme="light"] .ytm-artist { color: #6a6488; }
-
-        .ytm-link-wrapper:hover .ytm-title { text-shadow: 0 0 14px rgba(139, 124, 255, 0.8); }
-
-        .playing-indicator { display: inline-flex; align-items: flex-end; gap: 3px; height: 10px; margin-left: 8px; }
-        .playing-indicator .bar { width: 3px; background-color: var(--accent); animation: eq-bounce 1s infinite ease-in-out; transform-origin: bottom; }
-        .playing-indicator .bar:nth-child(1) { height: 8px; animation-delay: 0s; }
-        .playing-indicator .bar:nth-child(2) { height: 11px; animation-delay: 0.2s; }
-        .playing-indicator .bar:nth-child(3) { height: 7px; animation-delay: 0.4s; }
-        @keyframes eq-bounce { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
-
-        .floating-music-btn {
-            position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px;
-            background: rgba(16, 16, 22, 0.96); backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            color: var(--accent);
-            border: 1px solid rgba(139, 124, 255, 0.35);
-            border-radius: 6px; cursor: pointer; display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7), 0 0 30px -14px rgba(139, 124, 255, 0.4); z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        [data-theme="light"] .floating-music-btn {
-            background: var(--nav-bg, #ffffff);
-            border: 1px solid var(--border, #d5d0f0);
-            box-shadow: 0 8px 20px -8px rgba(109, 74, 255, 0.25);
-        }
-
-        .floating-music-btn:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-            box-shadow: 0 0 24px -8px rgba(139, 124, 255, 0.55);
-        }
 
         .scroll-to-top {
             position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px;
-            background: rgba(16, 16, 22, 0.96); backdrop-filter: blur(12px);
+            background: var(--glass, rgba(16, 16, 22, 0.96));
+            backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             color: var(--accent);
-            border: 1px solid rgba(139, 124, 255, 0.35);
-            border-radius: 6px; cursor: pointer; display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7), 0 0 30px -14px rgba(139, 124, 255, 0.4); z-index: 1000;
+            border: 1px solid var(--border);
+            border-radius: 12px; cursor: pointer; display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.5), 0 0 30px -14px var(--accent-glow);
+            z-index: 1000;
             opacity: 0; visibility: hidden; transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        [data-theme="light"] .scroll-to-top {
-            background: var(--nav-bg, #ffffff);
-            border: 1px solid var(--border, #d5d0f0);
-            box-shadow: 0 8px 20px -8px rgba(109, 74, 255, 0.25);
         }
 
         .scroll-to-top.visible { opacity: 1; visibility: visible; }
         .scroll-to-top:hover { transform: translateY(-4px); border-color: var(--accent); }
-
-        /* ============================================================
-           Christmas theme — data-theme="christmas"
-           Deep pine background, holly-berry accent, snow-white text,
-           warm gold secondary. Variables restyle nearly everything via
-           var() indirection; surfaces with hardcoded purple get
-           explicit overrides below.
-           ============================================================ */
-
-        [data-theme="christmas"] {
-            color-scheme: dark;
-            --bg: linear-gradient(135deg, #07130d 0%, #020604 100%);
-            --bg-solid: #0a1812;
-            --text: #f2f7f4;
-            --text-muted: #9fb8a8;
-            --accent: #e2445c;
-            --accent-hover: #ff6b7d;
-            --accent-glow: rgba(226, 68, 92, 0.25);
-            --nav-bg: rgba(10, 24, 18, 0.7);
-            --border: rgba(255, 255, 255, 0.12);
-            --sh-comment: #6b8a7a;
-            --sh-keyword: #8ee6b8;
-            --sh-string: #ffd166;
-            --sh-class: #ffad5b;
-            --sh-function: #7cc4ff;
-            --sh-variable: #ff8fa3;
-            --sh-number: #ffd166;
-            --sh-operator: #5fd4b0;
-        }
-
-        [data-theme="christmas"] body {
-            background: var(--bg);
-            background-attachment: fixed;
-        }
-
-        [data-theme="christmas"] body > .term-window {
-            background: rgba(8, 20, 14, 0.94);
-            border: 1px solid rgba(226, 68, 92, 0.30);
-            box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(226, 68, 92, 0.08), 0 0 60px -20px rgba(226, 68, 92, 0.28);
-        }
-
-        [data-theme="christmas"] .term-strip {
-            background: rgba(226, 68, 92, 0.06);
-            border-bottom-color: rgba(226, 68, 92, 0.25);
-        }
-        [data-theme="christmas"] .term-dots i:nth-child(1) { background: #e2445c; }
-        [data-theme="christmas"] .term-dots i:nth-child(2) { background: #ffd166; }
-        [data-theme="christmas"] .term-dots i:nth-child(3) { background: #2fbf71; }
-
-        [data-theme="christmas"] .term-tabs a:hover {
-            background: rgba(226, 68, 92, 0.10);
-        }
-
-        [data-theme="christmas"] .term-footer {
-            background: rgba(226, 68, 92, 0.06);
-            border-top-color: rgba(226, 68, 92, 0.25);
-        }
-
-        [data-theme="christmas"] .floating-player-wrapper {
-            background: rgba(8, 20, 14, 0.96);
-            border-color: rgba(226, 68, 92, 0.35);
-            box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.85), 0 0 40px -18px rgba(226, 68, 92, 0.4);
-        }
-        [data-theme="christmas"] .ytm-title { color: #f2f7f4; }
-        [data-theme="christmas"] .ytm-artist { color: #9fb8a8; }
-        [data-theme="christmas"] .ytm-art { border-color: rgba(226, 68, 92, 0.35); background: rgba(226, 68, 92, 0.10); }
-        [data-theme="christmas"] .ytm-link-wrapper:hover .ytm-title { text-shadow: 0 0 14px rgba(226, 68, 92, 0.8); }
-
-        [data-theme="christmas"] .floating-music-btn {
-            background: rgba(8, 20, 14, 0.96);
-            border-color: rgba(226, 68, 92, 0.35);
-            box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7), 0 0 30px -14px rgba(226, 68, 92, 0.4);
-        }
-        [data-theme="christmas"] .scroll-to-top {
-            background: rgba(8, 20, 14, 0.96);
-            border-color: rgba(226, 68, 92, 0.35);
-            box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7), 0 0 30px -14px rgba(226, 68, 92, 0.4);
-        }
     </style>
 
     <link rel="alternate" type="application/feed+json" title="{{ site.title }} - Blog" href="{{ '/feed.json' | prepend: site.baseurl | prepend: site.url }}" />
@@ -479,7 +303,7 @@
                 <a href="/blog/" {% if page.url contains '/blog/' or page.layout == 'post' %}class="active"{% endif %}>Blog</a>
             </nav>
             <button class="term-theme-toggle" id="term-theme-toggle" aria-label="Cycle Theme (light / dark / christmas)">
-                <svg id="term-sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg id="term-sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="12" y1="1" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                 <svg id="term-moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 <svg id="term-tree-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M12 22v-4"></path><path d="M12 2l5 8h-3l4 7H6l4-7H7l5-8z"></path><circle cx="15" cy="13" r="1"></circle><circle cx="9.5" cy="15" r="1"></circle></svg>
             </button>
@@ -500,30 +324,6 @@
             </a>
         </div>
 
-    </div>
-
-    <button id="musicToggleBtn" class="floating-music-btn" aria-label="Toggle Music Player">
-        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-    </button>
-
-    <div id="floating-player" class="floating-player-wrapper">
-        <div class="ytm-maximized-content">
-            <a href="" id="ytm-link" target="_blank" class="ytm-link-wrapper">
-                <img id="ytm-art" class="ytm-art" src="" alt="Album Art">
-                <div class="ytm-info">
-                    <div class="ytm-status">
-                        <span id="ytm-state-text">LOADING...</span>
-                        <span id="ytm-eq" class="playing-indicator" style="display: none;">
-                            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-                        </span>
-                    </div>
-                    <div class="ytm-title-container">
-                        <div class="ytm-title" id="ytm-track"></div>
-                    </div>
-                    <div class="ytm-artist" id="ytm-artist"></div>
-                </div>
-            </a>
-        </div>
     </div>
 
     <button id="scrollToTopBtn" class="scroll-to-top" aria-label="Scroll to top">
@@ -566,17 +366,12 @@
         updateIcons(localStorage.getItem('theme') || 'system');
 
         // ============================================================
-        // Page behaviour (music player, scroll-to-top, version, copy)
+        // Page behaviour (scroll-to-top, version, copy buttons)
         // ============================================================
         document.addEventListener("DOMContentLoaded", () => {
-            // sequential line entrance for any .tline elements in page content
             document.querySelectorAll('.tline').forEach((el, i) => {
                 el.style.animationDelay = (0.05 + i * 0.12) + 's';
             });
-
-            const musicBtn = document.getElementById('musicToggleBtn');
-            const player = document.getElementById('floating-player');
-            musicBtn.addEventListener('click', () => player.classList.toggle('is-open'));
 
             const scrollToTopBtn = document.getElementById('scrollToTopBtn');
             window.addEventListener('scroll', () => {
@@ -584,77 +379,6 @@
                 else scrollToTopBtn.classList.remove('visible');
             });
             scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-            const workerUrl = 'https://xbox-tracker.snowy-scene-5750.workers.dev';
-            function fetchMusic() {
-                fetch(workerUrl).then(res => res.json()).then(async data => {
-                    if (data.music) {
-                        const trackEl = document.getElementById('ytm-track');
-                        const artEl = document.getElementById('ytm-art');
-                        const currentTitle = trackEl.getAttribute('data-title');
-
-                        // tolerate alternate field names / empty payloads
-                        const musicTitle = data.music.title || data.music.track || data.music.name || '';
-
-                        if (currentTitle !== musicTitle) {
-                            trackEl.setAttribute('data-title', musicTitle);
-
-                            const isDefaultImage = url => !url || url.includes('2a96cbd8b46e442fc41c2b86b821562f');
-                            let imageUrl = data.music.image;
-
-                            if (isDefaultImage(imageUrl)) {
-                                try {
-                                    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(musicTitle + ' ' + data.music.artist)}&entity=song&limit=1`);
-                                    const itunesData = await res.json();
-                                    if (itunesData.results && itunesData.results.length > 0 && itunesData.results[0].artworkUrl100) {
-                                        imageUrl = itunesData.results[0].artworkUrl100.replace('100x100bb', '300x300bb');
-                                    } else {
-                                        imageUrl = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><rect width="300" height="300" fill="%231a1a1a"/><circle cx="135" cy="210" r="25" fill="%23333"/><path d="M160 210V110H200V140H160" fill="none" stroke="%23333" stroke-width="20"/></svg>';
-                                    }
-                                } catch (e) {
-                                    imageUrl = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><rect width="300" height="300" fill="%231a1a1a"/><circle cx="135" cy="210" r="25" fill="%23333"/><path d="M160 210V110H200V140H160" fill="none" stroke="%23333" stroke-width="20"/></svg>';
-                                }
-                            }
-
-                            artEl.src = imageUrl;
-                            trackEl.textContent = musicTitle;
-                            document.getElementById('ytm-artist').textContent = data.music.artist;
-                            document.getElementById('ytm-link').href = `https://music.youtube.com/search?q=${encodeURIComponent(musicTitle + ' ' + data.music.artist)}`;
-
-                            trackEl.classList.remove('scrolling-title');
-                            trackEl.style.removeProperty('animation-duration');
-                            requestAnimationFrame(() => {
-                                // only marquee when there is text to scroll and it overflows;
-                                // pace the scroll to the text length so it reads naturally
-                                if (musicTitle && trackEl.offsetWidth > trackEl.parentElement.clientWidth) {
-                                    trackEl.style.animationDuration = Math.max(6, Math.round(trackEl.offsetWidth / 30)) + 's';
-                                    trackEl.classList.add('scrolling-title');
-                                }
-                            });
-                        }
-
-                        if (data.music.isPlaying) {
-                            document.getElementById('ytm-state-text').textContent = "I'M CURRENTLY LISTENING TO...";
-                            document.getElementById('ytm-eq').style.display = "inline-flex";
-                        } else {
-                            document.getElementById('ytm-eq').style.display = "none";
-                            if (data.music.uts) {
-                                const diffMins = Math.floor((Date.now() - (data.music.uts * 1000)) / 60000);
-                                if (diffMins < 1) document.getElementById('ytm-state-text').textContent = "LAST PLAYED • JUST NOW";
-                                else if (diffMins < 60) document.getElementById('ytm-state-text').textContent = `LAST PLAYED • ${diffMins} MINS AGO`;
-                                else if (diffMins < 1440) document.getElementById('ytm-state-text').textContent = `LAST PLAYED • ${Math.floor(diffMins / 60)} HRS AGO`;
-                                else document.getElementById('ytm-state-text').textContent = `LAST PLAYED • ${Math.floor(diffMins / 1440)} DAYS AGO`;
-                            } else {
-                                document.getElementById('ytm-state-text').textContent = "LAST PLAYED";
-                            }
-                        }
-
-                        document.getElementById('floating-player').classList.add('ytm-active');
-                    }
-                }).catch(() => {});
-            }
-            fetchMusic();
-            setInterval(fetchMusic, 5000);
 
             fetch('https://api.github.com/repos/PASSK3YS/PASSK3YS.github.io/commits/main')
                 .then(res => res.json())
