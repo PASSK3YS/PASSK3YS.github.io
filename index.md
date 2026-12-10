@@ -17,6 +17,41 @@ title: About
 
 <div class="section-cmd tline">
     <div class="prompt-line" style="margin-bottom: 2px;">
+        <span class="prompt">$</span><span class="cmd"><span class="command-name">now</span></span>
+    </div>
+    <a class="tr" href="/now/">
+        <span class="tr-k">[status]</span>
+        <span class="tr-v">What I'm doing now &rarr;</span>
+    </a>
+    <a class="np np-link" id="np-card" href="#">
+        <div class="np-bg"></div>
+        <span class="np-inner">
+            <span class="np-art"></span>
+            <span class="np-info">
+                <span class="np-status" id="np-status">Loading...</span>
+                <span class="np-title" id="np-title"></span>
+                <span class="np-artist" id="np-artist"></span>
+            </span>
+        </span>
+    </a>
+</div>
+
+<div class="section-cmd tline">
+    <div class="prompt-line" style="margin-bottom: 2px;">
+        <span class="prompt">$</span><span class="cmd"><span class="command-name">latest-post</span></span>
+    </div>
+    <a class="tr" href="#" id="latest-blog-link">
+        <span class="tr-k">[blog]</span>
+        <span class="tr-v" id="latest-blog-container">Loading latest...</span>
+    </a>
+    <a class="tr" href="/cinema-watchlist/2026/" id="latest-movie-link">
+        <span class="tr-k">[film]</span>
+        <span class="tr-v" id="latest-movie-container">Loading latest...</span>
+    </a>
+</div>
+
+<div class="section-cmd tline">
+    <div class="prompt-line" style="margin-bottom: 2px;">
         <span class="prompt">$</span><span class="cmd"><span class="command-name">socials</span></span>
     </div>
     <div class="tr">
@@ -26,6 +61,16 @@ title: About
     <div class="tr">
         <span class="tr-k">[discord]</span>
         <span class="tr-v"><a href="https://discord.com/users/passkeys" target="_blank">passkeys</a></span>
+    </div>
+</div>
+
+<div class="section-cmd tline">
+    <div class="prompt-line" style="margin-bottom: 2px;">
+        <span class="prompt">$</span><span class="cmd"><span class="command-name">tip-jar</span></span>
+    </div>
+    <div class="tr" style="max-width: 100%;">
+        <span class="tr-k">[xmr]</span>
+        <span class="xmr">46yuchLT4YATJjWkSFAD9LeNbD9jCtJHU9Vn3FhRsDJ95GHaDvp8ppzfd3u2L7hZ1DSB8n1kQPMrmeu5zQA9oT8XFv2ka4R</span>
     </div>
 </div>
 
@@ -43,51 +88,7 @@ title: About
     </div>
 </div>
 
-<div class="section-cmd tline">
-    <div class="prompt-line" style="margin-bottom: 2px;">
-        <span class="prompt">$</span><span class="cmd"><span class="command-name">latest-post</span></span>
-    </div>
-    <a class="tr" href="#" id="latest-blog-link">
-        <span class="tr-k">[blog]</span>
-        <span class="tr-v" id="latest-blog-container">Loading latest...</span>
-    </a>
-</div>
-
-<div class="section-cmd tline">
-    <div class="prompt-line" style="margin-bottom: 2px;">
-        <span class="prompt">$</span><span class="cmd"><span class="command-name">latest-cinema-watch</span></span>
-    </div>
-    <a class="tr" href="/cinema-watchlist/2026/" id="latest-movie-link">
-        <span class="tr-k">[film]</span>
-        <span class="tr-v" id="latest-movie-container">Loading latest...</span>
-    </a>
-</div>
-
-<div class="section-cmd tline">
-    <div class="prompt-line" style="margin-bottom: 2px;">
-        <span class="prompt">$</span><span class="cmd"><span class="command-name">now</span></span>
-    </div>
-    <a class="tr" href="/now/">
-        <span class="tr-k">[status]</span>
-        <span class="tr-v">What I'm doing now &rarr;</span>
-    </a>
-</div>
-
-<div class="section-cmd tline">
-    <div class="prompt-line" style="margin-bottom: 2px;">
-        <span class="prompt">$</span><span class="cmd"><span class="command-name">tip-jar</span></span>
-    </div>
-    <div class="tr" style="max-width: 100%;">
-        <span class="tr-k">[xmr]</span>
-        <span class="xmr">46yuchLT4YATJjWkSFAD9LeNbD9jCtJHU9Vn3FhRsDJ95GHaDvp8ppzfd3u2L7hZ1DSB8n1kQPMrmeu5zQA9oT8XFv2ka4R</span>
-    </div>
-    <div class="prompt-line" style="margin-top: 22px;">
-        <span class="prompt">$</span><span class="term-cursor"></span>
-    </div>
-</div>
-
 <style>
-    /* Homepage-specific terminal styling (window/chrome now in the layout) */
     .prompt-line { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
     .prompt { color: var(--accent); white-space: nowrap; }
     .cmd { color: var(--text); }
@@ -98,8 +99,6 @@ title: About
 
     .dim { color: var(--text-muted); }
 
-    /* Colour rule: labels (bracket tags) accent-dim, plain values white,
-       every clickable row's value text accent — consistent with bio links */
     a.tr .tr-v,
     a.tr .tr-v .dim {
         color: var(--accent);
@@ -120,7 +119,6 @@ title: About
         align-items: flex-start;
     }
 
-    /* Photo frame hugs the image: tight padding, no caption */
     .bio-frame {
         flex-shrink: 0;
         padding: 3px;
@@ -170,6 +168,12 @@ title: About
         margin-top: 2px;
     }
 
+    /* Now playing card links out to the track search */
+    a.np-link, a.np-link:visited { text-decoration: none; color: inherit; }
+    a.np-link .np-title { color: var(--text); }
+    a.np-link .np-status, a.np-link .np-artist { color: var(--text-muted); }
+    a.np-link .np-title:hover { color: var(--accent); }
+
     @media (max-width: 640px) {
         .about-output { flex-direction: column; align-items: center; text-align: center; }
         .bio-frame img { width: 120px; }
@@ -207,5 +211,58 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         })
         .catch(() => {});
+
+    // Feed the inline now-playing card from the same worker data
+    // the floating player uses (mirrors the layout script).
+    const workerUrl = 'https://xbox-tracker.snowy-scene-5750.workers.dev';
+    function feedNpCard() {
+        fetch(workerUrl).then(res => res.json()).then(async data => {
+            if (!data.music) return;
+            const card = document.getElementById('np-card');
+            if (!card) return;
+
+            const titleEl = document.getElementById('np-title');
+            const artistEl = document.getElementById('np-artist');
+            const statusEl = document.getElementById('np-status');
+
+            const musicTitle = data.music.title || data.music.track || data.music.name || '';
+            if (!musicTitle) return;
+
+            if (titleEl.getAttribute('data-title') !== musicTitle) {
+                titleEl.setAttribute('data-title', musicTitle);
+
+                const isDefaultImage = url => !url || url.includes('2a96cbd8b46e442fc41c2b86b821562f');
+                let imageUrl = data.music.image;
+                if (isDefaultImage(imageUrl)) {
+                    try {
+                        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(musicTitle + ' ' + data.music.artist)}&entity=song&limit=1`);
+                        const itunesData = await res.json();
+                        if (itunesData.results && itunesData.results.length > 0 && itunesData.results[0].artworkUrl100) {
+                            imageUrl = itunesData.results[0].artworkUrl100.replace('100x100bb', '300x300bb');
+                        }
+                    } catch (e) { /* leave whatever art we have */ }
+                }
+
+                if (imageUrl) card.style.setProperty('--art', `url('${imageUrl}')`);
+                titleEl.textContent = musicTitle;
+                artistEl.textContent = data.music.artist;
+                card.href = `https://music.youtube.com/search?q=${encodeURIComponent(musicTitle + ' ' + data.music.artist)}`;
+            }
+
+            if (data.music.isPlaying) {
+                statusEl.textContent = 'LISTENING';
+            } else if (data.music.uts) {
+                const diffMins = Math.floor((Date.now() - (data.music.uts * 1000)) / 60000);
+                if (diffMins < 1) statusEl.textContent = 'LAST PLAYED // JUST NOW';
+                else if (diffMins < 60) statusEl.textContent = `LAST PLAYED // ${diffMins} MIN${diffMins === 1 ? '' : 'S'} AGO`;
+                else if (diffMins < 1440) statusEl.textContent = `LAST PLAYED // ${Math.floor(diffMins / 60)} HR${Math.floor(diffMins / 60) === 1 ? '' : 'S'} AGO`;
+                else statusEl.textContent = `LAST PLAYED // ${Math.floor(diffMins / 1440)} DAY${Math.floor(diffMins / 1440) === 1 ? '' : 'S'} AGO`;
+            } else {
+                statusEl.textContent = 'LAST PLAYED';
+            }
+        }).catch(() => {});
+    }
+    feedNpCard();
+    setInterval(feedNpCard, 5000);
 });
 </script>
