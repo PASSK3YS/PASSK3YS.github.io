@@ -15,7 +15,7 @@ permalink: /blog/
             </svg>
         </a>
     </div>
-    <p class="dim" style="margin: 2px 0 0 0;">Welcome to my blog.</p>
+    <p class="dim" style="margin: 2px 0 0 0;">Welcome to my blog. <a href="/feed.json" target="_blank" class="rss-fallback" title="Subscribe via RSS">RSS</a></p>
 </div>
 
 {% for post in site.posts %}
@@ -36,74 +36,93 @@ permalink: /blog/
 </div>
 
 <style>
-    /* Blog page — terminal styling (shared with homepage) */
-    .prompt-line { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
-    .prompt { color: var(--accent); white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
-    .cmd { color: var(--text); font-family: 'JetBrains Mono', monospace; }
-    .command-name { color: var(--accent); }
+    /* Blog page — glass styling (shares homepage row styles from glass.css,
+       adds only the page-specific bits here) */
+    .prompt-line { display: none; }
+    .term-cursor { display: none; }
 
-    .dim { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .dim { color: var(--text-muted); font-family: 'Atkinson Hyperlegible Next', sans-serif; }
 
-    .rss-link {
-        color: var(--text-muted);
-        display: inline-flex;
-        align-self: center;
-        transition: color 0.2s ease, text-shadow 0.2s ease;
+    .rss-link { display: none; }
+
+    /* feed link shown inline next to the intro since the prompt line is hidden */
+    .rss-fallback {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(139, 124, 255, 0.4);
+        margin-left: 4px;
     }
-    .rss-link:hover { color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
+    .rss-fallback:hover { border-bottom-color: var(--accent); }
 
     .post-tr {
-        display: flex;
-        gap: 14px;
-        align-items: flex-start;
-        padding: 5px 0;
-        margin-top: 14px;
-        width: fit-content;
-        max-width: 100%;
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 0 12px;
+        padding: 0;
+        margin-top: 0;
         text-decoration: none;
-        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-        font-family: 'JetBrains Mono', monospace;
+        transition: none;
+        font-family: 'Atkinson Hyperlegible Next', sans-serif;
+        border: 1px solid var(--border);
+        border-bottom: none;
     }
-    .post-tr:hover { transform: translateX(8px); }
-    .post-tr .tr-k { color: var(--accent); opacity: 0.75; transition: opacity 0.25s ease; white-space: nowrap; }
-    .post-tr:hover .tr-k { opacity: 1; }
+    .post-tr.tline + .post-tr.tline { margin-top: -1px; }
+    .post-tr:first-of-type { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+    .post-tr:last-of-type { border-bottom: 1px solid var(--border); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
 
-    .post-main { display: flex; flex-direction: column; min-width: 0; }
-    .post-title {
+    .post-tr .tr-k {
         font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        color: var(--text-faint, var(--text-muted));
+        white-space: nowrap;
+        padding: 14px 18px;
+        align-self: start;
+    }
+
+    .post-main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 13px 18px 13px 0;
+    }
+    .post-title {
+        font-family: 'Atkinson Hyperlegible Next', sans-serif;
         font-size: 1rem;
+        font-weight: 700;
         color: var(--text);
-        transition: color 0.2s ease;
+        transition: color 0.15s ease;
     }
     .post-tr:hover .post-title { color: var(--accent); }
     .post-desc {
-        font-size: 0.82rem;
-        line-height: 1.5;
-        margin-top: 2px;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        margin-top: 4px;
     }
     .read-more {
         display: inline-block;
-        margin-top: 8px;
-        font-size: 0.7rem;
-        color: var(--text-muted);
+        margin-top: 10px;
+        font-size: 0.72rem;
+        font-weight: 600;
         letter-spacing: 1px;
         text-transform: uppercase;
-        transition: color 0.25s ease, transform 0.25s ease;
+        color: var(--text-muted);
+        transition: color 0.2s ease;
     }
-    .post-tr:hover .read-more {
-        color: var(--accent);
-        transform: translateX(4px);
-    }
-
-    .term-cursor {
-        display: inline-block;
-        width: 0.55em; height: 1.05em;
-        background: var(--accent);
-        vertical-align: text-bottom;
-        animation: blog-blink 1s step-end infinite;
-    }
-    @keyframes blog-blink { 50% { opacity: 0; } }
+    .post-tr:hover .read-more { color: var(--accent); }
 
     .tline { opacity: 0; animation: blog-type-in 0.4s ease forwards; }
     @keyframes blog-type-in { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tline { opacity: 1 !important; animation: none !important; }
+    }
+
+    @media (max-width: 560px) {
+        .post-tr { grid-template-columns: 1fr; }
+        .post-tr .tr-k { padding: 12px 0 0 0; }
+        .post-main { padding: 6px 0 14px 0; }
+    }
 </style>

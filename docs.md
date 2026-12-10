@@ -45,72 +45,79 @@ permalink: /docs/
     </a>
 </div>
 
-<div class="section-cmd tline">
-    <div class="prompt-line" style="margin-top: 22px;">
-        <span class="prompt">$</span><span class="term-cursor"></span>
-    </div>
-</div>
-
 <style>
-    /* Docs page — terminal styling (shared with homepage) */
-    .prompt-line { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
-    .prompt { color: var(--accent); white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
-    .cmd { color: var(--text); font-family: 'JetBrains Mono', monospace; }
-    .command-name { color: var(--accent); }
+    /* Docs index — glass styling (shares homepage row styles from glass.css,
+       adds only the page-specific bits here) */
+    .prompt-line { display: none; }
+    .term-cursor { display: none; }
 
-    .dim { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .section-cmd:first-of-type { margin-top: 0; }
+
+    .dim { color: var(--text-muted); font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+
+    .command-name { color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    .cmd { font-family: 'JetBrains Mono', monospace; }
+    .prompt { font-family: 'JetBrains Mono', monospace; }
 
     .doc-tr {
-        display: flex;
-        gap: 14px;
-        align-items: flex-start;
-        padding: 5px 0;
-        width: fit-content;
-        max-width: 100%;
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 0 12px;
+        padding: 0;
         text-decoration: none;
-        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-        font-family: 'JetBrains Mono', monospace;
+        transition: none;
+        font-family: 'Atkinson Hyperlegible Next', sans-serif;
     }
-    .doc-tr:hover { transform: translateX(8px); }
-    .doc-tr .tr-k { color: var(--accent); opacity: 0.75; transition: opacity 0.25s ease; }
-    .doc-tr:hover .tr-k { opacity: 1; }
-
-    .doc-main { display: flex; flex-direction: column; min-width: 0; }
-    .doc-title {
+    .doc-tr .tr-k {
         font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        color: var(--text-faint, var(--text-muted));
+        opacity: 1;
+        padding: 14px 18px;
+        align-self: start;
+    }
+
+    .doc-main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 13px 18px 13px 0;
+    }
+    .doc-title {
+        font-family: 'Atkinson Hyperlegible Next', sans-serif;
         font-size: 1rem;
+        font-weight: 700;
         color: var(--text);
-        transition: color 0.2s ease;
+        transition: color 0.15s ease;
     }
     .doc-tr:hover .doc-title { color: var(--accent); }
     .doc-desc {
-        font-size: 0.82rem;
-        line-height: 1.5;
-        margin-top: 2px;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        margin-top: 4px;
     }
     .read-more {
         display: inline-block;
-        margin-top: 8px;
-        font-size: 0.7rem;
-        color: var(--text-muted);
+        margin-top: 10px;
+        font-size: 0.72rem;
+        font-weight: 600;
         letter-spacing: 1px;
         text-transform: uppercase;
-        transition: color 0.25s ease, transform 0.25s ease;
+        color: var(--text-muted);
+        transition: color 0.2s ease;
     }
-    .doc-tr:hover .read-more {
-        color: var(--accent);
-        transform: translateX(4px);
-    }
-
-    .term-cursor {
-        display: inline-block;
-        width: 0.55em; height: 1.05em;
-        background: var(--accent);
-        vertical-align: text-bottom;
-        animation: docs-blink 1s step-end infinite;
-    }
-    @keyframes docs-blink { 50% { opacity: 0; } }
+    .doc-tr:hover .read-more { color: var(--accent); }
 
     .tline { opacity: 0; animation: docs-type-in 0.4s ease forwards; }
     @keyframes docs-type-in { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tline { opacity: 1 !important; animation: none !important; }
+    }
+
+    @media (max-width: 560px) {
+        .doc-tr { grid-template-columns: 1fr; }
+        .doc-tr .tr-k { padding: 12px 0 0 0; }
+        .doc-main { padding: 6px 0 14px 0; }
+    }
 </style>
