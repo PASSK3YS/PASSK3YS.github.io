@@ -509,7 +509,7 @@
     <div id="floating-player" class="floating-player-wrapper">
         <div class="ytm-maximized-content">
             <a href="" id="ytm-link" target="_blank" class="ytm-link-wrapper">
-                <img id="ytm-art" class="ytm-art" src="" alt="Album Art">
+                <img id="ytm-art" class="ytm-art" hidden alt="Album Art">
                 <div class="ytm-info">
                     <div class="ytm-status">
                         <span id="ytm-state-text">LOADING...</span>
@@ -586,72 +586,108 @@
             scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
             const workerUrl = 'https://xbox-tracker.snowy-scene-5750.workers.dev';
-            function fetchMusic() {
-                fetch(workerUrl).then(res => res.json()).then(async data => {
-                    if (data.music) {
-                        const trackEl = document.getElementById('ytm-track');
-                        const artEl = document.getElementById('ytm-art');
-                        const currentTitle = trackEl.getAttribute('data-title');
+            const trackEl = document.getElementById('ytm-track');
+            const artistEl = document.getElementById('ytm-artist');
+            const artEl = document.getElementById('ytm-art');
+            const linkEl = document.getElementById('ytm-link');
+            const stateEl = document.getElementById('ytm-state-text');
+            const equalizer = document.getElementById('ytm-eq');
+            const placeholder = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><rect width="300" height="300" fill="%231a1a1a"/><circle cx="135" cy="210" r="25" fill="%23333"/><path d="M160 210V110H200V140H160" fill="none" stroke="%23333" stroke-width="20"/></svg>';
+            let currentTrack = null;
+            let fetchingMusic = false;
 
-                        // tolerate alternate field names / empty payloads
-                        const musicTitle = data.music.title || data.music.track || data.music.name || '';
+            function showMusicStatus(message) {
+                currentTrack = null;
+                stateEl.textContent = message;
+                equalizer.style.display = 'none';
+                trackEl.textContent = '';
+                artistEl.textContent = '';
+                artEl.hidden = true;
+                artEl.removeAttribute('src');
+                linkEl.removeAttribute('href');
+            }
 
-                        if (currentTitle !== musicTitle) {
-                            trackEl.setAttribute('data-title', musicTitle);
-
-                            const isDefaultImage = url => !url || url.includes('2a96cbd8b46e442fc41c2b86b821562f');
-                            let imageUrl = data.music.image;
-
-                            if (isDefaultImage(imageUrl)) {
-                                try {
-                                    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(musicTitle + ' ' + data.music.artist)}&entity=song&limit=1`);
-                                    const itunesData = await res.json();
-                                    if (itunesData.results && itunesData.results.length > 0 && itunesData.results[0].artworkUrl100) {
-                                        imageUrl = itunesData.results[0].artworkUrl100.replace('100x100bb', '300x300bb');
-                                    } else {
-                                        imageUrl = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><rect width="300" height="300" fill="%231a1a1a"/><circle cx="135" cy="210" r="25" fill="%23333"/><path d="M160 210V110H200V140H160" fill="none" stroke="%23333" stroke-width="20"/></svg>';
-                                    }
-                                } catch (e) {
-                                    imageUrl = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><rect width="300" height="300" fill="%231a1a1a"/><circle cx="135" cy="210" r="25" fill="%23333"/><path d="M160 210V110H200V140H160" fill="none" stroke="%23333" stroke-width="20"/></svg>';
-                                }
-                            }
-
-                            artEl.src = imageUrl;
-                            trackEl.textContent = musicTitle;
-                            document.getElementById('ytm-artist').textContent = data.music.artist;
-                            document.getElementById('ytm-link').href = `https://music.youtube.com/search?q=${encodeURIComponent(musicTitle + ' ' + data.music.artist)}`;
-
-                            trackEl.classList.remove('scrolling-title');
-                            trackEl.style.removeProperty('animation-duration');
-                            requestAnimationFrame(() => {
-                                // only marquee when there is text to scroll and it overflows;
-                                // pace the scroll to the text length so it reads naturally
-                                if (musicTitle && trackEl.offsetWidth > trackEl.parentElement.clientWidth) {
-                                    trackEl.style.animationDuration = Math.max(6, Math.round(trackEl.offsetWidth / 30)) + 's';
-                                    trackEl.classList.add('scrolling-title');
-                                }
-                            });
-                        }
-
-                        if (data.music.isPlaying) {
-                            document.getElementById('ytm-state-text').textContent = "I'M CURRENTLY LISTENING TO...";
-                            document.getElementById('ytm-eq').style.display = "inline-flex";
-                        } else {
-                            document.getElementById('ytm-eq').style.display = "none";
-                            if (data.music.uts) {
-                                const diffMins = Math.floor((Date.now() - (data.music.uts * 1000)) / 60000);
-                                if (diffMins < 1) document.getElementById('ytm-state-text').textContent = "LAST PLAYED • JUST NOW";
-                                else if (diffMins < 60) document.getElementById('ytm-state-text').textContent = `LAST PLAYED • ${diffMins} MINS AGO`;
-                                else if (diffMins < 1440) document.getElementById('ytm-state-text').textContent = `LAST PLAYED • ${Math.floor(diffMins / 60)} HRS AGO`;
-                                else document.getElementById('ytm-state-text').textContent = `LAST PLAYED • ${Math.floor(diffMins / 1440)} DAYS AGO`;
-                            } else {
-                                document.getElementById('ytm-state-text').textContent = "LAST PLAYED";
-                            }
-                        }
-
-                        document.getElementById('floating-player').classList.add('ytm-active');
+            async function fetchArtwork(track, query) {
+                try {
+                    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`, {
+                        signal: AbortSignal.timeout(5000)
+                    });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const artwork = data.results?.[0]?.artworkUrl100;
+                    if (currentTrack === track && artwork) {
+                        artEl.src = artwork.replace('100x100bb', '300x300bb');
                     }
-                }).catch(() => {});
+                } catch {
+                    // Keep the placeholder when the artwork service is unavailable.
+                }
+            }
+
+            async function fetchMusic() {
+                if (fetchingMusic) return;
+                fetchingMusic = true;
+                try {
+                    const res = await fetch(workerUrl, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+                    if (!res.ok) throw new Error('Music feed request failed');
+                    const data = await res.json();
+                    const music = data?.music;
+                    const musicTitle = (music?.title || music?.track || music?.name || '').trim();
+
+                    if (!musicTitle) {
+                        showMusicStatus('NO RECENT PLAYBACK');
+                        return;
+                    }
+
+                    const artist = music.artist || '';
+                    const image = music.image || '';
+                    if (currentTrack?.title !== musicTitle || currentTrack.artist !== artist || currentTrack.image !== image) {
+                        currentTrack = { title: musicTitle, artist, image };
+                        const query = [musicTitle, artist].filter(Boolean).join(' ');
+                        trackEl.textContent = musicTitle;
+                        artistEl.textContent = artist;
+                        linkEl.href = `https://music.youtube.com/search?q=${encodeURIComponent(query)}`;
+                        artEl.hidden = false;
+                        if (!image || image.includes('2a96cbd8b46e442fc41c2b86b821562f')) {
+                            artEl.src = placeholder;
+                            fetchArtwork(currentTrack, query);
+                        } else {
+                            artEl.src = image;
+                        }
+
+                        trackEl.classList.remove('scrolling-title');
+                        trackEl.style.removeProperty('animation-duration');
+                        requestAnimationFrame(() => {
+                            // only marquee when there is text to scroll and it overflows;
+                            // pace the scroll to the text length so it reads naturally
+                            if (musicTitle && trackEl.offsetWidth > trackEl.parentElement.clientWidth) {
+                                trackEl.style.animationDuration = Math.max(6, Math.round(trackEl.offsetWidth / 30)) + 's';
+                                trackEl.classList.add('scrolling-title');
+                            }
+                        });
+                    }
+
+                    if (music.isPlaying) {
+                        stateEl.textContent = "I'M CURRENTLY LISTENING TO...";
+                        equalizer.style.display = "inline-flex";
+                    } else {
+                    equalizer.style.display = "none";
+                    if (music.uts) {
+                        const diffMins = Math.floor((Date.now() - (music.uts * 1000)) / 60000);
+                        if (diffMins < 1) stateEl.textContent = "LAST PLAYED • JUST NOW";
+                        else if (diffMins < 60) stateEl.textContent = `LAST PLAYED • ${diffMins} MINS AGO`;
+                        else if (diffMins < 1440) stateEl.textContent = `LAST PLAYED • ${Math.floor(diffMins / 60)} HRS AGO`;
+                        else stateEl.textContent = `LAST PLAYED • ${Math.floor(diffMins / 1440)} DAYS AGO`;
+                    } else {
+                        stateEl.textContent = "LAST PLAYED";
+                    }
+                }
+
+                    player.classList.add('ytm-active');
+                } catch {
+                    showMusicStatus('PLAYBACK UNAVAILABLE');
+                } finally {
+                    fetchingMusic = false;
+                }
             }
             fetchMusic();
             setInterval(fetchMusic, 5000);
