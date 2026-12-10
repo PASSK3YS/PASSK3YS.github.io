@@ -17,22 +17,29 @@ title: About
 
 <div class="section-cmd tline">
     <div class="prompt-line" style="margin-bottom: 2px;">
-        <span class="prompt">$</span><span class="cmd"><span class="command-name">now</span></span>
+        <span class="prompt">$</span><span class="cmd"><span class="command-name">socials</span></span>
     </div>
-    <a class="tr" href="/now/">
-        <span class="tr-k">[status]</span>
-        <span class="tr-v">What I'm doing now &rarr;</span>
-    </a>
-    <div class="np" id="np-card">
-        <div class="np-bg" id="np-bg"></div>
-        <div class="np-inner">
-            <div class="art" id="np-art"></div>
-            <div>
-                <div class="np-status" id="np-status">LOADING</div>
-                <div class="np-title" id="np-title">&nbsp;</div>
-                <div class="np-artist" id="np-artist">&nbsp;</div>
-            </div>
-        </div>
+    <div class="tr">
+        <span class="tr-k">[x]</span>
+        <span class="tr-v"><a href="https://x.com/PASSK3YS" target="_blank">@PASSK3YS</a></span>
+    </div>
+    <div class="tr">
+        <span class="tr-k">[discord]</span>
+        <span class="tr-v"><a href="https://discord.com/users/passkeys" target="_blank">passkeys</a></span>
+    </div>
+</div>
+
+<div class="section-cmd tline">
+    <div class="prompt-line" style="margin-bottom: 2px;">
+        <span class="prompt">$</span><span class="cmd"><span class="command-name">gamertags</span></span>
+    </div>
+    <div class="tr">
+        <span class="tr-k">[xbox]</span>
+        <span class="tr-v"><a href="https://www.xbox.com/en-GB/play/user/m00t" target="_blank">m00t</a></span>
+    </div>
+    <div class="tr">
+        <span class="tr-k">[steam]</span>
+        <span class="tr-v"><a href="https://steamcommunity.com/id/m00t316/" target="_blank">m00t316</a></span>
     </div>
 </div>
 
@@ -58,16 +65,12 @@ title: About
 
 <div class="section-cmd tline">
     <div class="prompt-line" style="margin-bottom: 2px;">
-        <span class="prompt">$</span><span class="cmd"><span class="command-name">socials</span></span>
+        <span class="prompt">$</span><span class="cmd"><span class="command-name">now</span></span>
     </div>
-    <div class="tr">
-        <span class="tr-k">[x]</span>
-        <span class="tr-v"><a href="https://x.com/PASSK3YS" target="_blank">@PASSK3YS</a></span>
-    </div>
-    <div class="tr">
-        <span class="tr-k">[discord]</span>
-        <span class="tr-v"><a href="https://discord.com/users/passkeys" target="_blank">passkeys</a></span>
-    </div>
+    <a class="tr" href="/now/">
+        <span class="tr-k">[status]</span>
+        <span class="tr-v">What I'm doing now &rarr;</span>
+    </a>
 </div>
 
 <div class="section-cmd tline">
@@ -78,26 +81,13 @@ title: About
         <span class="tr-k">[xmr]</span>
         <span class="xmr">46yuchLT4YATJjWkSFAD9LeNbD9jCtJHU9Vn3FhRsDJ95GHaDvp8ppzfd3u2L7hZ1DSB8n1kQPMrmeu5zQA9oT8XFv2ka4R</span>
     </div>
-</div>
-
-<div class="section-cmd tline">
-    <div class="prompt-line" style="margin-bottom: 2px;">
-        <span class="prompt">$</span><span class="cmd"><span class="command-name">gamertags</span></span>
-    </div>
-    <div class="tr">
-        <span class="tr-k">[xbox]</span>
-        <span class="tr-v"><a href="https://www.xbox.com/en-GB/play/user/m00t" target="_blank">m00t</a></span>
-    </div>
-    <div class="tr">
-        <span class="tr-k">[steam]</span>
-        <span class="tr-v"><a href="https://steamcommunity.com/id/m00t316/" target="_blank">m00t316</a></span>
-    </div>
     <div class="prompt-line" style="margin-top: 22px;">
         <span class="prompt">$</span><span class="term-cursor"></span>
     </div>
 </div>
 
 <style>
+    /* Homepage-specific terminal styling (window/chrome now in the layout) */
     .prompt-line { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
     .prompt { color: var(--accent); white-space: nowrap; }
     .cmd { color: var(--text); }
@@ -108,6 +98,8 @@ title: About
 
     .dim { color: var(--text-muted); }
 
+    /* Colour rule: labels (bracket tags) accent-dim, plain values white,
+       every clickable row's value text accent — consistent with bio links */
     a.tr .tr-v,
     a.tr .tr-v .dim {
         color: var(--accent);
@@ -128,6 +120,7 @@ title: About
         align-items: flex-start;
     }
 
+    /* Photo frame hugs the image: tight padding, no caption */
     .bio-frame {
         flex-shrink: 0;
         padding: 3px;
@@ -177,70 +170,9 @@ title: About
         margin-top: 2px;
     }
 
-    /* ---------- Now playing card: blurred album-art backdrop ---------- */
-    .np {
-        position: relative;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        margin-top: 12px;
-        max-width: 480px;
-    }
-    .np-bg {
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: center;
-        filter: blur(28px) saturate(1.3) brightness(0.32);
-        transform: scale(1.35);
-        transition: opacity 0.6s ease;
-        opacity: 0;
-    }
-    .np-bg::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(11,11,18,0.25), rgba(11,11,18,0.55));
-    }
-    .np.playing .np-bg { opacity: 1; }
-    .np-inner {
-        position: relative;
-        z-index: 1;
-        display: flex; align-items: center; gap: 16px;
-        padding: 18px 20px;
-        background: rgba(18, 18, 27, 0.38);
-        backdrop-filter: blur(3px);
-        -webkit-backdrop-filter: blur(3px);
-    }
-    .np .art {
-        width: 56px; height: 56px; border-radius: 8px;
-        background-size: cover;
-        background-position: center;
-        border: 1px solid var(--border);
-        background-color: var(--nav-bg);
-        flex-shrink: 0;
-    }
-    .np-status {
-        font-family: 'JetBrains Mono', monospace !important;
-        font-size: 0.68rem;
-        letter-spacing: 1px;
-        color: var(--text-muted);
-        margin-bottom: 4px;
-    }
-    .np-title {
-        font-weight: 700;
-        font-size: 0.95rem;
-        color: var(--text);
-    }
-    .np-artist {
-        color: var(--text-muted);
-        font-size: 0.85rem;
-    }
-
     @media (max-width: 640px) {
         .about-output { flex-direction: column; align-items: center; text-align: center; }
         .bio-frame img { width: 120px; }
-        .np { max-width: none; }
     }
 </style>
 
@@ -275,66 +207,5 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         })
         .catch(() => {});
-
-    // Inline now-playing card: mirrors the floating player's data with a
-    // blurred album-art backdrop while a track is actively playing.
-    const workerUrl = 'https://xbox-tracker.snowy-scene-5750.workers.dev';
-
-    async function resolveArt(title, artist, fallbackUrl) {
-        const isDefault = url => !url || url.includes('2a96cbd8b46e442fc41c2b86b821562f');
-        if (!isDefault(fallbackUrl)) return fallbackUrl;
-        try {
-            const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(title + ' ' + artist)}&entity=song&limit=1`);
-            const data = await res.json();
-            if (data.results && data.results.length > 0 && data.results[0].artworkUrl100) {
-                return data.results[0].artworkUrl100.replace('100x100bb', '300x300bb');
-            }
-        } catch (e) {}
-        return null;
-    }
-
-    async function fetchNowPlaying() {
-        try {
-            const res = await fetch(workerUrl);
-            const data = await res.json();
-            if (!data.music) return;
-
-            const card = document.getElementById('np-card');
-            const title = data.music.title || data.music.track || data.music.name || '';
-            const artist = data.music.artist || '';
-
-            document.getElementById('np-title').textContent = title || 'Nothing queued';
-            document.getElementById('np-artist').textContent = artist;
-
-            let statusText;
-            if (data.music.isPlaying) {
-                statusText = "I'M CURRENTLY LISTENING TO...";
-                card.classList.add('playing');
-            } else if (data.music.uts) {
-                const mins = Math.floor((Date.now() - (data.music.uts * 1000)) / 60000);
-                if (mins < 1) statusText = "LAST PLAYED • JUST NOW";
-                else if (mins < 60) statusText = `LAST PLAYED • ${mins} MINS AGO`;
-                else if (mins < 1440) statusText = `LAST PLAYED • ${Math.floor(mins / 60)} HRS AGO`;
-                else statusText = `LAST PLAYED • ${Math.floor(mins / 1440)} DAYS AGO`;
-                card.classList.remove('playing');
-            } else {
-                statusText = "LAST PLAYED";
-                card.classList.remove('playing');
-            }
-            document.getElementById('np-status').textContent = statusText;
-
-            // Only paint artwork (and the blurred backdrop) when a track is playing
-            if (data.music.isPlaying && title) {
-                const artUrl = await resolveArt(title, artist, data.music.image);
-                if (artUrl) {
-                    document.getElementById('np-art').style.backgroundImage = `url('${artUrl}')`;
-                    document.getElementById('np-bg').style.backgroundImage = `url('${artUrl}')`;
-                }
-            }
-        } catch (e) {}
-    }
-
-    fetchNowPlaying();
-    setInterval(fetchNowPlaying, 5000);
 });
 </script>
