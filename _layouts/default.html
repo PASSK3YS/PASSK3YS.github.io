@@ -253,12 +253,6 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
             .tline, .term-cursor { opacity: 1 !important; }
-            /* Exempt the track-title marquee: it only ever applies when the
-               title overflows, so freezing it would just clip the text. */
-            .ytm-title.scrolling-title {
-                padding-left: 100% !important;
-                animation: scroll-text 10s linear infinite !important;
-            }
         }
 
         @media (max-width: 640px) {
@@ -303,7 +297,7 @@
                 <a href="/blog/" {% if page.url contains '/blog/' or page.layout == 'post' %}class="active"{% endif %}>Blog</a>
             </nav>
             <button class="term-theme-toggle" id="term-theme-toggle" aria-label="Cycle Theme (light / dark / christmas)">
-                <svg id="term-sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="12" y1="1" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg id="term-sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                 <svg id="term-moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 <svg id="term-tree-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M12 22v-4"></path><path d="M12 2l5 8h-3l4 7H6l4-7H7l5-8z"></path><circle cx="15" cy="13" r="1"></circle><circle cx="9.5" cy="15" r="1"></circle></svg>
             </button>
@@ -344,7 +338,7 @@
                 ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
                 : theme;
             if (termSunIcon) termSunIcon.style.display = effective === 'light' ? 'block' : 'none';
-            if (termMoonIcon) termMoonIcon.style.display = effective === 'dark' ? 'block' : 'none';
+            (termMoonIcon) ? termMoonIcon.style.display = effective === 'dark' ? 'block' : 'none' : null;
             if (termTreeIcon) termTreeIcon.style.display = effective === 'christmas' ? 'block' : 'none';
         }
 
