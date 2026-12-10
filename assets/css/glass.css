@@ -155,18 +155,69 @@ body > .term-window {
 .about-text p { color: var(--text-muted); font-size: 1.02rem; line-height: 1.7; }
 .about-text p.dim { color: var(--text-faint); font-size: 0.92rem; margin-top: 12px; }
 
-.prompt-line { display: none; }
-.section-cmd { margin-top: 40px; }
+/* ---------- Now playing card (markup lives in index.md) ---------- */
+.np {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-top: 12px;
+    max-width: 480px;
+}
+.np-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) saturate(1.3) brightness(0.32);
+    transform: scale(1.35);
+    transition: opacity 0.6s ease;
+    opacity: 0;
+}
+.np-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11,11,18,0.25), rgba(11,11,18,0.55));
+}
+.np.playing .np-bg { opacity: 1; }
+.np-inner {
+    position: relative;
+    z-index: 1;
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px;
+    background: rgba(18, 18, 27, 0.38);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+.np .art {
+    width: 56px; height: 56px; border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+    flex-shrink: 0;
+}
+.np-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+.np-title { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.np-artist { color: var(--text-muted); font-size: 0.85rem; }
 
-.command-name, .prompt { display: none; }
-
-/* Section divider rule */
-.section-cmd::before {
+/* ---------- Rows / sections ---------- */
+.section-cmd { margin-top: 40px; position: relative; }
+.section-cmd:first-of-type { margin-top: 0; }
+.section-cmd + .section-cmd::before,
+section .section-cmd + .section-cmd::before {
     content: '';
     display: block;
     height: 1px;
     background: var(--line);
-    margin: 0 0 18px 0;
+    margin-bottom: 16px;
 }
 
 .tr {
@@ -195,98 +246,13 @@ body > .term-window {
 .tr .tr-v a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; border: none; text-shadow: none; }
 a.tr .tr-v, a.tr .tr-v .dim { color: var(--accent); }
 
-/* Monero address */
 .xmr {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
     color: var(--text-muted);
-    word-break: break-all;
 }
 
-/* ---------- Now playing card (inside Now section) ----------
-   The homepage script sets --art on #np-card; both the blurred
-   backdrop (.np-bg) and the small thumb (.np-art) read it. */
-.np {
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    margin-top: 12px;
-}
-.np-bg {
-    position: absolute;
-    inset: 0;
-    background-image: var(--art, none);
-    background-size: cover;
-    background-position: center;
-    /* oversized so the blur stays uniform edge to edge */
-    filter: blur(28px) saturate(1.3) brightness(0.32);
-    transform: scale(1.35);
-    transition: background-image 0.6s ease;
-}
-.np-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(11,11,18,0.25), rgba(11,11,18,0.55));
-}
-.np-inner {
-    position: relative;
-    z-index: 1;
-    display: flex; align-items: center; gap: 16px;
-    padding: 18px 20px;
-    background: rgba(18, 18, 27, 0.38);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    text-decoration: none;
-    color: inherit;
-}
-[data-theme="light"] .np-inner { background: rgba(255, 255, 255, 0.45); }
-.np-art {
-    width: 56px; height: 56px; border-radius: 8px;
-    background-image: var(--art, none);
-    background-size: cover;
-    background-position: center;
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    flex-shrink: 0;
-    display: inline-block;
-}
-.np-status {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--text-faint);
-    letter-spacing: 1px;
-    margin-bottom: 4px;
-    display: block;
-}
-.np-title { font-weight: 700; font-size: 0.95rem; }
-.np-artist { color: var(--text-muted); font-size: 0.85rem; }
-
-/* ---------- Floating player + buttons (kept, restyled) ---------- */
-.floating-player-wrapper {
-    width: 300px;
-    background: var(--glass);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
-}
-[data-theme="light"] .floating-player-wrapper {
-    background: var(--glass);
-    border: 1px solid var(--line);
-    box-shadow: 0 12px 30px -12px rgba(30, 20, 70, 0.18);
-}
-
-.ytm-art { border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); }
-.ytm-title { color: var(--text) !important; }
-[data-theme="light"] .ytm-title { color: var(--text) !important; }
-.ytm-artist { color: var(--text-muted) !important; }
-[data-theme="light"] .ytm-artist { color: var(--text-muted) !important; }
-.ytm-status { color: var(--accent); }
-.ytm-link-wrapper:hover .ytm-title { text-shadow: none; color: var(--accent) !important; }
-
+/* ---------- Floating widgets ---------- */
 .floating-music-btn, .scroll-to-top {
     background: var(--glass);
     backdrop-filter: blur(14px);
@@ -317,7 +283,164 @@ a.tr .tr-v, a.tr .tr-v .dim { color: var(--accent); }
 }
 [data-theme="light"] .copy-code-button { background: #fff; color: #333; border-color: #e2e8f0; }
 
-/* ---------- Motion & responsive ---------- */
+/* ============================================================
+   Global terminal-chrome retirement (beats page-inline styles)
+   ============================================================ */
+
+/* Hide prompt lines and cursors everywhere, including pages whose
+   own <style> blocks re-declare them (watchlists, docs, blog, etc.). */
+.term-body .prompt-line,
+.term-body .term-cursor,
+.term-body .cs-prompt-line,
+.term-body .now-cmd,
+.term-body .dc-cat-cmd,
+td .prompt { display: none !important; }
+
+/* ============================================================
+   Cinema watchlists (cinema-watchlist-2022..2026)
+   Higher specificity than the pages' own <style> blocks.
+   ============================================================ */
+
+.term-body .yr-nav a {
+    color: var(--text-muted);
+    opacity: 1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+.term-body .yr-nav a:hover { color: var(--accent); border-color: var(--accent); opacity: 1; }
+.term-body .yr-nav a.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 700;
+    opacity: 1;
+}
+.term-body .yr-nav .yr-sep { display: none; }
+
+.term-body .watch-count {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    letter-spacing: 1.5px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.term-body .sort-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-shadow: none;
+}
+.term-body .sort-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: none;
+}
+
+.term-body .movie-grid { gap: 16px; margin-top: 24px; }
+
+.term-body .movie-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    transform: none;
+    box-shadow: none;
+}
+.term-body .movie-card:hover {
+    transform: none;
+    border-color: var(--accent);
+    box-shadow: none;
+}
+.term-body .movie-thumbnail {
+    border-radius: 8px;
+    border: 1px solid var(--line);
+}
+.term-body .movie-info { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+.term-body .movie-title { font-size: 1rem; font-weight: 700; }
+.term-body .movie-date {
+    color: var(--text-faint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    font-weight: 400;
+    opacity: 1;
+}
+.term-body .movie-card:hover .movie-title { color: var(--accent); }
+
+/* ============================================================
+   Doc layouts (doc.html, doc-category.html) — the layouts carry
+   their own <style> blocks, so these win on specificity.
+   ============================================================ */
+
+.term-body .doc-page-wrapper p,
+.term-body .doc-page-wrapper li,
+.term-body .doc-page-wrapper div { font-family: 'Atkinson Hyperlegible Next', sans-serif !important; }
+
+.term-body .doc-back,
+.term-body .dc-cat-back {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+.term-body .doc-back:hover,
+.term-body .dc-cat-back:hover { color: var(--accent); text-shadow: none; }
+
+.term-body .doc-h1 {
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+}
+
+.term-body .doc-contrib-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+}
+.term-body a.doc-contrib-row {
+    font-size: 0.85rem;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+}
+.term-body a.doc-contrib-row:hover {
+    background-color: rgba(128, 128, 160, 0.06);
+    color: var(--accent);
+}
+.term-body .doc-contrib-label {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+}
+.term-body .avatar-stack img { border: 2px solid var(--surface); }
+
+.term-body .dc-doc-entry {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0 12px;
+    transform: none !important;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+    padding: 10px 0;
+}
+.term-body .dc-doc-entry:hover { transform: none !important; }
+.term-body .dc-doc-entry .tr-k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    opacity: 1;
+}
+.term-body .dc-doc-title { font-size: 1rem; font-weight: 700; }
+
+/* ============================================================
+   Motion & responsive
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -327,4 +450,5 @@ a.tr .tr-v, a.tr .tr-v .dim { color: var(--accent); }
     .tr .tr-k { padding-bottom: 2px; }
     .term-body main { padding: 48px 24px 48px; }
     .term-strip { padding: 0 16px; }
+    .np { max-width: none; }
 }

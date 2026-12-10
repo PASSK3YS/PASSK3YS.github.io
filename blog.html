@@ -15,7 +15,7 @@ permalink: /blog/
             </svg>
         </a>
     </div>
-    <p class="dim" style="margin: 2px 0 0 0;">Welcome to my blog.</p>
+    <p class="dim" style="margin: 2px 0 0 0;">Welcome to my blog. <a href="/feed.json" target="_blank" class="rss-fallback" title="Subscribe via RSS">RSS</a></p>
 </div>
 
 {% for post in site.posts %}
@@ -43,20 +43,17 @@ permalink: /blog/
 
     .dim { color: var(--text-muted); font-family: 'Atkinson Hyperlegible Next', sans-serif; }
 
-    .rss-link {
-        color: var(--text-muted);
-        display: none;
-        align-self: center;
-    }
+    .rss-link { display: none; }
 
-    /* keep the feed reachable but out of the terminal prompt line */
-    .section-cmd > .prompt-line + .dim,
-    .section-cmd .dim { position: static; }
+    /* feed link shown inline next to the intro since the prompt line is hidden */
     .rss-fallback {
         color: var(--accent);
         text-decoration: none;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 1px;
         border-bottom: 1px solid rgba(139, 124, 255, 0.4);
+        margin-left: 4px;
     }
     .rss-fallback:hover { border-bottom-color: var(--accent); }
 
@@ -73,7 +70,6 @@ permalink: /blog/
         border-bottom: none;
     }
     .post-tr.tline + .post-tr.tline { margin-top: -1px; }
-    /* cover the loop output gap so rows join into one bordered block */
     .post-tr:first-of-type { border-top-left-radius: 12px; border-top-right-radius: 12px; }
     .post-tr:last-of-type { border-bottom: 1px solid var(--border); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
 
@@ -118,8 +114,7 @@ permalink: /blog/
     .post-tr:hover .read-more { color: var(--accent); }
 
     .tline { opacity: 0; animation: blog-type-in 0.4s ease forwards; }
-    @keyframes blog-type-in { to { opacity: 1; }
-    }
+    @keyframes blog-type-in { to { opacity: 1; } }
 
     @media (prefers-reduced-motion: reduce) {
         .tline { opacity: 1 !important; animation: none !important; }
