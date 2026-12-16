@@ -1,550 +1,660 @@
 - title: "Avengers: Doomsday"
+  genres: [Action, Sci-Fi]
   year: 2026
-  rating: "5/10"
+  rating: "6/10"
   notes: "Watched 16 Dec 2026"
   poster: "https://image.tmdb.org/t/p/w342/jzPwsojjFStf5lR5Nm07w2hH56G.jpg"
 
 - title: "Focker In-Law"
+  genres: [Comedy]
   year: 2026
   rating: "5/10"
   notes: "Watched 28 Nov 2026"
 
 - title: "Ebenezer"
+  genres: [Fantasy, Horror]
   year: 2026
   rating: "6/10"
   notes: "Watched 14 Nov 2026"
 
 - title: "I Play Rocky"
+  genres: [Biography, Drama]
   year: 2026
   rating: "9/10"
   notes: "Watched 12 Nov 2026"
 
 - title: "Clayface"
+  genres: [Horror, Thriller]
   year: 2026
   rating: "8/10"
   notes: "Watched 30 Oct 2026"
 
 - title: "Primetime"
+  genres: [Crime, Thriller]
   year: 2026
   rating: "7/10"
   notes: "Watched 28 Oct 2026"
 
 - title: "Street Fighter"
+  genres: [Action, Comedy]
   year: 2026
   rating: "7/10"
   notes: "Watched 24 Oct 2026"
 
 - title: "Other Mommy"
+  genres: [Horror]
   year: 2026
   rating: "4/10"
   notes: "Watched 11 Oct 2026"
 
 - title: "The Social Reckoning"
+  genres: [Biography, Drama]
   year: 2026
   rating: "7/10"
   notes: "Watched 10 Oct 2026"
 
 - title: "Resident Evil"
+  genres: [Horror, Action]
   year: 2026
   rating: "8/10"
   notes: "Watched 27 Sep 2026"
 
 - title: "Pressure"
+  genres: [History, Drama]
   year: 2026
   rating: "9/10"
   notes: "Watched 16 Sep 2026"
 
 - title: "Insidious: Out of the Further"
+  genres: [Horror]
   year: 2026
   rating: "4/10"
   notes: "Watched 21 Aug 2026"
 
 - title: "The End of Oak Street"
+  genres: [Sci-Fi, Thriller]
   year: 2026
   rating: "7/10"
   notes: "Watched 10 Aug 2026"
 
 - title: "Spider-Man: Brand New Day"
+  genres: [Action, Adventure]
   year: 2026
   rating: "9/10"
   notes: "Watched 30 Jul 2026"
 
 - title: "The Odyssey"
+  genres: [Adventure, Fantasy]
   year: 2026
   rating: "7/10"
   notes: "Watched 17 Jul 2026"
 
 - title: "Evil Dead Burn"
+  genres: [Horror]
   year: 2026
   rating: "5/10"
   notes: "Watched 11 Jul 2026"
 
 - title: "Supergirl"
+  genres: [Action, Sci-Fi]
   year: 2026
   rating: "3/10"
   notes: "Watched 28 Jun 2026"
 
 - title: "Toy Story 5"
+  genres: [Animation, Adventure]
   year: 2026
   rating: "9/10"
   notes: "Watched 20 Jun 2026"
 
 - title: "Disclosure Day"
+  genres: [Sci-Fi, Thriller]
   year: 2026
   rating: "4/10"
   notes: "Watched 13 Jun 2026"
 
 - title: "Obsession"
+  genres: [Horror, Romance]
   year: 2026
   rating: "10/10"
   notes: "Watched 03 Jun 2026"
 
 - title: "Star Wars: The Mandalorian and Grogu"
+  genres: [Sci-Fi, Adventure]
   year: 2026
   rating: "5/10"
   notes: "Watched 22 May 2026"
 
 - title: "Michael"
+  genres: [Biography, Music]
   year: 2026
   rating: "9/10"
   notes: "Watched 25 Apr 2026"
 
 - title: "Lee Cronin's The Mummy"
+  genres: [Horror]
   year: 2026
   rating: "8/10"
   notes: "Watched 18 Apr 2026"
 
 - title: "Super Mario Galaxy Movie"
+  genres: [Animation, Adventure]
   year: 2026
   rating: "5/10"
   notes: "Watched 03 Apr 2026"
 
 - title: "Project Hail Mary"
+  genres: [Sci-Fi, Adventure]
   year: 2026
   rating: "9/10"
   notes: "Watched 19 Mar 2026"
 
 - title: "EPIC: Elvis Presley In Concert"
+  genres: [Documentary, Music]
   year: 2026
   rating: "9/10"
   notes: "Watched 01 Mar 2026"
 
 - title: "Scream 7"
+  genres: [Horror, Mystery]
   year: 2026
   rating: "6/10"
   notes: "Watched 28 Feb 2026"
 
 - title: "28 Years Later: The Bone Temple"
+  genres: [Horror, Sci-Fi]
   year: 2026
   rating: "6/10"
   notes: "Watched 31 Jan 2026"
 
 - title: "Marty Supreme"
+  genres: [Drama, Sport]
   year: 2026
   rating: "8/10"
   notes: "Watched 02 Jan 2026"
 
 - title: "Avatar: Fire and Ash"
+  genres: [Sci-Fi, Adventure]
   year: 2025
   rating: "10/10"
   notes: "Watched 19 Dec 2025"
 
 - title: "Five Night's at Freddy's 2"
+  genres: [Horror, Mystery]
   year: 2025
   rating: "5/10"
   notes: "Watched 13 Dec 2025"
 
 - title: "The Running Man"
+  genres: [Action, Sci-Fi]
   year: 2025
   rating: "8/10"
   notes: "Watched 15 Nov 2025"
 
 - title: "Black Phone 2"
+  genres: [Horror, Thriller]
   year: 2025
   rating: "8/10"
   notes: "Watched 18 Oct 2025"
 
 - title: "The Smashing Machine"
+  genres: [Biography, Sport]
   year: 2025
   rating: "9/10"
   notes: "Watched 04 Oct 2025"
 
 - title: "Pirates of the Caribbean: Curse of the Black Pearl"
+  genres: [Adventure, Fantasy]
   year: 2025
   rating: "10/10"
   notes: "Watched 21 Sep 2025"
 
 - title: "The Conjuring: Last Rites"
+  genres: [Horror, Mystery]
   year: 2025
   rating: "6/10"
   notes: "Watched 06 Sep 2025"
 
 - title: "Weapons"
+  genres: [Horror, Mystery]
   year: 2025
   rating: "8/10"
   notes: "Watched 16 Aug 2025"
 
 - title: "The Naked Gun"
+  genres: [Comedy, Crime]
   year: 2025
   rating: "9/10"
   notes: "Watched 02 Aug 2025"
 
 - title: "The Fantastic Four: First Steps"
+  genres: [Action, Sci-Fi]
   year: 2025
   rating: "8/10"
   notes: "Watched 26 Jul 2025"
 
 - title: "Superman"
+  genres: [Action, Sci-Fi]
   year: 2025
   rating: "7/10"
   notes: "Watched 12 Jul 2025"
 
 - title: "Jurassic World Rebirth"
+  genres: [Adventure, Sci-Fi]
   year: 2025
   rating: "7/10"
   notes: "Watched 02 Jul 2025"
 
 - title: "F1: The Movie"
+  genres: [Sport, Drama]
   year: 2025
   rating: "10/10"
   notes: "Watched 28 Jun 2025"
 
 - title: "M3GAN 2.0"
+  genres: [Sci-Fi, Action]
   year: 2025
   rating: "5/10"
   notes: "Watched 27 Jun 2025"
 
 - title: "28 Years Later"
+  genres: [Horror, Sci-Fi]
   year: 2025
   rating: "4/10"
   notes: "Watched 19 Jun 2025"
 
 - title: "How To Train Your Dragon"
+  genres: [Adventure, Fantasy]
   year: 2025
   rating: "7/10"
   notes: "Watched 15 Jun 2025"
 
 - title: "Karate Kid: Legends"
+  genres: [Action, Sport]
   year: 2025
   rating: "8/10"
   notes: "Watched 28 May 2025"
 
 - title: "Mission: Impossible - The Final Reckon"
+  genres: [Action, Thriller]
   year: 2025
   rating: "9/10"
   notes: "Watched 24 May 2025"
 
 - title: "Final Destination Bloodlines"
+  genres: [Horror]
   year: 2025
   rating: "6/10"
   notes: "Watched 17 May 2025"
 
 - title: "Sinners"
+  genres: [Horror, Drama]
   year: 2025
   rating: "9/10"
   notes: "Watched 03 May 2025"
 
 - title: "Thunderbolts*"
+  genres: [Action, Sci-Fi]
   year: 2025
   rating: "8/10"
   notes: "Watched 02 May 2025"
 
 - title: "A Minecraft Movie"
+  genres: [Adventure, Comedy]
   year: 2025
   rating: "5/10"
   notes: "Watched 04 Apr 2025"
 
 - title: "Novocaine"
+  genres: [Action, Comedy]
   year: 2025
   rating: "9/10"
   notes: "Watched 26 Mar 2025"
 
 - title: "Captain America: Brave New World"
+  genres: [Action, Sci-Fi]
   year: 2025
   rating: "7/10"
   notes: "Watched 14 Feb 2025"
 
 - title: "Heart Eyes"
+  genres: [Horror, Comedy]
   year: 2025
   rating: "4/10"
   notes: "Watched 08 Feb 2025"
 
 - title: "Flight Risk"
+  genres: [Action, Thriller]
   year: 2025
   rating: "5/10"
   notes: "Watched 25 Jan 2025"
 
 - title: "Gladiator II"
+  genres: [Action, History]
   year: 2024
   rating: "7/10"
   notes: "Watched 03 Dec 2024"
 
 - title: "Red One"
+  genres: [Action, Fantasy]
   year: 2024
   rating: "5/10"
   notes: "Watched 09 Nov 2024"
 
 - title: "Smile 2"
+  genres: [Horror, Thriller]
   year: 2024
   rating: "7/10"
   notes: "Watched 18 Oct 2024"
 
 - title: "Transformers One"
+  genres: [Animation, Sci-Fi]
   year: 2024
   rating: "9/10"
   notes: "Watched 11 Oct 2024"
 
 - title: "Joker: Folie à Deux"
+  genres: [Crime, Musical]
   year: 2024
   rating: "2/10"
   notes: "Watched 05 Oct 2024"
 
 - title: "Beetlejuice Beetlejuice"
+  genres: [Comedy, Fantasy]
   year: 2024
   rating: "6/10"
   notes: "Watched 07 Sep 2024"
 
 - title: "Alien: Romulus"
+  genres: [Horror, Sci-Fi]
   year: 2024
   rating: "8/10"
   notes: "Watched 18 Aug 2024"
 
 - title: "Trap"
+  genres: [Crime, Thriller]
   year: 2024
   rating: "6/10"
   notes: "Watched 15 Aug 2024"
 
 - title: "Deadpool & Wolverine"
+  genres: [Action, Comedy]
   year: 2024
   rating: "10/10"
   notes: "Watched 25 Jul 2024"
 
 - title: "Twisters"
+  genres: [Action, Adventure]
   year: 2024
   rating: "8/10"
   notes: "Watched 20 Jul 2024"
 
 - title: "Bad Boys: Ride or Die"
+  genres: [Action, Comedy]
   year: 2024
   rating: "8/10"
   notes: "Watched 19 Jun 2024"
 
 - title: "Furiosa: A Mad Max Saga"
+  genres: [Action, Sci-Fi]
   year: 2024
   rating: "7/10"
   notes: "Watched 30 May 2024"
 
 - title: "The Fall Guy"
+  genres: [Action, Comedy]
   year: 2024
   rating: "9/10"
   notes: "Watched 15 May 2024"
 
 - title: "Kingdom of the Planet of the Apes"
+  genres: [Sci-Fi, Adventure]
   year: 2024
   rating: "7/10"
   notes: "Watched 12 May 2024"
 
 - title: "Abigail"
+  genres: [Horror, Comedy]
   year: 2024
   rating: "6/10"
   notes: "Watched 25 Apr 2024"
 
 - title: "The First Omen"
+  genres: [Horror, Mystery]
   year: 2024
   rating: "6/10"
   notes: "Watched 10 Apr 2024"
 
 - title: "Godzilla x Kong: The New Empire"
+  genres: [Action, Sci-Fi]
   year: 2024
   rating: "8/10"
   notes: "Watched 02 Apr 2024"
 
 - title: "Kungfu Panda 4"
+  genres: [Animation, Comedy]
   year: 2024
   rating: "7/10"
   notes: "Watched 29 Mar 2024"
 
 - title: "Ghostbusters: Frozen Empire"
+  genres: [Comedy, Fantasy]
   year: 2024
   rating: "7/10"
   notes: "Watched 23 Mar 2024"
 
 - title: "Bob Marley: One Love"
+  genres: [Biography, Music]
   year: 2024
   rating: "9/10"
   notes: "Watched 17 Feb 2024"
 
 - title: "The Iron Claw"
+  genres: [Biography, Sport]
   year: 2024
   rating: "8/10"
   notes: "Watched 09 Feb 2024"
 
 - title: "Ferrari"
+  genres: [Biography, Drama]
   year: 2023
   rating: "7/10"
   notes: "Watched 29 Dec 2023"
 
 - title: "Santa Claus: The Movie 4K Restoration"
+  genres: [Fantasy, Family]
   year: 2023
   rating: "6/10"
   notes: "Watched 19 Dec 2023"
 
 - title: "Wonka"
+  genres: [Musical, Fantasy]
   year: 2023
   rating: "8/10"
   notes: "Watched 09 Dec 2023"
 
 - title: "The Marvels"
+  genres: [Action, Sci-Fi]
   year: 2023
   rating: "6/10"
   notes: "Watched 13 Nov 2023"
 
 - title: "The Nun II"
+  genres: [Horror, Mystery]
   year: 2023
   rating: "4/10"
   notes: "Watched 09 Sep 2023"
 
 - title: "Oppenheimer"
+  genres: [Biography, History]
   year: 2023
   rating: "8/10"
   notes: "Watched 21 Jul 2023"
 
 - title: "The Flash"
+  genres: [Action, Sci-Fi]
   year: 2023
   rating: "7/10"
   notes: "Watched 17 Jun 2023"
 
 - title: "Fast X"
+  genres: [Action, Crime]
   year: 2023
   rating: "7/10"
   notes: "Watched 19 May 2023"
 
 - title: "Guardians Of The Galaxy Vol. 3"
+  genres: [Sci-Fi, Adventure]
   year: 2023
   rating: "9/10"
   notes: "Watched 03 May 2023"
 
 - title: "Missing"
+  genres: [Mystery, Thriller]
   year: 2023
   rating: "7/10"
   notes: "Watched 25 Apr 2023"
 
 - title: "Evil Dead Rise"
+  genres: [Horror]
   year: 2023
   rating: "6/10"
   notes: "Watched 21 Apr 2023"
 
 - title: "The Super Mario Bros. Movie"
+  genres: [Animation, Adventure]
   year: 2023
   rating: "5/10"
   notes: "Watched 05 Apr 2023"
 
 - title: "Shazam! Fury of the Gods"
+  genres: [Action, Fantasy]
   year: 2023
   rating: "7/10"
   notes: "Watched 17 Mar 2023"
 
 - title: "65"
+  genres: [Sci-Fi, Adventure]
   year: 2023
   rating: "4/10"
   notes: "Watched 11 Mar 2023"
 
 - title: "Creed III"
+  genres: [Drama, Sport]
   year: 2023
   rating: "8/10"
   notes: "Watched 04 Mar 2023"
 
 - title: "Cocaine Bear"
+  genres: [Comedy, Horror]
   year: 2023
   rating: "5/10"
   notes: "Watched 24 Feb 2023"
 
 - title: "Ant-Man and the Wasp: Quantumania"
+  genres: [Action, Sci-Fi]
   year: 2023
   rating: "6/10"
   notes: "Watched 19 Feb 2023"
 
 - title: "Puss in Boots: The Last Wish"
+  genres: [Animation, Adventure]
   year: 2023
   rating: "8/10"
   notes: "Watched 08 Feb 2023"
 
 - title: "Knock at the Cabin"
+  genres: [Thriller, Horror]
   year: 2023
   rating: "6/10"
   notes: "Watched 05 Feb 2023"
 
 - title: "Plane"
+  genres: [Action, Thriller]
   year: 2023
   rating: "9/10"
   notes: "Watched 02 Feb 2023"
 
 - title: "The Polar Express"
+  genres: [Animation, Family]
   year: 2022
   rating: "8/10"
   notes: "Watched 24 Dec 2022"
 
 - title: "Avatar: The Way of Water"
+  genres: [Sci-Fi, Adventure]
   year: 2022
   rating: "10/10"
   notes: "Watched 16 Dec 2022"
 
 - title: "Pray For The Devil"
+  genres: [Horror]
   year: 2022
   rating: "5/10"
   notes: "Watched 28 Oct 2022"
 
 - title: "Black Adam"
+  genres: [Action, Fantasy]
   year: 2022
   rating: "7/10"
   notes: "Watched 23 Oct 2022"
 
 - title: "Halloween Ends"
+  genres: [Horror, Thriller]
   year: 2022
   rating: "6/10"
   notes: "Watched 15 Oct 2022"
 
 - title: "Smile"
+  genres: [Horror, Mystery]
   year: 2022
   rating: "7/10"
   notes: "Watched 26 Sep 2022"
 
 - title: "See How They Run"
+  genres: [Mystery, Comedy]
   year: 2022
   rating: "6/10"
   notes: "Watched 22 Sep 2022"
 
 - title: "Top Gun: Maverick"
+  genres: [Action, Drama]
   year: 2022
   rating: "10/10"
   notes: "Watched 03 Sep 2022"
 
 - title: "Fall"
+  genres: [Thriller, Adventure]
   year: 2022
   rating: "5/10"
   notes: "Watched 30 Aug 2022"
 
 - title: "The Invitation"
+  genres: [Horror, Thriller]
   year: 2022
   rating: "4/10"
   notes: "Watched 25 Aug 2022"
 
 - title: "Bullet Train"
+  genres: [Action, Comedy]
   year: 2022
   rating: "8/10"
   notes: "Watched 22 Aug 2022"
 
 - title: "Orphan: First Kill"
+  genres: [Horror, Thriller]
   year: 2022
   rating: "6/10"
   notes: "Watched 19 Aug 2022"
 
 - title: "Nope"
+  genres: [Horror, Sci-Fi]
   year: 2022
   rating: "6/10"
   notes: "Watched 12 Aug 2022"
 
 - title: "DC League of Super-Pets"
+  genres: [Animation, Comedy]
   year: 2022
   rating: "7/10"
   notes: "Watched 02 Aug 2022"
