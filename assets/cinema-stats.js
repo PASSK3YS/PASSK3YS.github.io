@@ -25,7 +25,11 @@
         const list = element('ol');
         for (const film of films) {
             const item = element('li');
-            item.append(element('b', film.title), element('span', film.rating),
+            const title = element('button', film.title, 'film-link');
+            title.type = 'button';
+            title.dataset.film = film.year + '|' + film.title;
+            title.setAttribute('aria-haspopup', 'dialog');
+            item.append(title, element('span', film.rating),
                 element('small', [film.notes, ...film.genres].join(' · ')));
             list.append(item);
         }

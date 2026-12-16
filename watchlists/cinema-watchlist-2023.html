@@ -164,7 +164,7 @@ permalink: /cinema-watchlist/2023/
 
 {% assign rated = site.data["movie-ratings"] | where: "year", 2023 %}
 <div class="movie-grid" id="movieGrid">
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Ferrari">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/LyCOcGqOTyTmaXu2TK8LfGveIb.jpg" alt="Ferrari">
         <div class="movie-info">
             <h2 class="movie-title">Ferrari</h2>
@@ -172,7 +172,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Ferrari" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Santa Claus: The Movie 4K Restoration">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/tZvGQF2623FD0MZgvOy18J5d7x5.jpg" alt="Santa Claus: The Movie 4K Restoration">
         <div class="movie-info">
             <h2 class="movie-title">Santa Claus: The Movie 4K Restoration</h2>
@@ -180,7 +180,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Santa Claus: The Movie 4K Restoration" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Wonka">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/fElUqYyb8AjbIGzBU00EadhJAdq.jpg" alt="Wonka">
         <div class="movie-info">
             <h2 class="movie-title">Wonka</h2>
@@ -188,7 +188,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Wonka" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|The Marvels">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/9GBhzXMFjgcZ3FdR9w3bUMMTps5.jpg" alt="The Marvels">
         <div class="movie-info">
             <h2 class="movie-title">The Marvels</h2>
@@ -196,7 +196,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "The Marvels" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|The Nun II">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/5gzzkR7y3hnY8AD1wXjCnVlHba5.jpg" alt="The Nun II">
         <div class="movie-info">
             <h2 class="movie-title">The Nun II</h2>
@@ -204,7 +204,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "The Nun II" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Oppenheimer">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Oppenheimer">
         <div class="movie-info">
             <h2 class="movie-title">Oppenheimer</h2>
@@ -212,7 +212,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Oppenheimer" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|The Flash">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg" alt="The Flash">
         <div class="movie-info">
             <h2 class="movie-title">The Flash</h2>
@@ -220,7 +220,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "The Flash" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Fast X">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/fiVW06jE7z9YnO4trhaMEdclSiC.jpg" alt="Fast X">
         <div class="movie-info">
             <h2 class="movie-title">Fast X</h2>
@@ -228,7 +228,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Fast X" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Guardians Of The Galaxy Vol. 3">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg" alt="Guardians Of The Galaxy Vol. 3">
         <div class="movie-info">
             <h2 class="movie-title">Guardians Of The Galaxy Vol. 3</h2>
@@ -236,7 +236,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Guardians Of The Galaxy Vol. 3" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Missing">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/wEOUYSU5Uf8J7152PT6jdb5233Y.jpg" alt="Missing">
         <div class="movie-info">
             <h2 class="movie-title">Missing</h2>
@@ -244,7 +244,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Missing" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Evil Dead Rise">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/5ik4ATKmNtmJU6AYD0bLm56BCVM.jpg" alt="Evil Dead Rise">
         <div class="movie-info">
             <h2 class="movie-title">Evil Dead Rise</h2>
@@ -252,7 +252,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Evil Dead Rise" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-     <div class="movie-card">
+     <div class="movie-card" data-film="2023|The Super Mario Bros. Movie">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg" alt="The Super Mario Bros. Movie">
         <div class="movie-info">
             <h2 class="movie-title">The Super Mario Bros. Movie</h2>
@@ -260,7 +260,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "The Super Mario Bros. Movie" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Shazam! Fury of the Gods">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/3GrRgt6CiLIUXUtoktcv1g2iwT5.jpg" alt="Shazam! Fury of the Gods">
         <div class="movie-info">
             <h2 class="movie-title">Shazam! Fury of the Gods</h2>
@@ -268,7 +268,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Shazam! Fury of the Gods" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|65">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/rzRb63TldOKdKydCvWJM8B6EkPM.jpg" alt="65">
         <div class="movie-info">
             <h2 class="movie-title">65</h2>
@@ -276,7 +276,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "65" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Creed III">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/cvsXj3I9Q2iyyIo95AecSd1tad7.jpg" alt="Creed III">
         <div class="movie-info">
             <h2 class="movie-title">Creed III</h2>
@@ -284,7 +284,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Creed III" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Cocaine Bear">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/gOnmaxHo0412UVr1QM5Nekv1xPi.jpg" alt="Cocaine Bear">
         <div class="movie-info">
             <h2 class="movie-title">Cocaine Bear</h2>
@@ -292,7 +292,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Cocaine Bear" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Ant-Man and the Wasp: Quantumania">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/qnqGbB22YJ7dSs4o6M7exTpNxPz.jpg" alt="Ant-Man and the Wasp: Quantumania">
         <div class="movie-info">
             <h2 class="movie-title">Ant-Man and the Wasp: Quantumania</h2>
@@ -300,7 +300,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Ant-Man and the Wasp: Quantumania" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Puss in Boots: The Last Wish">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/kuf6dutpsT0vSVehic3EZIqkOBt.jpg" alt="Puss in Boots: The Last Wish">
         <div class="movie-info">
             <h2 class="movie-title">Puss in Boots: The Last Wish</h2>
@@ -308,7 +308,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Puss in Boots: The Last Wish" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Knock at the Cabin">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/dm06L9pxDOL9jNSK4Cb6y139rrG.jpg" alt="Knock at the Cabin">
         <div class="movie-info">
             <h2 class="movie-title">Knock at the Cabin</h2>
@@ -316,7 +316,7 @@ permalink: /cinema-watchlist/2023/
             <p class="movie-genres">{% assign film = rated | where: "title", "Knock at the Cabin" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
-    <div class="movie-card">
+    <div class="movie-card" data-film="2023|Plane">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/oJRsTQR47pyjSJCZYpOfbycpNBR.jpg" alt="Plane">
         <div class="movie-info">
             <h2 class="movie-title">Plane</h2>

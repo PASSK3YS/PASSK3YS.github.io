@@ -480,5 +480,8 @@
             });
         });
     </script>
+{% if page.url contains '/cinema-' %}
+    {% include film-dialog.html %}
+    {% endif %}
 </body>
 </html>

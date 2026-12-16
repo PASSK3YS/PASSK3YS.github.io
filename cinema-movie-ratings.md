@@ -218,7 +218,7 @@ permalink: /cinema-movie-ratings/
 </div>
 
 {% assign latest_movie = site.data["movie-ratings"] | first %}
-<div class="featured-movie tline">
+<div class="featured-movie tline" data-film="{{ latest_movie.year }}|{{ latest_movie.title | escape }}">
     <img src="{{ latest_movie.poster }}" alt="{{ latest_movie.title }} Poster" class="featured-poster" onerror="this.style.display='none'">
     <div class="featured-details">
         <h2>{{ latest_movie.title }}</h2>
@@ -241,7 +241,7 @@ permalink: /cinema-movie-ratings/
         </thead>
         <tbody id="movie-table-body">
             {% for movie in site.data["movie-ratings"] %}
-            <tr class="movie-row" data-year="{{ movie.year }}">
+            <tr class="movie-row" data-film="{{ movie.year }}|{{ movie.title | escape }}" data-year="{{ movie.year }}">
                 <td style="font-weight: 700; color: var(--text);">{{ movie.title | escape }}</td>
                 <td class="genres">{{ movie.genres | join: " · " }}</td>
                 <td style="color: var(--text-muted);">{{ movie.year }}</td>

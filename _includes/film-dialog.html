@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="/assets/film-dialog.css">
+<dialog id="film-dialog" aria-labelledby="film-title">
+    <form method="dialog">
+        <span>$ cinema --details</span>
+        <button aria-label="Close movie details" autofocus>×</button>
+    </form>
+    <div class="film-body">
+        <div class="film-cover" aria-hidden="true"></div>
+        <div>
+            <h2 id="film-title"></h2>
+            <div class="film-meta"></div>
+            <p class="film-log"></p>
+            <p class="film-summary"></p>
+            <dl></dl>
+            <div class="film-actions"></div>
+        </div>
+    </div>
+</dialog>
+<script id="film-catalog" type="application/json">{{ site.data["movie-details"] | jsonify | replace: '</', '<\/' }}</script>
+{% unless page.url == '/cinema-stats/' %}
+<script id="cinema-data" type="application/json">{{ site.data["movie-ratings"] | jsonify | replace: '</', '<\/' }}</script>
+{% endunless %}
+<script defer src="/assets/film-dialog.js"></script>
