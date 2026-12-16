@@ -218,7 +218,7 @@ permalink: /cinema-movie-ratings/
 </div>
 
 {% assign latest_movie = site.data["movie-ratings"] | first %}
-<div class="featured-movie tline" data-film="{{ latest_movie.year }}|{{ latest_movie.title | escape }}">
+<div class="featured-movie tline">
     <img src="{{ latest_movie.poster }}" alt="{{ latest_movie.title }} Poster" class="featured-poster" onerror="this.style.display='none'">
     <div class="featured-details">
         <h2>{{ latest_movie.title }}</h2>

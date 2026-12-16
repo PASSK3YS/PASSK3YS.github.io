@@ -480,7 +480,7 @@
             });
         });
     </script>
-{% if page.url contains '/cinema-' %}
+    {% if page.url contains '/cinema-watchlist/' or page.url == '/cinema-stats/' %}
     {% include film-dialog.html %}
     {% endif %}
 </body>
