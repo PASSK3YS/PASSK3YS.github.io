@@ -71,7 +71,7 @@ permalink: /cinema-watchlist/2023/
 
 .movie-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 14px;
     margin-top: 20px;
 }
@@ -103,7 +103,9 @@ permalink: /cinema-watchlist/2023/
     transition: filter 0.3s ease;
 }
 .movie-card:hover .movie-thumbnail { filter: grayscale(0) contrast(1); }
+.movie-genres { color: var(--text-muted); font-size: .78rem; margin: 6px 0 0; line-height: 1.5; }
 .movie-info {
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     text-align: left;
@@ -152,6 +154,7 @@ permalink: /cinema-watchlist/2023/
         <a href="/cinema-watchlist/2026/">[2026]</a>
         <span class="yr-sep">|</span>
         <a href="/cinema-movie-ratings/">[ratings]</a>
+        <a href="/cinema-stats/">[stats]</a>
     </div>
     <div class="controls-container">
         <span class="watch-count" id="totalCount"></span>
@@ -159,12 +162,14 @@ permalink: /cinema-watchlist/2023/
     </div>
 </div>
 
+{% assign rated = site.data["movie-ratings"] | where: "year", 2023 %}
 <div class="movie-grid" id="movieGrid">
     <div class="movie-card">
         <img class="movie-thumbnail" src="https://image.tmdb.org/t/p/w342/LyCOcGqOTyTmaXu2TK8LfGveIb.jpg" alt="Ferrari">
         <div class="movie-info">
             <h2 class="movie-title">Ferrari</h2>
             <p class="movie-date">29 December</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Ferrari" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -172,6 +177,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Santa Claus: The Movie 4K Restoration</h2>
             <p class="movie-date">19 December</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Santa Claus: The Movie 4K Restoration" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -179,6 +185,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Wonka</h2>
             <p class="movie-date">9 December</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Wonka" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -186,6 +193,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">The Marvels</h2>
             <p class="movie-date">13 November</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "The Marvels" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -193,6 +201,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">The Nun II</h2>
             <p class="movie-date">9 September</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "The Nun II" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -200,6 +209,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Oppenheimer</h2>
             <p class="movie-date">21 July</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Oppenheimer" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -207,6 +217,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">The Flash</h2>
             <p class="movie-date">17 June</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "The Flash" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -214,6 +225,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Fast X</h2>
             <p class="movie-date">19 May</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Fast X" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -221,6 +233,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Guardians Of The Galaxy Vol. 3</h2>
             <p class="movie-date">3 May</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Guardians Of The Galaxy Vol. 3" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -228,6 +241,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Missing</h2>
             <p class="movie-date">25 April</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Missing" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -235,6 +249,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Evil Dead Rise</h2>
             <p class="movie-date">21 April</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Evil Dead Rise" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
      <div class="movie-card">
@@ -242,6 +257,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">The Super Mario Bros. Movie</h2>
             <p class="movie-date">05 April</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "The Super Mario Bros. Movie" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -249,6 +265,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Shazam! Fury of the Gods</h2>
             <p class="movie-date">17 March</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Shazam! Fury of the Gods" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -256,6 +273,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">65</h2>
             <p class="movie-date">11 March</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "65" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -263,6 +281,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Creed III</h2>
             <p class="movie-date">4 March</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Creed III" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -270,6 +289,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Cocaine Bear</h2>
             <p class="movie-date">24 February</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Cocaine Bear" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -277,6 +297,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Ant-Man and the Wasp: Quantumania</h2>
             <p class="movie-date">19 February</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Ant-Man and the Wasp: Quantumania" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -284,6 +305,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Puss in Boots: The Last Wish</h2>
             <p class="movie-date">8 February</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Puss in Boots: The Last Wish" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -291,6 +313,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Knock at the Cabin</h2>
             <p class="movie-date">5 February</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Knock at the Cabin" | first %}{{ film.genres | join: " · " }}</p>
         </div>
     </div>
     <div class="movie-card">
@@ -298,6 +321,7 @@ permalink: /cinema-watchlist/2023/
         <div class="movie-info">
             <h2 class="movie-title">Plane</h2>
             <p class="movie-date">2 February</p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Plane" | first %}{{ film.genres | join: " · " }}</p>
     </div>
 </div>
 

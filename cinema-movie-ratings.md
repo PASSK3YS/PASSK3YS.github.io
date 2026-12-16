@@ -122,7 +122,29 @@ permalink: /cinema-movie-ratings/
         white-space: nowrap;
     }
 
-    .ratings-table td:last-child { white-space: normal; min-width: 160px; }
+    .ratings-table td:is(:first-child, :nth-child(2), :last-child) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+    }
+    .ratings-table td:first-child { width: 34%; }
+    .ratings-table td:nth-child(2) { color: var(--text-muted); }
+    .ratings-table .movie-row[hidden], .featured-movie[hidden] { display: none; }
+    @media (max-width: 740px) {
+        .ratings-table, .ratings-table tbody { display: block; }
+        .ratings-table thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+        .ratings-table .movie-row {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            gap: 6px 10px;
+            padding: 14px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .ratings-table td, .ratings-table td:first-child { padding: 0; width: auto; border: none; }
+        .ratings-table td:nth-child(4) { grid-area: 1 / 2; }
+        .ratings-table td:nth-child(3) { display: none; }
+        .ratings-table td:is(:nth-child(2), :last-child) { grid-column: 1 / -1; }
+    }
 
     .ratings-table th {
         color: var(--accent);
@@ -187,7 +209,11 @@ permalink: /cinema-movie-ratings/
                     <option value="{{ year }}">Year: {{ year }}</option>
                 {% endfor %}
             </select>
+            <select id="genre-filter" aria-label="Filter by genre">
+                <option value="">All genres</option>
+            </select>
         </span>
+        <a href="/cinema-stats/">[stats]</a>
     </div>
 </div>
 
@@ -196,7 +222,7 @@ permalink: /cinema-movie-ratings/
     <img src="{{ latest_movie.poster }}" alt="{{ latest_movie.title }} Poster" class="featured-poster" onerror="this.style.display='none'">
     <div class="featured-details">
         <h2>{{ latest_movie.title }}</h2>
-        <div style="font-size: 0.9rem; font-weight: 700; color: var(--text);">{{ latest_movie.year }}</div>
+        <div style="font-size: 0.9rem; font-weight: 700; color: var(--text);">{{ latest_movie.year }} · {{ latest_movie.genres | join: " · " }}</div>
         <p style="color: var(--text-muted); margin: 0; font-size: 0.8rem;">{{ latest_movie.notes }}</p>
         <div class="huge-rating">{{ latest_movie.rating }}</div>
     </div>
@@ -207,15 +233,17 @@ permalink: /cinema-movie-ratings/
         <thead>
             <tr>
                 <th>Title</th>
+                <th>Genres</th>
                 <th>Year</th>
                 <th>Rating</th>
                 <th>Date Watched</th>
             </tr>
         </thead>
         <tbody id="movie-table-body">
-            {% for movie in site.data["movie-ratings"] offset: 1 %}
+            {% for movie in site.data["movie-ratings"] %}
             <tr class="movie-row" data-year="{{ movie.year }}">
-                <td style="font-weight: 700; color: var(--text);">{{ movie.title }}</td>
+                <td style="font-weight: 700; color: var(--text);">{{ movie.title | escape }}</td>
+                <td class="genres">{{ movie.genres | join: " · " }}</td>
                 <td style="color: var(--text-muted);">{{ movie.year }}</td>
                 <td><span class="rating-badge">{{ movie.rating }}</span></td>
                 <td style="color: var(--text-muted);">{{ movie.notes }}</td>
@@ -225,6 +253,7 @@ permalink: /cinema-movie-ratings/
     </table>
 </div>
 
+<p id="ratings-empty" hidden>No films match these filters.</p>
 <div class="section-cmd tline">
     <div class="prompt-line" style="margin-top: 22px;">
         <span class="prompt">$</span><span class="term-cursor"></span>
@@ -232,20 +261,24 @@ permalink: /cinema-movie-ratings/
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const filter = document.getElementById('year-filter');
-        const rows = document.querySelectorAll('.movie-row');
+(() => {
+    const year = document.querySelector('#year-filter');
+    const genre = document.querySelector('#genre-filter');
+    const films = Array.from(document.querySelectorAll('.movie-row'), row => ({
+        row, genres: row.querySelector('.genres').textContent.split(' · ')
+    }));
+    const genres = new Set(films.flatMap(film => film.genres).filter(Boolean));
+    [...genres].sort().forEach(name => genre.add(new Option(name, name)));
 
-        filter.addEventListener("change", function() {
-            const selectedYear = this.value;
-            
-            rows.forEach(row => {
-                if (selectedYear === 'all' || row.getAttribute('data-year') === selectedYear) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        });
-    });
+    function filter() {
+        for (const { row, genres } of films) {
+            row.hidden = (year.value !== 'all' && year.value !== row.dataset.year)
+                || (genre.value && !genres.includes(genre.value));
+        }
+        document.querySelector('.featured-movie').hidden = !films.length || films[0].row.hidden;
+        document.querySelector('#ratings-empty').hidden = films.some(film => !film.row.hidden);
+    }
+    year.onchange = genre.onchange = filter;
+    filter();
+})();
 </script>
