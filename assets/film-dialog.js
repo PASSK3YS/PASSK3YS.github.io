@@ -8,10 +8,10 @@
         catalog[key] = { ...catalog[key], ...movie };
     }
 
-    // Keep cards and table rows semantic. Their title buttons provide keyboard access.
+    // Give each movie card a keyboard-accessible title button.
     const year = location.pathname.match(/cinema-watchlist\/(\d+)/)?.[1];
-    for (const row of document.querySelectorAll('.movie-card, .featured-movie, .movie-row')) {
-        const title = row.querySelector('h2, td');
+    for (const row of document.querySelectorAll('.movie-card, .featured-movie')) {
+        const title = row.querySelector('h2');
         if (!row.dataset.film) row.dataset.film = year + '|' + title.textContent.trim();
         const button = document.createElement('button');
         button.type = 'button';

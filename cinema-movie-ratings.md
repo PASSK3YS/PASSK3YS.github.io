@@ -241,7 +241,7 @@ permalink: /cinema-movie-ratings/
         </thead>
         <tbody id="movie-table-body">
             {% for movie in site.data["movie-ratings"] %}
-            <tr class="movie-row" data-film="{{ movie.year }}|{{ movie.title | escape }}" data-year="{{ movie.year }}">
+            <tr class="movie-row" data-year="{{ movie.year }}">
                 <td style="font-weight: 700; color: var(--text);">{{ movie.title | escape }}</td>
                 <td class="genres">{{ movie.genres | join: " · " }}</td>
                 <td style="color: var(--text-muted);">{{ movie.year }}</td>
