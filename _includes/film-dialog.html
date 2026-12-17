@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/assets/film-dialog.css?v=2">
+<link rel="stylesheet" href="/assets/film-dialog.css?v=3">
 <template id="imdb-icon">
     <svg aria-hidden="true" width="35" height="18" viewBox="0 0 70 36">
         <rect width="70" height="36" rx="5" fill="#f5c518"/>
@@ -28,9 +28,18 @@
             <div class="film-actions"></div>
         </div>
     </div>
+    <section class="film-cast" aria-labelledby="top-cast" hidden>
+        <h3 id="top-cast">Top Cast</h3>
+        <div class="cast-grid"></div>
+        <details class="cast-credits" hidden>
+            <summary>Photo credits</summary>
+            <p>Wikimedia Commons portraits, cropped to circles for display.</p>
+            <div></div>
+        </details>
+    </section>
 </dialog>
 <script id="film-catalog" type="application/json">{{ site.data["movie-details"] | jsonify | replace: '</', '<\/' }}</script>
 {% unless page.url == '/cinema-stats/' %}
 <script id="cinema-data" type="application/json">{{ site.data["movie-ratings"] | jsonify | replace: '</', '<\/' }}</script>
 {% endunless %}
-<script defer src="/assets/film-dialog.js?v=2"></script>
+<script defer src="/assets/film-dialog.js?v=3"></script>

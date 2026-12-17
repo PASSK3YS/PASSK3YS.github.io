@@ -21,6 +21,61 @@
         title.replaceChildren(button);
     }
 
+    let portraits;
+    function attributionLink(label, url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.textContent = label;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
+    }
+
+    async function showCast(cast = []) {
+        const grid = select('.cast-grid');
+        const credits = select('.cast-credits');
+        const sources = credits.querySelector('div');
+        grid.replaceChildren();
+        sources.replaceChildren();
+        credits.open = false;
+        credits.hidden = true;
+        select('.film-cast').hidden = !cast.length;
+        if (!cast.length) return;
+
+        const members = cast.map(name => {
+            const member = document.createElement('div');
+            const face = document.createElement('span');
+            face.className = 'cast-face';
+            face.setAttribute('aria-hidden', 'true');
+            face.textContent = name.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
+            member.append(face, name);
+            grid.append(member);
+            return { name, face };
+        });
+
+        // Fetch the shared credits once, and request only the open film's photos.
+        portraits ??= fetch('/assets/cast-photos.json').then(response => {
+            if (!response.ok) throw new Error('Portraits unavailable');
+            return response.json();
+        }).catch(() => { portraits = null; return {}; });
+        const photos = await portraits;
+        if (!dialog.open || !members[0].face.isConnected) return;
+        for (const { name, face } of members) {
+            const photo = photos[name];
+            if (!photo?.image) continue;
+            const image = new Image(120, 120);
+            image.alt = '';
+            image.referrerPolicy = 'no-referrer';
+            image.onload = () => face.replaceChildren(image);
+            image.src = photo.image;
+            const credit = document.createElement('p');
+            const license = photo.url ? attributionLink(photo.license, photo.url) : photo.license;
+            credit.append(attributionLink(name, photo.source), ' — ', photo.author, ' · ', license);
+            sources.append(credit);
+            credits.hidden = false;
+        }
+    }
+
     function show(row) {
         const key = row.dataset.film;
         const film = catalog[key] || {};
@@ -46,12 +101,11 @@
         select('.film-summary').textContent = film.summary || '';
         const credits = select('dl');
         credits.replaceChildren();
-        for (const [label, names] of [['Director', film.director], ['Cast', film.cast]]) {
-            if (!names?.length) continue;
+        if (film.director?.length) {
             const dt = document.createElement('dt');
-            dt.textContent = label;
+            dt.textContent = 'Director';
             const dd = document.createElement('dd');
-            dd.textContent = names.join(', ');
+            dd.textContent = film.director.join(', ');
             credits.append(dt, dd);
         }
         const actions = select('.film-actions');
@@ -72,6 +126,7 @@
             ? film.rottenTomatoes : 'search?search=' + encodeURIComponent(title);
         link('Rotten Tomatoes ↗', 'https://www.rottentomatoes.com/' + path, 'tomato-icon');
         dialog.showModal();
+        showCast(film.cast);
         dialog.scrollTop = 0;
     }
 
