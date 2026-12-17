@@ -353,6 +353,7 @@
         }
     </style>
 
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title | xml_escape }} - Blog (RSS)" href="{{ '/feed.xml' | absolute_url | xml_escape }}" />
     <link rel="alternate" type="application/feed+json" title="{{ site.title }} - Blog" href="{{ '/feed.json' | prepend: site.baseurl | prepend: site.url }}" />
 </head>
 <body>
