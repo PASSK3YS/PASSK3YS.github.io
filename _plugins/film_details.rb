@@ -43,7 +43,7 @@ module FilmDetails
       'release' => values.call('P577').first&.dig('time')&.slice(1, 4),
       'director' => directors.filter_map(&label), 'cast' => cast.filter_map(&label),
       'minutes' => duration && duration['amount'].to_i,
-      'imdb' => values.call('P345').first, 'tmdb' => values.call('P4947').first
+      'imdb' => values.call('P345').first, 'rottenTomatoes' => values.call('P1258').find { |id| id.start_with?('m/') }
     }.compact
   end
 end

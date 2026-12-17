@@ -56,9 +56,10 @@
         }
         const actions = select('.film-actions');
         actions.replaceChildren();
-        function link(text, href) {
+        function link(text, href, icon) {
             const a = document.createElement('a');
-            a.textContent = text;
+            if (icon) a.append(document.getElementById(icon).content.cloneNode(true));
+            a.append(text);
             a.href = href;
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
@@ -66,8 +67,10 @@
         }
         if (film.trailer) link('▶ Trailer', 'https://www.youtube.com/watch?v=' + film.trailer);
         else link('Find trailer', 'https://www.youtube.com/results?search_query=' + query + '+official+trailer');
-        link('IMDb ↗', 'https://www.imdb.com/' + (film.imdb ? 'title/' + film.imdb + '/' : 'find/?q=' + query));
-        link('TMDB ↗', 'https://www.themoviedb.org/' + (film.tmdb ? 'movie/' + film.tmdb : 'search/movie?query=' + query));
+        link('IMDb ↗', 'https://www.imdb.com/' + (film.imdb ? 'title/' + film.imdb + '/' : 'find/?q=' + query), 'imdb-icon');
+        const path = /^m\/[a-z0-9_-]+$/i.test(film.rottenTomatoes)
+            ? film.rottenTomatoes : 'search?search=' + encodeURIComponent(title);
+        link('Rotten Tomatoes ↗', 'https://www.rottentomatoes.com/' + path, 'tomato-icon');
         dialog.showModal();
         dialog.scrollTop = 0;
     }
