@@ -197,12 +197,6 @@ permalink: /tools/standard-notes-themes/
   box-shadow:inset 3px 0 var(--tone),inset 0 1px rgb(211 190 255 / 14%);
 }
 
-.sn-more {
-    margin-top: 30px;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-}
 </style>
 
 <div class="page-content sn-shell">
@@ -261,10 +255,6 @@ permalink: /tools/standard-notes-themes/
 <div class="actions"><b aria-live="polite"></b><a href="https://github.com/PASSK3YS">GitHub ↗</a><button type="button">Copy install link</button></div>
 <details><summary>How to install</summary><p>In Standard Notes, open Preferences → Plugins → Install Custom Plugin and paste the link below.</p><input readonly aria-label="Install link"><p class="community">Also available in the Standard Notes Community Plugins repository.</p></details>
 </div>
-
-  <hr>
-
-  <p class="sn-more">More themes to be added soon. Check back later :-)</p>
 </div>
 
 
