@@ -112,6 +112,67 @@ permalink: /tools/standard-notes-themes/
 #snKC .app.focus .panes{grid-template-columns:100%}
 #snKC .app.focus .folders,#snKC .app.focus .index{display:none}
 #snKC .app .folders button{overflow-wrap:anywhere;gap:5px}
+
+#snKC .choices small{font-size:10px;color:var(--text-muted);border:1px solid var(--edge);padding:2px 4px;border-radius:4px}
+#snKC .choices button{max-width:100%;flex-wrap:wrap}
+#snKC .app[data-effect] :is(.folders,.index) button:focus-visible{outline-offset:-2px}
+
+#snKC .app[data-effect="terminal"]{
+  --sel:#20382b;
+  --phosphor:#a3f8c2;
+  --glow:rgb(117 246 169 / 23%);
+  --scan:repeating-linear-gradient(to bottom,transparent 0 2px,rgb(0 0 0 / 18%) 2px 3px);
+  --console:"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font-family:Lato,sans-serif;
+}
+#snKC [data-effect="terminal"] :is(.folders,.results){
+  background-image:var(--scan),radial-gradient(ellipse at 20% 0%,#1e3629,transparent 70%);
+}
+#snKC [data-effect="terminal"] .folders,
+#snKC [data-effect="terminal"] .search input{font-family:var(--console)}
+#snKC [data-effect="terminal"] .folders h4{
+  color:var(--phosphor);letter-spacing:.11em;text-transform:uppercase;
+  text-shadow:0 0 9px var(--glow);opacity:1;
+}
+#snKC [data-effect="terminal"] .folders button[aria-pressed=true]{
+  background-image:linear-gradient(90deg,rgb(117 246 169 / 12%),transparent 90%);
+  box-shadow:inset 2px 0 var(--phosphor);
+}
+#snKC [data-effect="terminal"] .search{
+  background:var(--scan) #0b1711;border-radius:2px;box-shadow:inset 0 1px 6px #070d09;
+  caret-color:var(--phosphor);
+}
+#snKC [data-effect="terminal"] .search svg{display:none}
+#snKC [data-effect="terminal"] .search::before{
+  content:"›_" / "";color:var(--phosphor);font:600 18px/1 var(--console);text-shadow:0 0 8px var(--glow);
+}
+#snKC [data-effect="terminal"] .search:focus-within{
+  border-color:var(--phosphor);box-shadow:inset 0 1px 6px #070d09,0 0 10px var(--glow);
+}
+#snKC [data-effect="terminal"] :is(.folders,.index) :focus-visible{outline-color:var(--phosphor)}
+#snKC [data-effect="terminal"] .results button[aria-pressed=true]{
+  background:var(--scan),linear-gradient(90deg,rgb(117 246 169 / 19%),transparent 90%) #192b22;
+  box-shadow:inset 3px 0 var(--phosphor),inset 10px 0 16px -12px var(--phosphor),inset 0 1px rgb(163 248 194 / 17%);
+}
+
+#snKC .app[data-effect="glass"]{--sel:#302644}
+#snKC [data-effect="glass"] .folders{
+  background:radial-gradient(ellipse at 0 0,rgb(158 121 240 / 12%),transparent 64%) #181523;
+}
+#snKC [data-effect="glass"] .editor{background:#14131d}
+#snKC [data-effect="glass"] :is(.lineup,.tools){
+  background-image:linear-gradient(105deg,rgb(179 147 255 / 8%),transparent 75%);
+  border-bottom-color:#3e354e;
+}
+#snKC [data-effect="glass"] :is(.folders h4,.lineup,.tools){box-shadow:inset 0 -1px rgb(192 162 255 / 15%)}
+#snKC [data-effect="glass"] .search{border-color:#514662;border-radius:7px}
+#snKC [data-effect="glass"] .search:focus-within{border-color:var(--tone)}
+#snKC [data-effect="glass"] .folders button[aria-pressed=true]{box-shadow:inset 2px 0 var(--tone)}
+#snKC [data-effect="glass"] .results button[aria-pressed=true]{
+  background:linear-gradient(90deg,rgb(186 151 255 / 13%),transparent 70%) #2b223d;
+  box-shadow:inset 3px 0 var(--tone),inset 0 1px rgb(211 190 255 / 14%);
+}
+
 .sn-more {
     margin-top: 30px;
     font-family: 'JetBrains Mono', monospace;
@@ -182,12 +243,15 @@ permalink: /tools/standard-notes-themes/
 <script>
 (()=>{
 const root=document.getElementById('snKC'),q=s=>root.querySelector(s);
-const themes=[
-['Standard Blue','#f0f5fa','#e2e8f0','#0f172a','#2563eb','#cbd5e1','https://listed.to/p/gWG2LYgCPH'],
-['Standard Blue Dark','#030508','#0b101a','#7f9cf5','#587bf0','#1c2538','https://passk3ys.github.io/standard-blue-dark/ext.json'],
-['Dark Mint','#0f1b24','#152532','#a4f4a1','#7fc194','#1f3649','https://passk3ys.github.io/dark-mint-theme/ext.json'],
-['Lights Out','#000','#090909','#fff','#9c9c9c','#151515','https://listed.to/p/rna5qVOnkD'],
-['Coffee','#231713','#120A08','#EAE0D5','#D4A373','#120B09','https://listed.to/p/ufaeQELob3']];
+const themes = [
+  {name: "Standard Blue", bg: "#f0f5fa", side: "#e2e8f0", fg: "#0f172a", tone: "#2563eb", line: "#cbd5e1", body: "#1e293b", url: "https://listed.to/p/gWG2LYgCPH", repo: "standard-blue", community: true},
+  {name: "Standard Blue Dark", bg: "#030508", side: "#0b101a", fg: "#7f9cf5", tone: "#587bf0", line: "#1c2538", body: "#edf2fb", url: "https://passk3ys.github.io/standard-blue-dark/ext.json", repo: "standard-blue-dark", community: true},
+  {name: "Dark Mint", bg: "#0f1b24", side: "#152532", fg: "#a4f4a1", tone: "#7fc194", line: "#1f3649", body: "#7fc194", url: "https://passk3ys.github.io/dark-mint-theme/ext.json", repo: "dark-mint-theme", community: true},
+  {name: "Lights Out", bg: "#000", side: "#090909", fg: "#fff", tone: "#9c9c9c", line: "#151515", body: "#d6d6d6", url: "https://listed.to/p/rna5qVOnkD", repo: "lights-out", community: true},
+  {name: "Coffee", bg: "#231713", side: "#120A08", fg: "#EAE0D5", tone: "#D4A373", line: "#120B09", body: "#eae0d5", url: "https://listed.to/p/ufaeQELob3", repo: "coffee", community: false},
+  {name: "Terminal", bg: "#101513", side: "#151e19", fg: "#d6e4db", tone: "#8ce6ad", line: "#35463d", body: "#e0e8e3", url: "https://cdn.jsdelivr.net/gh/PASSK3YS/standard-notes-terminal@main/ext.json", repo: "standard-notes-terminal", experimental: true, effect: "terminal"},
+  {name: "Obsidian Glass", bg: "#12111a", side: "#1b1827", fg: "#f1ecfb", tone: "#c4adff", line: "#363043", body: "#ede8f5", url: "https://cdn.jsdelivr.net/gh/PASSK3YS/standard-notes-obsidian-glass@main/ext.json", repo: "standard-notes-obsidian-glass", experimental: true, effect: "glass"}
+];
 const copy=q('.actions button'),input=q('details input');
 const app=q('.app'),title=q('.title'),body=q('textarea'),search=q('.search input'),results=q('.results');
 const filters=[...root.querySelectorAll('[data-filter]')];
@@ -235,21 +299,35 @@ q('.closefolders').onclick=()=>app.classList.remove('showfolders');
 q('.backlist').onclick=()=>{app.classList.remove('focus');q('.expand').setAttribute('aria-pressed','false');app.classList.add('showlist')};
 q('.expand').onclick=()=>q('.expand').setAttribute('aria-pressed',app.classList.toggle('focus'));
 openNote(active);
-const buttons=themes.map(t=>{
-const b=document.createElement('button'),dot=document.createElement('i');
-b.type='button';
-dot.style.background='linear-gradient(120deg,'+t[1]+' 50%,'+t[4]+' 50%)';
-b.append(dot,t[0]);q('.choices').append(b);
-b.onclick=()=>select(t[0]);return b});
-function select(name){
-const t=themes.find(x=>x[0]===name)||themes[2];
-app.style.setProperty('--body',['#1e293b','#edf2fb','#7fc194','#d6d6d6','#eae0d5'][themes.indexOf(t)]);
-['bg','side','fg','tone','line'].forEach((key,i)=>q('.app').style.setProperty('--'+key,t[i+1]));
-buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(themes[i]===t)));
-q('.actions a').href='https://github.com/PASSK3YS/'+['standard-blue','standard-blue-dark','dark-mint-theme','lights-out','coffee'][themes.indexOf(t)];
-q('.community').hidden=t[0]==='Coffee';
-q('.actions b').textContent='$ '+t[0];input.value=t[6];copy.textContent='Copy install link'}
+const buttons = themes.map(theme => {
+  const button = document.createElement('button');
+  const dot = document.createElement('i');
+  button.type = 'button';
+  dot.style.background = `linear-gradient(120deg, ${theme.bg} 50%, ${theme.tone} 50%)`;
+  button.append(dot, theme.name);
+  if (theme.experimental) {
+    const badge = document.createElement('small');
+    badge.textContent = 'Experimental';
+    button.append(badge);
+  }
+  q('.choices').append(button);
+  button.onclick = () => select(theme);
+  return button;
+});
+function select(theme) {
+  if (theme.effect) app.dataset.effect = theme.effect;
+  else delete app.dataset.effect;
+  for (const key of ['bg','side','fg','tone','line','body']) {
+    app.style.setProperty('--' + key, theme[key]);
+  }
+  buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(themes[i] === theme)));
+  q('.actions a').href = 'https://github.com/PASSK3YS/' + theme.repo;
+  q('.community').hidden = !theme.community;
+  q('.actions b').textContent = '$ ' + theme.name;
+  input.value = theme.url;
+  copy.textContent = 'Copy install link';
+}
 copy.onclick=async()=>{const url=input.value;try{await navigator.clipboard.writeText(url);if(input.value===url)copy.textContent='Link copied ✓'}catch{q('details').open=true;input.select();copy.textContent='Select link to copy'}};
-select('Coffee');
+select(themes.find(theme => theme.name === 'Coffee'));
 })();
 </script>
