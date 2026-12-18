@@ -57,11 +57,10 @@ permalink: /tools/standard-notes-themes/
 #snKC .app :focus-visible{outline:2px solid var(--tone);outline-offset:1px}
 #snKC .results p{color:inherit}
 #snKC details input{font:13px var(--mono)}
-@container(max-width:620px){#snKC .choices button{font-size:11px}}
 #snKC .choices{display:flex;gap:6px;flex-wrap:wrap;margin:19px 0 12px}
 #snKC button{font:500 12px system-ui;background:transparent;color:inherit;border:1px solid var(--edge);border-radius:7px;min-height:44px;padding:7px 10px;display:flex;align-items:center;gap:6px}
 #snKC button[aria-pressed=true]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link);font-weight:700}
-#snKC .choices i{width:18px;height:18px;border-radius:50%;border:1px solid #8887}
+#snKC .choices i,#snKC .picker i{width:18px;height:18px;border-radius:50%;border:1px solid #8887}
 #snKC .app{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;overflow:hidden;font:13px/1.55 Lato,Arial,sans-serif}
 #snKC .actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px 0}
 #snKC details{border-top:1px dashed var(--edge);padding-top:12px;font-size:13px}
@@ -113,8 +112,33 @@ permalink: /tools/standard-notes-themes/
 #snKC .app.focus .folders,#snKC .app.focus .index{display:none}
 #snKC .app .folders button{overflow-wrap:anywhere;gap:5px}
 
-#snKC .choices small{font-size:10px;color:var(--text-muted);border:1px solid var(--edge);padding:2px 4px;border-radius:4px}
+#snKC .choices small,#snKC .picker small{font-size:10px;color:var(--text-muted);border:1px solid var(--edge);padding:2px 4px;border-radius:4px}
 #snKC .choices button{max-width:100%;flex-wrap:wrap}
+#snKC .picker{display:none}
+@container(max-width:620px){
+  #snKC .choices{display:none}
+  #snKC .picker{
+    display:flex;position:relative;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:18px 0 14px;padding:10px 32px 10px 12px;min-height:48px;
+    border:1px solid var(--edge);border-radius:7px;font:600 13px var(--mono);
+  }
+  #snKC .picker::after{
+    content:"";position:absolute;right:15px;top:calc(50% - 6px);
+    width:7px;height:7px;border:solid var(--link);border-width:0 2px 2px 0;
+    transform:rotate(45deg);pointer-events:none;
+  }
+  #snKC .picker:focus-within{outline:2px solid var(--link);outline-offset:2px}
+  #snKC .picker select{
+    position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;
+  }
+  #snKC .actions{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+  #snKC .actions b{grid-column:1/-1;font-size:14px}
+  #snKC .actions a,#snKC .actions button{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:48px;padding:8px 4px;border:1px solid var(--edge);border-radius:7px;
+  }
+  #snKC summary{min-height:44px;padding-block:10px}
+}
 #snKC .app[data-effect] :is(.folders,.index) button:focus-visible{outline-offset:-2px}
 
 #snKC .app[data-effect="terminal"]{
@@ -201,6 +225,10 @@ permalink: /tools/standard-notes-themes/
 
 <div id="snKC">
 <div class="choices" role="group" aria-label="Preview theme"></div>
+<div class="picker">
+  <i aria-hidden="true"></i><span aria-hidden="true"></span><small hidden aria-hidden="true">Experimental</small>
+  <select aria-label="Preview theme"></select>
+</div>
 <div class="app">
 <div class="panes">
 <div class="folders">
@@ -299,7 +327,11 @@ q('.closefolders').onclick=()=>app.classList.remove('showfolders');
 q('.backlist').onclick=()=>{app.classList.remove('focus');q('.expand').setAttribute('aria-pressed','false');app.classList.add('showlist')};
 q('.expand').onclick=()=>q('.expand').setAttribute('aria-pressed',app.classList.toggle('focus'));
 openNote(active);
+// The native select handles touch and keyboard input. Its visible label can wrap on narrow screens.
+const picker = q('.picker select');
+picker.onchange = () => select(themes[picker.selectedIndex]);
 const buttons = themes.map(theme => {
+  picker.add(new Option(theme.name + (theme.experimental ? ' (Experimental)' : ''), theme.name));
   const button = document.createElement('button');
   const dot = document.createElement('i');
   button.type = 'button';
@@ -315,6 +347,10 @@ const buttons = themes.map(theme => {
   return button;
 });
 function select(theme) {
+  picker.value = theme.name;
+  q('.picker i').style.background = buttons[picker.selectedIndex].querySelector('i').style.background;
+  q('.picker span').textContent = theme.name;
+  q('.picker small').hidden = !theme.experimental;
   if (theme.effect) app.dataset.effect = theme.effect;
   else delete app.dataset.effect;
   for (const key of ['bg','side','fg','tone','line','body']) {
