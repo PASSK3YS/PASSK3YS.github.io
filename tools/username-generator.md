@@ -31,77 +31,61 @@ permalink: /tools/username-generator/
 }
 .ug-back:hover { color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
 
-.ug-intro { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 30px 0; }
-
-.ug-controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-
-.ug-input {
-    flex: 1;
-    min-width: 200px;
+.ug-shell { container-type: inline-size; --ug-edge: color-mix(in srgb, var(--text) 22%, transparent); }
+.ug-shell .ug-intro { color: var(--text-muted); font-size: 1rem; margin: 0 0 20px; }
+.ug-shell :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.ug-shell button, .ug-shell input { font: inherit; color: inherit; }
+.ug-shell button, .ug-shell label, .ug-shell input[type=checkbox] { cursor: pointer; }
+.ug-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; }
+.ug-controls label { grid-column: 1/-1; font-size: .85rem; }
+.ug-controls label span, .ug-footer { color: var(--text-muted); }
+.ug-shell .ug-input, .ug-shell button {
+    background: var(--nav-bg);
+    border: 1px solid var(--ug-edge);
+    border-radius: 7px;
     padding: 10px 14px;
-    border-radius: 4px;
-    border: 1px dashed var(--border);
-    background: transparent;
-    color: var(--text);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    min-height: 48px;
 }
-.ug-input:focus {
+.ug-shell .ug-input { min-width: 0; font-size: 1rem; }
+.ug-input::placeholder { color: var(--text-muted); }
+.ug-shell button { display: flex; align-items: center; gap: 10px; font-size: .85rem; }
+.ug-shell .ug-btn {
+    background: var(--text);
+    color: var(--bg-solid);
+    justify-content: center;
+    font-weight: 700;
+    padding-inline: 22px;
+}
+.ug-btn:hover { box-shadow: 0 0 16px var(--accent-glow); }
+.ug-options { display: flex; gap: 0 24px; flex-wrap: wrap; margin: 6px 0 14px; }
+.ug-options label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .82rem; }
+.ug-options input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.ug-results { border-top: 1px dashed var(--ug-edge); padding-top: 16px; }
+.ug-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 12px; }
+.ug-heading h2 { font: 600 .95rem 'JetBrains Mono', monospace; margin: 0 auto 0 0; color: var(--text); }
+.ug-heading span { color: var(--accent); }
+.ug-heading output { font: .95rem SUSE, sans-serif; color: var(--text-muted); overflow-wrap: anywhere; }
+#results-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.ug-shell .ug-result { justify-content: space-between; text-align: left; min-width: 0; }
+.ug-result bdi { overflow-wrap: anywhere; white-space: pre-wrap; }
+.ug-shell svg { flex: none; }
+.ug-result svg { color: var(--text-muted); }
+.ug-shell .ug-result:is(:hover,:focus-visible,.ug-copied) {
     border-color: var(--accent);
-    border-style: solid;
-    box-shadow: 0 0 10px var(--accent-glow);
+    background: var(--accent-glow);
 }
-.ug-input::placeholder { color: var(--text-muted); opacity: 0.7; }
-
-.ug-btn {
-    padding: 10px 22px;
-    border-radius: 4px;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #ffffff;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
+.ug-result.ug-copied svg { color: var(--text); }
+.ug-manual { margin-bottom: 12px; font-size: .85rem; }
+.ug-manual input { display: block; width: 100%; margin-top: 6px; }
+.ug-footer { margin-top: 24px; font-size: .78rem; }
+.ug-footer a { color: inherit; text-decoration: underline; }
+@container (max-width: 560px) {
+    #results-grid { grid-template-columns: minmax(0,1fr); }
 }
-.ug-btn:hover { box-shadow: 0 0 14px var(--accent-glow); }
-
-.ug-options {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 30px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--text-muted);
+@container (max-width: 420px) {
+    .ug-controls { grid-template-columns: minmax(0,1fr); }
+    .ug-options { gap: 0 16px; }
 }
-.ug-options label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-}
-.ug-options input[type="checkbox"] { accent-color: var(--accent); }
-
-#results-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
-}
-
-.ug-footer {
-    margin-top: 50px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    opacity: 0.6;
-    color: var(--text-muted);
-    letter-spacing: 0.5px;
-}
-.ug-footer a { color: inherit; border-bottom: 1px solid currentColor; }
 </style>
 
 <div class="page-content ug-shell">
@@ -110,25 +94,43 @@ permalink: /tools/username-generator/
   <div class="ug-cmd">
     <span class="prompt">$</span><span class="cmd"><span class="command-name">gen</span> --username</span>
   </div>
-  <p class="ug-intro">Generate unique, random usernames locally. Click any username to copy it to your clipboard.</p>
+  <p class="ug-intro">Get 12 username ideas at a time. Your keyword stays in this browser.</p>
 
-  <div>
+  <form id="ug-form" autocomplete="off">
     <div class="ug-controls">
-        <input type="text" id="keyword-input" class="ug-input" placeholder="Enter a keyword (optional)...">
-        <button id="generate-btn" class="ug-btn">Generate</button>
+      <label for="keyword-input">Keyword <span>(optional)</span></label>
+      <input type="text" id="keyword-input" class="ug-input" placeholder="e.g. Atlas" spellcheck="false" autocapitalize="off">
+      <button type="submit" id="generate-btn" class="ug-btn">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+        Generate
+      </button>
     </div>
-
     <div class="ug-options">
-        <label>
-            <input type="checkbox" id="use-numbers" checked> Include Numbers
-        </label>
-        <label>
-            <input type="checkbox" id="use-special"> Special Characters
-        </label>
+      <label><input type="checkbox" id="use-numbers" checked> Include numbers</label>
+      <label><input type="checkbox" id="use-special"> Special characters</label>
     </div>
-    
+  </form>
+
+  <section class="ug-results" aria-labelledby="ug-heading">
+    <div class="ug-heading">
+      <h2 id="ug-heading"><span aria-hidden="true">&gt;</span> Suggestions</h2>
+      <output id="ug-status" aria-live="polite">Select a name to copy</output>
+    </div>
+    <div class="ug-manual" hidden>
+      <label for="ug-selection">Copy this username manually</label>
+      <input class="ug-input" id="ug-selection" readonly>
+    </div>
     <div id="results-grid"></div>
-  </div>
+    <template id="ug-card">
+      <button type="button" class="ug-result">
+        <bdi></bdi>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 9h12v12H9zM15 6V3H3v12h3"/>
+        </svg>
+      </button>
+    </template>
+    <noscript>Enable JavaScript to generate usernames locally.</noscript>
+  </section>
 
   <div class="ug-footer">
     Open Source. <a href="https://github.com/PASSK3YS/PASSK3YS.github.io/blob/main/tools/username-generator.md" target="_blank">View source code</a>
@@ -136,87 +138,130 @@ permalink: /tools/username-generator/
 </div>
 
 <script>
-  (function() {
-    const adjectives = ['Silent', 'Hidden', 'Secure', 'Private', 'Encrypted', 'Digital', 'Cyber', 'Neon', 'Rapid', 'Swift', 'Cosmic', 'Solar', 'Lunar', 'Arctic', 'Obsidian', 'Violet', 'Crimson', 'Azure', 'Shadow', 'Ghost', 'Zero', 'Binary', 'Quantum', 'Glitch', 'Hollow', 'Iron', 'Steel', 'Titanium', 'Velvet', 'Frost'];
-    const nouns = ['Protocol', 'Signal', 'Node', 'Key', 'Lock', 'Vault', 'Cipher', 'Proxy', 'Router', 'Frame', 'Stack', 'Grid', 'Core', 'Link', 'Vector', 'Pixel', 'Byte', 'Echo', 'Pulse', 'Wave', 'Sphere', 'Orbit', 'Horizon', 'Nexus', 'Haven', 'Fortress', 'Citadel', 'Shield', 'Guard', 'Sentry', 'Falcon', 'Wolf', 'Hawk', 'Raven', 'Viper', 'Cobra', 'Phantom', 'Spectre', 'Nomad', 'Ronin'];
-    
-    const btn = document.getElementById('generate-btn');
+(() => {
+    const adjectives = [
+        'Silent', 'Hidden', 'Secure', 'Private', 'Encrypted', 'Digital', 'Cyber', 'Neon',
+        'Rapid', 'Swift', 'Cosmic', 'Solar', 'Lunar', 'Arctic', 'Obsidian', 'Violet',
+        'Crimson', 'Azure', 'Shadow', 'Ghost', 'Zero', 'Binary', 'Quantum', 'Glitch',
+        'Hollow', 'Iron', 'Steel', 'Titanium', 'Velvet', 'Frost', 'Amber', 'Cobalt',
+        'Copper', 'Indigo', 'Silver', 'Golden', 'Scarlet', 'Emerald', 'Teal', 'Ivory',
+        'Jade', 'Coral', 'Purple', 'Polar', 'Alpine', 'Ocean', 'Desert', 'Northern',
+        'Wild', 'Quiet', 'Bright', 'Misty', 'Wandering', 'Lucky', 'Bold', 'Daring',
+        'Witty', 'Calm', 'Curious', 'Lazy', 'Clever', 'Merry', 'Brisk', 'Gentle',
+        'Loyal', 'Brave', 'Nimble', 'Fierce', 'Fuzzy', 'Tiny', 'Grand', 'Ancient',
+        'Distant', 'Midnight', 'Electric', 'Magnetic', 'Static', 'Retro', 'Turbo', 'Sonic',
+    ];
+    const nouns = [
+        'Protocol', 'Signal', 'Node', 'Key', 'Lock', 'Vault', 'Cipher', 'Proxy',
+        'Router', 'Frame', 'Stack', 'Grid', 'Core', 'Link', 'Vector', 'Pixel',
+        'Byte', 'Echo', 'Pulse', 'Wave', 'Sphere', 'Orbit', 'Horizon', 'Nexus',
+        'Haven', 'Fortress', 'Citadel', 'Shield', 'Guard', 'Sentry', 'Falcon', 'Wolf',
+        'Hawk', 'Raven', 'Viper', 'Cobra', 'Phantom', 'Spectre', 'Nomad', 'Ronin',
+        'Beacon', 'Atlas', 'Circuit', 'Drift', 'Comet', 'Finch', 'Otter', 'Lynx',
+        'Badger', 'Gecko', 'Kestrel', 'Fox', 'Heron', 'Moth', 'Owl', 'Panda',
+        'Wren', 'Crane', 'Orca', 'Tiger', 'Whale', 'Bison', 'Mantis', 'Lotus',
+        'Cedar', 'Pine', 'Reef', 'Stone', 'Dune', 'Tide', 'Storm', 'Lake',
+        'Moon', 'Star', 'Cloud', 'Mist', 'Spark', 'Ember', 'Rune', 'Flame',
+        'Arrow', 'Trail', 'Ridge', 'Peak', 'Meadow', 'River', 'Grove', 'Cliff',
+        'Vale', 'Brook',
+    ];
+    const form = document.getElementById('ug-form');
     const input = document.getElementById('keyword-input');
     const results = document.getElementById('results-grid');
-    const useNumbers = document.getElementById('use-numbers');
-    const useSpecial = document.getElementById('use-special');
+    const numbers = document.getElementById('use-numbers');
+    const special = document.getElementById('use-special');
+    const status = document.getElementById('ug-status');
+    const card = document.getElementById('ug-card');
+    const manual = document.getElementById('ug-selection');
+    const sample = new Uint32Array(1);
+    let previous = new Set();
+    let copyRequest = 0;
 
-    function getRandom(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
+    function randomIndex(size) {
+        // Accept only complete groups of size equally likely outcomes.
+        const range = 2 ** 32;
+        const limit = range - range % size;
+        do {
+            crypto.getRandomValues(sample);
+        } while (sample[0] >= limit);
+        return sample[0] % size;
     }
 
-    function generateName() {
-        let name = "";
+    async function copyName(button, name) {
+        const request = ++copyRequest;
+        manual.parentElement.hidden = true;
+        const last = results.querySelector('.ug-copied');
+        if (last) {
+            last.classList.remove('ug-copied');
+            last.querySelector('path').setAttribute('d', card.content.querySelector('path').getAttribute('d'));
+        }
+        try {
+            await navigator.clipboard.writeText(name);
+            if (request !== copyRequest) return;
+            status.textContent = 'Copied to clipboard';
+            button.classList.add('ug-copied');
+            button.querySelector('path').setAttribute('d', 'M4 12l5 5L20 6');
+        } catch {
+            if (request !== copyRequest) return;
+            status.textContent = 'Clipboard unavailable';
+            manual.parentElement.hidden = false;
+            manual.value = name;
+            manual.focus();
+            manual.select();
+        }
+    }
+
+    function makeButton(name) {
+        const button = card.content.firstElementChild.cloneNode(true);
+        button.querySelector('bdi').textContent = name;
+        button.setAttribute('aria-label', 'Copy ' + name);
+        button.addEventListener('click', () => copyName(button, name));
+        return button;
+    }
+
+    function generate() {
+        if (!window.crypto?.getRandomValues) {
+            status.textContent = 'Random generation is unavailable in this browser.';
+            return;
+        }
         const keyword = input.value.trim();
-        
-        if (keyword && Math.random() > 0.5) {
-            name = keyword + getRandom(nouns);
-        } else if (keyword) {
-            name = getRandom(adjectives) + keyword;
-        } else {
-            name = getRandom(adjectives) + getRandom(nouns);
+        const pairs = keyword
+            ? [...nouns.map(n => [keyword, n]), ...adjectives.map(a => [a, keyword])]
+            : adjectives.flatMap(a => nouns.map(n => [a, n]));
+
+        // Keep the keyword intact. Deduplicate before adding punctuation or digits.
+        const pool = new Map();
+        for (const pair of pairs) {
+            const stem = pair.join('');
+            if (!previous.has(stem)) pool.set(stem, pair);
         }
-
-        if (useNumbers.checked) {
-            name += Math.floor(Math.random() * 99) + 1;
-        }
-
-        if (useSpecial.checked) {
-            const chars = ['_', '.', '-', '!'];
-            name = name.slice(0, Math.floor(name.length / 2)) + getRandom(chars) + name.slice(Math.floor(name.length / 2));
-        }
-
-        return name;
-    }
-
-    function createCard(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        div.style.cssText = "background: var(--nav-bg); border: 1px dashed var(--border); padding: 12px; border-radius: 4px; text-align: center; cursor: pointer; transition: all 0.2s; user-select: none; position: relative; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;";
-        
-        div.addEventListener('mouseover', () => {
-            div.style.borderColor = 'var(--accent)';
-            div.style.borderStyle = 'solid';
-            div.style.color = 'var(--accent)';
-            div.style.boxShadow = '0 0 10px var(--accent-glow)';
-        });
-        
-        div.addEventListener('mouseout', () => {
-            div.style.borderColor = 'var(--border)';
-            div.style.borderStyle = 'dashed';
-            div.style.color = 'var(--text)';
-            div.style.boxShadow = 'none';
-        });
-
-        div.addEventListener('click', () => {
-            navigator.clipboard.writeText(text);
-            const originalText = div.textContent;
-            div.textContent = "Copied!";
-            div.style.backgroundColor = 'var(--accent)';
-            div.style.color = 'white';
-            
-            setTimeout(() => {
-                div.textContent = originalText;
-                div.style.backgroundColor = 'var(--nav-bg)';
-                div.style.color = 'var(--text)';
-            }, 1000);
-        });
-
-        return div;
-    }
-
-    btn.addEventListener('click', () => {
-        results.innerHTML = '';
+        const choices = [...pool.values()];
+        const batch = new Set();
+        const buttons = [];
         for (let i = 0; i < 12; i++) {
-            results.appendChild(createCard(generateName()));
+            const index = randomIndex(choices.length);
+            const [left, right] = choices[index];
+            choices[index] = choices[choices.length - 1];
+            choices.pop();
+            batch.add(left + right);
+            const separator = special.checked ? '_.-!'[randomIndex(4)] : '';
+            const suffix = numbers.checked ? randomIndex(99) + 1 : '';
+            buttons.push(makeButton(left + separator + right + suffix));
         }
-    });
+        previous = batch;
+        copyRequest++;
+        manual.parentElement.hidden = true;
+        manual.value = '';
+        results.replaceChildren(...buttons);
+        status.textContent = '12 new names · Select one to copy';
+    }
 
-    btn.click();
-  })();
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        generate();
+    });
+    numbers.addEventListener('change', generate);
+    special.addEventListener('change', generate);
+    generate();
+})();
 </script>
