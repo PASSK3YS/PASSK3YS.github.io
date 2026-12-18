@@ -8,7 +8,7 @@ title: About
         <img src="https://files.horizon.pics/e3915a41-a35d-4f53-8041-df90f652947a?a=480&region=eu-central&mime1=image&mime2=jpeg" alt="Kieran">
     </div>
     <div class="about-text">
-        <p>Hi, I'm Kieran<span class="term-cursor"></span></p>
+        <p>Hi, I'm Kieran</p>
         <p>Welcome to my personal website. Overall swell guy, avid beer drinker &amp; privacy advocate.</p>
         <p>Hobbies include playing video games, watching wrestling &amp; photography.</p>
         <p class="dim">Server admin / moderator for <a href="https://standardnotes.com" target="_blank">Standard Notes</a> &amp; <a href="https://proton.me" target="_blank">Proton</a>.</p>
@@ -82,7 +82,7 @@ title: About
         <span class="xmr">46yuchLT4YATJjWkSFAD9LeNbD9jCtJHU9Vn3FhRsDJ95GHaDvp8ppzfd3u2L7hZ1DSB8n1kQPMrmeu5zQA9oT8XFv2ka4R</span>
     </div>
     <div class="prompt-line" style="margin-top: 22px;">
-        <span class="prompt">$</span><span class="term-cursor"></span>
+        <span class="prompt">$</span><span class="term-cursor" aria-hidden="true"></span>
     </div>
 </div>
 
@@ -110,9 +110,17 @@ title: About
         width: 0.55em; height: 1.05em;
         background: var(--accent);
         vertical-align: text-bottom;
-        animation: term-blink 1s step-end infinite;
     }
-    @keyframes term-blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: no-preference) {
+        .term-cursor { animation: prompt-blink 1.2s steps(1, end) infinite; }
+    }
+    @keyframes prompt-blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .term-cursor { height: 2px; }
+    }
 
     .about-output {
         display: flex;
@@ -120,9 +128,11 @@ title: About
         align-items: flex-start;
     }
 
-    /* Photo frame hugs the image: tight padding, no caption */
+    /* Size the frame to the photo and keep shared article image styles outside it. */
     .bio-frame {
-        flex-shrink: 0;
+        flex: none;
+        width: fit-content;
+        max-width: 100%;
         padding: 3px;
         border: 1px solid var(--accent);
         border-radius: 4px;
@@ -131,8 +141,13 @@ title: About
     }
     .bio-frame img {
         display: block;
-        width: 150px;
+        width: auto;
         height: auto;
+        max-width: 150px;
+        max-height: 260px;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
         border-radius: 2px;
         filter: saturate(0.9) contrast(1.05);
         transition: filter 0.3s ease;
@@ -172,7 +187,7 @@ title: About
 
     @media (max-width: 640px) {
         .about-output { flex-direction: column; align-items: center; text-align: center; }
-        .bio-frame img { width: 120px; }
+        .bio-frame img { max-width: min(120px, 60vw); max-height: 210px; }
     }
 </style>
 
