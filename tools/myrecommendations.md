@@ -303,20 +303,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Very customisable.</li>
-                              <li>Respects privacy.</li>
-                              <li>No Google telemetry.</li>
-                              <li>Encrypted sync.</li>
-                              <li>Made in the EU.</li>
+                              <li>Group related tabs into named stacks.</li>
+                              <li>Sync bookmarks and other browser data with end-to-end encryption.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Not fully open-source.</li>
-                              <li>Can use a lot of system resources.</li>
-                              <li>Based on the Chromium engine.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>Some parts of the browser have a proprietary licence.</li>
+                              <li>The browser sends Vivaldi a daily usage report with an installation ID.</li>
                           </ul>
                       </div>
                   </div>
@@ -334,21 +329,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Open-source.</li>
-                              <li>Lightweight.</li>
-                              <li>No Google telemetry.</li>
-                              <li>Supports uBlock Origin.</li>
-                              <li>Anti-fingerprinting measures.</li>
-                              <li>No Brave-style bloat.</li>
+                              <li>Built-in ad blocking.</li>
+                              <li>Optional Widevine support allows playback on services such as Netflix.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Unable to play DRM protected media on sites like Netflix and Disney Plus.</li>
-                              <li>No sync between devices.</li>
-                              <li>No mobile app.</li>
-                              <li>Based on the Chromium engine.</li>
+                              <li>The browser is in desktop beta, with no mobile app or built-in device sync.</li>
                           </ul>
                       </div>
                   </div>
@@ -366,20 +354,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Open-source.</li>
-                              <li>Lightweight.</li>
-                              <li>No Google telemetry.</li>
-                              <li>Free on Linux.</li>
-                              <li>Supports uBlock Origin.</li>
-                              <li>Anti-fingerprinting measures.</li>
-                              <li>Removes Brave browser ads and crypto bloat.</li>
+                              <li>Keeps Brave Shields and lets you switch off extras such as Rewards and Wallet.</li>
+                              <li>Linux users can download it for free.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Windows, Android, and iOS require a one time payment.</li>
-                              <li>Based on the Chromium engine.</li>
+                              <li>Windows and macOS require a one-off purchase.</li>
+                              <li>Android and iOS require a paid upgrade within Brave.</li>
                           </ul>
                       </div>
                   </div>
@@ -397,18 +380,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Privacy-conscious defaults like mozilla telemery disabled.</li>
-                              <li>Very customisable.</li>
-                              <li>Firefox-based.</li>
-                              <li>Open source.</li>
+                              <li>Open-source desktop browser based on Firefox.</li>
+                              <li>View two tabs side by side or use Firefox containers to separate logins by workspace.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>A little slower to get feature and security updates compared to Firefox.</li>
-                              <li>Some updates can be buggy.</li>
-                              <li>No mobile app.</li>
+                              <li>Only one workspace is visible per window.</li>
+                              <li>The iOS version is still a TestFlight beta.</li>
                           </ul>
                       </div>
                   </div>
@@ -426,23 +406,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Strong privacy features like anti-fingerprinting, ad and tracker blocking, and automatic browser data wiping.</li>
-                              <li>Firefox-based.</li>
-                              <li>Letterboxing.</li>
-                              <li>Identical fingerprint for all users.</li>
-                              <li>No telemetry, accounts, or sync.</li>
-                              <li>DuckDuckGo default search.</li>
-                              <li>Cross-platform.</li>
-                              <li>Works with Mullvad VPN.</li>
+                              <li>Letterboxing makes your screen harder to identify by fitting webpages into standard sizes.</li>
+                              <li>The New Identity button clears cookies and browsing history.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Some websites may not function correctly.</li>
-                              <li>No mobile app.</li>
-                              <li>No built-in sync</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>Firefox Sync is disabled.</li>
+                              <li>Letterboxing can leave unused space around pages.</li>
                           </ul>
                       </div>
                   </div>
@@ -464,16 +436,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end encrypted.</li>
-                              <li>Cross platform.</li>
-                              <li>Easy to import calendar information from other providers.</li>
+                              <li>Event titles, descriptions and locations are end-to-end encrypted.</li>
+                              <li>Import existing calendars and give other Proton users editing access.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Fewer features than mainstream alternatives.</li>
-                              <li>Read-only sharing with non-Proton users.</li>
+                              <li>People using a public calendar link can only view events.</li>
+                              <li>Proton can see scheduling details such as start and end times.</li>
                           </ul>
                       </div>
                   </div>
@@ -495,21 +466,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end encrypted.</li>
-                              <li>Open-source.</li>
-                              <li>Minimal metadata.</li>
-                              <li>Disappearing messages.</li>
-                              <li>Free and ad-free experience.</li>
-                              <li>Cross-platform.</li>
-                              <li>IP relay for calls.</li>
+                              <li>Messages and calls use end-to-end encryption by default.</li>
+                              <li>A username lets you connect without giving new contacts your number.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Requires a phone number.</li>
-                              <li>US-Based company.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>Registration still requires a phone number.</li>
+                              <li>Username lookup requires an exact match, including the numbers at the end.</li>
                           </ul>
                       </div>
                   </div>
@@ -527,22 +492,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>No phone number requirement.</li>
-                              <li>Open-source.</li>
-                              <li>Quantum-resistant encryption.</li>
-                              <li>Cross-platform.</li>
-                              <li>Proxied P2P architecture.</li>
-                              <li>Disappearing messages.</li>
-                              <li>Multiple profiles.</li>
+                              <li>No phone number or network-wide user ID is required.</li>
+                              <li>Separate message queues keep connections from sharing a single public identifier.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>UI less polished.</li>
-                              <li>Smaller community.</li>
-                              <li>UK-based company.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>Starting a conversation requires exchanging an invitation or contact address. There’s no global user directory.</li>
                           </ul>
                       </div>
                   </div>
@@ -564,23 +521,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end and zero-access encrypted.</li>
-                              <li>Switzerland-based company.</li>
-                              <li>Open source.</li>
-                              <li>Independently audited.</li>
-                              <li>Password-protected sharing links.</li>
-                              <li>No file size limit.</li>
-                              <li>Cross-platform.</li>
-                              <li>Built-in Docs and Sheets with collaboration.</li>
-                              <li>Has a .onion site.</li>
+                              <li>File contents and names are end-to-end encrypted.</li>
+                              <li>Password-protected links let you share files outside Proton.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Limited free tier.</li>
-                              <li>No native Linux desktop app.</li>
-                              <li>Potentially higher cost compared to mainstream providers.</li>
+                              <li>Free storage starts at 2 GB. Complete the welcome checklist within 30 days to raise it to 5 GB.</li>
                           </ul>
                       </div>
                   </div>
@@ -598,19 +546,16 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end and zero access encrypted.</li>
-                              <li>Generous free plan.</li>
-                              <li>Affordable paid plans.</li>
-                              <li>Cross-platform.</li>
-                              <li>Germany-based company</li>
+                              <li>Eligible accounts include 10 GB of free storage.</li>
+                              <li>Files are encrypted on your device before upload.</li>
+                              <li>Desktop clients are available for Linux, Windows and macOS.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Mobile app can be buggy.</li>
-                              <li>Short inactivity policy for free accounts.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>Registering through a VPN or proxy can affect eligibility for the free storage allowance.</li>
+                              <li>Filen deletes free account data after three months of inactivity.</li>
                           </ul>
                       </div>
                   </div>
@@ -628,24 +573,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Independently audited.</li>
-                              <li>Open-source.</li>
-                              <li>Cross-platform.</li>
-                              <li>Completely free on desktop.</li>
-                              <li>One-time purchase on mobile.</li>
-                              <li>Works with any cloud provider.</li>
-                              <li>Client-side AES-256 encryption.</li>
-                              <li>Per-file encryption.</li>
-                              <li>German-based company.</li>
+                              <li>Encrypt individual files and filenames before your sync app uploads them.</li>
+                              <li>Keep using a cloud provider that supports a locally synced folder.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Paid mobile app.</li>
-                              <li>No cloud-side search.</li>
-                              <li>No protection against device compromise.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>You supply the storage and sync service.</li>
+                              <li>File sizes and timestamps can still be visible to the storage provider.</li>
                           </ul>
                       </div>
                   </div>
@@ -667,29 +603,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end & zero-access encryption.</li>
-                              <li>Cross-platform.</li>
-                              <li>Independently audited.</li>
-                              <li>Switzerland-based company.</li>
-                              <li>Ad-free experience.</li>
-                              <li>Cheap paid plans.</li>
-                              <li>Pay anonymously with cash.</li>
-                              <li>Blocked third-party trackers in emails.</li>
-                              <li>Automated email sorting into folders.</li>
-                              <li>Dark Web Monitoring</li>
-                              <li>Hide-my-email aliases</li>
-                              <li>End-to-end ecrypted password-protected emails for non-Proton users.</li>
-                              <li>Custom domain support.</li>
-                              <li>Generous free plan.</li>
-                              <li>Has a .onion site.</li>
+                              <li>Messages between Proton Mail accounts are end-to-end encrypted automatically.</li>
+                              <li>Password-protected emails extend this to recipients outside Proton.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Subject lines aren't encrypted.</li>
-                              <li>Limited free storage</li>
-                              <li>Offline support limited to mobile apps.</li>
+                              <li>Sending end-to-end encrypted mail to another provider requires a shared password or PGP.</li>
+                              <li>Subject lines lack end-to-end encryption, even between Proton users.</li>
                           </ul>
                       </div>
                   </div>
@@ -707,29 +629,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Quantum-safe end-to-end encryption.</li>
-                              <li>Zero-access encryption.</li>
-                              <li>Independently audited</li>
-                              <li>Open-source.</li>
-                              <li>100% renewable energy.</li>
-                              <li>100% Google-independent.</li>
-                              <li>Cheap paid plans.</li>
-                              <li>Pay anonymously with cash.</li>
-                              <li>German-based company.</li>
-                              <li>Subject line encryption by default.</li>
-                              <li>Offline support.</li>
-                              <li>Custom domain support.</li>
-                              <li>End-to-end encrypted storage of all contact details.</li>
+                              <li>Tuta includes subject lines and attachments in end-to-end encrypted messages.</li>
+                              <li>A shared password lets you send encrypted messages to people outside Tuta.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>No PGP compatibility.</li>
-                              <li>No automated email sorting into folders.</li>
-                              <li>UI is fairly basic.</li>
-                              <li>Has no .onion site.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>No standard IMAP access for third-party mail clients.</li>
+                              <li>Automatic inbox rules require a paid account.</li>
                           </ul>
                       </div>
                   </div>
@@ -747,26 +655,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Ad-free experience.</li>
-                              <li>Hide-my-email aliases</li>
-                              <li>Scheduled Send & Snooze</li>
-                              <li>Offline access.</li>
-                              <li>Third-party integrations</li>
-                              <li>Generous storage</li>
-                              <li>Powerful search.</li>
-                              <li>Offline support.</li>
+                              <li>Masked Email lets you use a different address for each service.</li>
+                              <li>Schedule outgoing messages or snooze incoming mail.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>No end-to-end encryption.</li>
-                              <li>No PGP support.</li>
-                              <li>No free plan.</li>
-                              <li>Requires phone number on sign-up.</li>
-                              <li>Australian-based company.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
-                              <li>Partial open-source code.</li>
+                              <li>Basic accounts exclude third-party mail apps and custom domains.</li>
+                              <li>The webmail service does not provide built-in end-to-end message encryption.</li>
                           </ul>
                       </div>
                   </div>
@@ -788,13 +685,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Edit together in real time and see changes as they happen.</li>
+                              <li>Import Word documents and export a copy for use outside Proton.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Editing an imported Word file creates a separate Docs copy. Changes don’t update the original.</li>
                           </ul>
                       </div>
                   </div>
@@ -812,13 +710,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Import XLSX, CSV and TSV files.</li>
+                              <li>Several people can edit a sheet at once.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>On Windows and macOS, Drive syncs a placeholder. Export the sheet to use it in another app.</li>
                           </ul>
                       </div>
                   </div>
@@ -836,13 +735,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Guests can collaborate without registering.</li>
+                              <li>Share view-only or editing links for a document.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Guest documents can expire after three months without activity.</li>
+                              <li>Guests can’t upload files such as images or PDFs to their drive.</li>
                           </ul>
                       </div>
                   </div>
@@ -864,13 +765,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>The free plan includes replies from aliases and unlimited forwarding bandwidth.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Free accounts are limited to 10 aliases and one destination mailbox.</li>
+                              <li>Custom domains require Premium.</li>
                           </ul>
                       </div>
                   </div>
@@ -888,13 +790,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Unlimited standard aliases on the free plan.</li>
+                              <li>Free accounts can also use up to 10 active shared-domain aliases.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Free forwarding is limited to one recipient. After 10 MB in a month, new mail is rejected until the next month or an upgrade.</li>
+                              <li>Replying from aliases and using your own domain require a paid plan.</li>
                           </ul>
                       </div>
                   </div>
@@ -916,30 +820,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end encrypted.</li>
-                              <li>Open-source.</li>
-                              <li>Cross-platform.</li>
-                              <li>Offline support.</li>
-                              <li>Self-hosting.</li>
-                              <li>Encypted sheduled backups.</li>
-                              <li>Import and export options.</li>
-                              <li>Supports community made plugins and themes.</li>
-                              <li>Web clipper.</li>
-                              <li>Notes stored locally with on-device encryption.</li>
-                              <li>Independently audited.</li>
-                              <li>End-to-end encrypted file storage.</li>
+                              <li>End-to-end encrypted notes with offline access and device sync.</li>
+                              <li>Tags and plain text editing are available for free.</li>
+                              <li>Free accounts can export notes and receive daily encrypted email backups.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Updates can be buggy.</li>
-                              <li>Limited free plan.</li>
-                              <li>Expensive paid plans.</li>
-                              <li>No real-time collaboration.</li>
-                              <li>No tasks or to-dos.</li>
-                              <li>US-based company.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>Rich text, Markdown and checklists in Super notes require a paid plan.</li>
                           </ul>
                       </div>
                   </div>
@@ -957,20 +846,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>Open Source.</li>
-                              <li>Self-hosting.</li>
-                              <li>Offline support.</li>
-                              <li>Optional end-to-end encrypted sync.</li>
-                              <li>Supports community plugins and themes.</li>
-                              <li>Free app.</li>
+                              <li>Notes are stored locally and work offline.</li>
+                              <li>Choose a sync target such as Dropbox, OneDrive or your own WebDAV server.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>No real-time collaboration</li>
-                              <li>Mobile sync complexity.</li>
-                              <li>UI is more basic compared to others.</li>
+                              <li>End-to-end encryption for sync needs manual setup. Enable it on one device first, then sync the others.</li>
                           </ul>
                       </div>
                   </div>
@@ -992,33 +875,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end encrypted</li>
-                              <li>Independently audited.</li>
-                              <li>Switzerland-based company.</li>
-                              <li>Polished and user friendly UI.</li>
-                              <li>Cross-platform.</li>
-                              <li>Passkey support.</li>
-                              <li>Item history.</li>
-                              <li>Generous free plan.</li>
-                              <li>Unlimited logins, notes and credit cards on free plan.</li>
-                              <li>Secure link and vault sharing.</li>
-                              <li>Encrypted attachments.</li>
-                              <li>Dark web monitoring.</li>
-                              <li>Email aliases.</li>
-                              <li>Command line interface.</li>
-                              <li>Easy import and export options.</li>
-                              <li>Alerts for weak and reused passwords.</li>
-                              <li>Emergency access.</li>
-                              <li>Built-in 2FA authenticator.</li>
+                              <li>Free accounts include unlimited logins, passkeys and sync across devices.</li>
+                              <li>Weak and reused password alerts are included for free.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Autofill is not entirely reliable.</li>
-                              <li>Command line interface only on paid plans.</li>
-                              <li>Secure link and vault sharing only on paid plans.</li>
-                              <li>No self-hosting.</li>
+                              <li>The free plan includes 10 email aliases and stores authenticator codes for up to three items.</li>
                           </ul>
                       </div>
                   </div>
@@ -1036,32 +900,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end encrypted.</li>
-                              <li>Open-source.</li>
-                              <li>Cross-platform.</li>
-                              <li>Passkey support.</li>
-                              <li>Generous free plan.</li>
-                              <li>Encrypted attachments.</li>
-                              <li>Unlimited logins, notes and credit cards on free plan.</li>
-                              <li>Self-hosting.</li>
-                              <li>Share text and attachments via an encrypted link.</li>
-                              <li>Dark web monitoring.</li>
-                              <li>Easy import and export options.</li>
-                              <li>Alerts for weak and reused passwords.</li>
-                              <li>Emergency access.</li>
-                              <li>Built-in 2FA authenticator.</li>
+                              <li>Unlimited saved logins and device sync on the free plan.</li>
+                              <li>You can run your own Bitwarden server.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>UI feels less polished.</li>
-                              <li>Autofill is not entirely reliable.</li>
-                              <li>Alerts for weak and reused passwords behind paid plan.</li>
-                              <li>Email aliases via third-party behind paid plan.</li>
-                              <li>Attachment sharing via encrypted link behind paid plan.</li>
-                              <li>US-based company.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>File attachments, emergency access and generating two-factor codes within the vault require a paid plan.</li>
                           </ul>
                       </div>
                   </div>
@@ -1079,27 +925,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li>End-to-end encrypted</li>
-                              <li>Secret Key generated on device.</li>
-                              <li>Polished and user friendly UI.</li>
-                              <li>Passkey support.</li>
-                              <li>Cross-platform.</li>
-                              <li>Strong business features</li>
-                              <li>Encrypted attachments.</li>
-                              <li>Secure link and vault sharing.</li>
-                              <li>Dark web monitoring.</li>
-                              <li>Alerts for weak and reused passwords.</li>
+                              <li>Watchtower flags reused passwords and sites affected by breaches.</li>
+                              <li>Password-based accounts use both a Secret Key and your account password.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li>Closed-source.</li>
-                              <li>No free plan.</li>
-                              <li>Expensive paid plan.</li>
-                              <li>No self-hosting.</li>
-                              <li>Canadian-based company.</li>
-                              <li>Based within the 5, 9 or 14 eyes alliance.</li>
+                              <li>Continued use after the trial requires a subscription.</li>
+                              <li>For a password-based account, you’ll also need the Secret Key when setting up a new device.</li>
                           </ul>
                       </div>
                   </div>
@@ -1117,13 +951,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Keep passwords in an encrypted database on your computer.</li>
+                              <li>The browser extension can fill logins from an unlocked database.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>You manage database backups and arrange your own sync between devices.</li>
                           </ul>
                       </div>
                   </div>
@@ -1145,13 +980,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Automatic backups and shared albums use end-to-end encryption.</li>
+                              <li>The free plan includes 10 GB.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>On iOS, force-quitting Ente stops background backups until you reopen the app.</li>
                           </ul>
                       </div>
                   </div>
@@ -1169,13 +1005,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Back up photos from Android or iOS and organise them into albums.</li>
+                              <li>Android lets you include other folders alongside the camera roll.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Android only backs up the Camera folder by default.</li>
+                              <li>Force-quitting the iOS app interrupts uploads.</li>
                           </ul>
                       </div>
                   </div>
@@ -1193,13 +1031,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Back up selected phone albums to a server you control.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>You maintain the server and its storage.</li>
+                              <li>A database backup alone won’t restore your photos. Back up the original files too.</li>
                           </ul>
                       </div>
                   </div>
@@ -1221,13 +1060,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Search results are ad-free.</li>
+                              <li>You can try 100 searches for free.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Continued use requires a subscription. The Starter plan covers 300 searches per month.</li>
                           </ul>
                       </div>
                   </div>
@@ -1245,13 +1085,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Search ads are based on the current query.</li>
+                              <li>DuckDuckGo combines its own crawler with results from other sources.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Most traditional web links come from Bing, so switching from Bing may give you similar results.</li>
                           </ul>
                       </div>
                   </div>
@@ -1269,13 +1110,13 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Brave builds its own web index, offering a different source of results from Google or Bing.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>The free service can show ads. Removing them through Brave requires a Premium subscription.</li>
                           </ul>
                       </div>
                   </div>
@@ -1297,13 +1138,13 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>The free plan has no monthly data cap.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>On the free plan, Proton chooses the next server at random and makes you wait between switches.</li>
                           </ul>
                       </div>
                   </div>
@@ -1321,13 +1162,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>The free plan lets you pick from a limited set of countries.</li>
+                              <li>You can use it without providing an email address.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>The 2 GB monthly allowance rises to 10 GB if you confirm your email and stay subscribed to promotional emails.</li>
                           </ul>
                       </div>
                   </div>
@@ -1345,13 +1187,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>The standard rate is €5 a month even if you pay for a single month.</li>
+                              <li>One account covers up to five devices.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Prepaying for a year doesn’t lower the standard monthly rate.</li>
+                              <li>No port forwarding for applications that need an incoming connection.</li>
                           </ul>
                       </div>
                   </div>
@@ -1373,13 +1217,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Choose from built-in blocklists and allow or deny individual domains.</li>
+                              <li>The free plan supports multiple devices.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>After 300,000 queries in a month, the free service still resolves domains but stops filtering until the quota resets.</li>
                           </ul>
                       </div>
                   </div>
@@ -1397,13 +1242,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Public resolvers offer preset filters without an account.</li>
+                              <li>The free resolvers support encrypted DNS.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Free public resolvers lack analytics and individual device profiles. Custom filtering needs a paid plan.</li>
                           </ul>
                       </div>
                   </div>
@@ -1416,18 +1262,18 @@ permalink: /tools/recommendations/
                   <a href="https://mullvad.net/en/help/dns-over-https-and-dns-over-tls" target="_blank" class="product-name">Mullvad DNS</a>
               </div>
               <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
+                  <summary class="dropdown-title">Public service discontinued · Pros &amp; Cons</summary>
                   <div class="product-details">
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Mullvad VPN still handles DNS inside the tunnel. VPN users don’t need to configure a separate resolver.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Mullvad announced the closure of its public DNS service for 2 November 2026. If you entered those servers manually, switch to another resolver.</li>
                           </ul>
                       </div>
                   </div>
@@ -1449,13 +1295,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>The Arch-based rolling release delivers new packages without a major OS upgrade.</li>
+                              <li>CachyOS builds optimised packages for several CPU generations.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>The standard online installer needs a reliable internet connection.</li>
                           </ul>
                       </div>
                   </div>
@@ -1473,13 +1320,13 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Fedora Workstation offers a GNOME desktop with regular updates from upstream projects.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Each release receives updates for about 13 months. Staying supported means upgrading regularly.</li>
                           </ul>
                       </div>
                   </div>
@@ -1497,13 +1344,15 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>The free Core edition includes a choice of desktop layouts.</li>
+                              <li>Optional Windows App Support runs some Windows programs through Wine.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Compatibility varies by application.</li>
+                              <li>Some desktop layouts are exclusive to the paid Pro edition.</li>
                           </ul>
                       </div>
                   </div>
@@ -1521,13 +1370,14 @@ permalink: /tools/recommendations/
                       <div class="pros-section">
                           <strong class="pros-title">Pros:</strong>
                           <ul>
-                              <li></li>
+                              <li>Choose between Cinnamon, MATE and Xfce desktops.</li>
+                              <li>The 22.x series receives long-term support until April 2029.</li>
                           </ul>
                       </div>
                       <div class="cons-section">
                           <strong class="cons-title">Cons:</strong>
                           <ul>
-                              <li></li>
+                              <li>Major version upgrades can take hours and may require intermediate upgrades. Allow time for a system snapshot first.</li>
                           </ul>
                       </div>
                   </div>
