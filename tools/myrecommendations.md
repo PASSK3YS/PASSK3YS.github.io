@@ -140,7 +140,6 @@ permalink: /tools/recommendations/
     box-shadow: none;
     border-radius: 4px;
 }
-.rec-shell .rec-retired { display: block; font: .72rem/1.4 var(--rec-mono); color: var(--rec-bad); }
 .rec-row {
     display: flex;
     align-items: center;
@@ -1228,24 +1227,26 @@ permalink: /tools/recommendations/
       </div>
       <div class="product-entry">
         <div class="rec-row">
-          <a href="https://mullvad.net/en/help/dns-over-https-and-dns-over-tls" target="_blank" rel="noopener noreferrer" class="product-name">
-            <img src="/assets/icons/mullvad-icon.svg" alt="" width="30" height="30" class="product-logo">
-            <span>Mullvad DNS<small class="rec-retired">Public service discontinued</small></span>
+          <a href="https://quad9.net/" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/quad9-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Quad9</span>
             <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
           </a>
-          <button type="button" aria-label="Pros and cons of Mullvad DNS" aria-controls="dns-mullvad-dns" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button type="button" aria-label="Pros and cons of Quad9" aria-controls="dns-quad9" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         </div>
-        <div class="product-details" id="dns-mullvad-dns">
+        <div class="product-details" id="dns-quad9">
               <div class="pros-section">
                   <strong class="pros-title">Pros</strong>
                   <ul>
-                      <li>Mullvad VPN still handles DNS inside the tunnel. VPN users don’t need to configure a separate resolver.</li>
+                      <li>The free 9.9.9.9 service blocks lookups for known phishing and malware domains.</li>
+                      <li>You can encrypt DNS queries using DNS over HTTPS or DNS over TLS.</li>
                   </ul>
               </div>
               <div class="cons-section">
                   <strong class="cons-title">Cons</strong>
                   <ul>
-                      <li>Mullvad announced the closure of its public DNS service for 2 November 2026. If you entered those servers manually, switch to another resolver.</li>
+                      <li>No category filters for parental controls or general ad blocking.</li>
+                      <li>Legitimate domains can be blocked by mistake. You can report these to Quad9 for review.</li>
                   </ul>
               </div>
           </div>
