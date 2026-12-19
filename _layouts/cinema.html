@@ -1,0 +1,82 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="/assets/cinema.css">
+{% assign watchlists = site.pages | where: "layout", "cinema" | where_exp: "item", "item.watch_year" | sort: "watch_year" %}
+{% assign latest_list = watchlists | last %}
+<div class="cinema">
+  <div class="cinema-bar">
+    <span><b>$</b> {% if page.watch_year %}cinema-watch --year {{ page.watch_year }}{% else %}cinema-ratings --all{% endif %}</span>
+    <div class="cinema-links">
+      {% if page.watch_year %}
+        <a href="/cinema-movie-ratings/">Ratings</a>
+      {% else %}
+        <a href="{{ latest_list.url }}">Watchlists</a>
+      {% endif %}
+      <a href="/cinema-stats/">Stats</a>
+    </div>
+  </div>
+  {% if page.watch_year %}
+  <h1>Cinema watchlist <span>{{ page.watch_year }}</span></h1>
+  <div class="cinema-years" role="navigation" aria-label="Watchlists by year">
+    {% for list in watchlists %}
+      <a href="{{ list.url }}"{% if page.watch_year == list.watch_year %} aria-current="page"{% endif %}>{{ list.watch_year }}</a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <h1>Cinema ratings</h1>
+  {% assign latest = site.data["movie-ratings"] | first %}
+  <div class="cinema-feature">
+    {% if latest.poster %}<img src="{{ latest.poster | escape }}" alt="" onerror="this.hidden=true">{% endif %}
+    <div>
+      <span class="cinema-kicker">Latest rating</span>
+      <h2>{{ latest.title | escape }}</h2>
+      <p>{{ latest.genres | join: " · " | escape }}</p>
+      <p>{{ latest.notes | escape }}</p>
+    </div>
+    <strong>{{ latest.rating }}</strong>
+  </div>
+  {% endif %}
+
+  <div class="cinema-controls" hidden>
+    <label>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <input type="search" placeholder="Search films" aria-label="Search by film title" autocomplete="off">
+    </label>
+    {% unless page.watch_year %}
+    <select id="year-filter" aria-label="Filter by year">
+      <option value="">All years</option>
+      {% assign years = site.data["movie-ratings"] | map: "year" | uniq | sort | reverse %}
+      {% for year in years %}<option>{{ year }}</option>{% endfor %}
+    </select>
+    {% endunless %}
+    <select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option></select>
+    <select id="cinema-sort" aria-label="Sort films">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="high">Highest rated</option>
+      <option value="low">Lowest rated</option>
+      <option value="title">Title A–Z</option>
+    </select>
+  </div>
+  <div class="cinema-status" hidden>
+    <output aria-live="polite"></output>
+    <button type="button" hidden>Clear filters</button>
+    {% if page.watch_year %}
+    <div class="cinema-views" role="group" aria-label="Watchlist layout">
+      <button type="button" aria-label="Poster grid" aria-pressed="true" title="Poster grid">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
+      </button>
+      <button type="button" aria-label="Compact list" aria-pressed="false" title="Compact list">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h3m3 0h12M1 10h3m3 0h12M1 16h3m3 0h12"/></svg>
+      </button>
+    </div>
+    {% endif %}
+  </div>
+  <p class="cinema-empty" hidden>No films match these filters.</p>
+  {% if page.watch_year %}<div class="movie-grid" id="movieGrid">{% endif %}
+  {{ content }}
+  {% if page.watch_year %}</div>{% endif %}
+  <div class="cinema-end" aria-hidden="true">$ <span class="term-cursor"></span></div>
+</div>
+<script defer src="/assets/cinema.js"></script>
