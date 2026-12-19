@@ -95,7 +95,7 @@
         const duration = film.minutes && Math.floor(film.minutes / 60) + 'h ' + film.minutes % 60 + 'm';
         select('.film-meta').textContent = [film.release, duration, ...(film.genres || [])].filter(Boolean).join(' · ');
         const score = document.createElement('b');
-        score.textContent = film.rating || 'Unrated';
+        score.textContent = film.rating ? 'My rating: ' + film.rating : 'Unrated';
         const date = film.notes?.replace(/^Watched /, 'Watched: ') || row.querySelector('.movie-date')?.textContent;
         select('.film-log').replaceChildren(score, date ? ' · ' + date : '');
         select('.film-summary').textContent = film.summary || '';

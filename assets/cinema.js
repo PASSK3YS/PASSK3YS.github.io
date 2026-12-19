@@ -38,10 +38,12 @@
             if (image.complete && !image.naturalWidth) unavailable();
 
             if (rating) {
-                const badge = document.createElement('span');
-                badge.className = 'cinema-badge';
-                badge.textContent = rating;
-                poster.append(badge);
+                const line = document.createElement('p');
+                line.className = 'personal-rating';
+                const score = document.createElement('strong');
+                score.textContent = rating;
+                line.append('My rating: ', score);
+                row.querySelector('.movie-title').after(line);
             }
         }
         return { row, title, genres, index, score: parseFloat(rating) };

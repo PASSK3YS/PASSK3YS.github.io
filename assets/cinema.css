@@ -102,21 +102,20 @@
     color: var(--text-muted);
     font: .78rem var(--mono);
 }
-.cinema-badge {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    background: #0a0b10e8;
-    border: 1px solid #ffffff38;
-    color: white;
-    padding: 4px 8px;
-    font: 700 .78rem var(--mono);
-    border-radius: 6px;
+.cinema .personal-rating {
+    font-size: .9rem;
+    color: var(--text-muted);
 }
-.cinema-badge::before { content: "★"; color: #ffcf62; }
+.cinema .personal-rating strong {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+.cinema .personal-rating::before {
+    content: "★" / "";
+    margin-right: .3em;
+    color: #ffcf62;
+}
+[data-theme="light"] .cinema .personal-rating::before { color: #996000; }
 .cinema .movie-info { min-width: 0; }
 .cinema .movie-card .movie-info { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
 .cinema .movie-title { font-size: 1.06rem; font-weight: 700; line-height: 1.25; }
@@ -131,7 +130,6 @@
 .compact .movie-card { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .compact .cinema-poster { flex: 0 0 76px; }
 .cinema .compact .movie-card .movie-info { margin: 0; }
-.compact .cinema-badge { right: 4px; bottom: 4px; font-size: .7rem; padding: 2px 4px; }
 
 /* Movie ratings */
 .cinema-feature {
@@ -184,7 +182,7 @@
 @container (max-width: 480px) {
     .cinema .movie-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 12px; }
     .cinema .movie-title { font-size: 1rem; }
-    .cinema .movie-genres { font-size: .83rem; }
+    .cinema .movie-genres, .cinema .personal-rating { font-size: .83rem; }
     .cinema .movie-date { font-size: .74rem; }
     .cinema-years { font-size: .78rem; }
     .cinema-controls:has(#year-filter) { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); }
@@ -205,5 +203,4 @@
     .cinema .cinema-controls { grid-template-columns: minmax(0,1fr); }
     .cinema-score { width: 105px; }
     .cinema-years { font-size: .72rem; }
-    .cinema .cinema-badge { padding: 3px 5px; font-size: .7rem; }
 }
