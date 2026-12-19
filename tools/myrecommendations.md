@@ -7,1382 +7,1450 @@ permalink: /tools/recommendations/
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 
 <style>
-.rec-shell { font-family: 'JetBrains Mono', monospace; }
-.rec-shell p, .rec-shell li, .rec-shell span, .rec-shell div, .rec-shell label, .rec-shell summary { font-family: 'SUSE', sans-serif !important; }
-.rec-shell h1, .rec-shell h3 { font-family: 'JetBrains Mono', monospace !important; }
-.rec-shell pre, .rec-shell code { font-family: 'JetBrains Mono', monospace !important; }
-
-.rec-back {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    letter-spacing: 0.5px;
-    transition: color 0.2s ease, text-shadow 0.2s ease;
-    display: inline-block;
-}
-.rec-back:hover { color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
-
-.rec-cmd {
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
-    margin: 18px 0 6px 0;
-    flex-wrap: wrap;
-}
-.rec-cmd .prompt { color: var(--accent); white-space: nowrap; }
-.rec-cmd .cmd { color: var(--text); font-size: 1.1rem; font-weight: 700; }
-.rec-cmd .command-name { color: var(--accent); }
-
-.rec-intro { font-family: 'SUSE', sans-serif !important; color: var(--text-muted); font-size: 0.95rem; margin: 0; }
-
-.info-callout {
-    background-color: rgba(99, 102, 241, 0.08);
-    border: 1px dashed var(--accent);
-    padding: 12px 16px;
-    margin: 20px 0;
-    border-radius: 4px;
-    font-size: 0.9rem;
+.rec-shell {
+    --rec-mono: 'JetBrains Mono', monospace;
+    --rec-accent: color-mix(in srgb, var(--accent) 75%, var(--text));
+    --rec-line: color-mix(in srgb, var(--text) 14%, transparent);
+    --rec-tint: color-mix(in srgb, var(--accent) 7%, transparent);
+    --rec-good: #63d6aa;
+    --rec-bad: #ffab94;
+    container-type: inline-size;
     color: var(--text);
-    font-family: 'SUSE', sans-serif !important;
+    font: 1rem/1.55 'SUSE', system-ui, sans-serif;
 }
-
-.info-callout a {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
+[data-theme="light"] .rec-shell { --rec-good: #087453; --rec-bad: #a53c22; }
+.rec-shell [hidden] { display: none !important; }
+.rec-shell :focus-visible { outline: 2px solid var(--rec-accent); outline-offset: 2px; }
+.rec-shell a { color: var(--rec-accent); text-shadow: none; }
+.rec-shell a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rec-shell .rec-back { font: .8rem var(--rec-mono); color: var(--text-muted); }
+.rec-shell .rec-cmd {
+    margin: 22px 0 6px;
+    color: var(--text-muted);
+    font: .8rem/1.6 var(--rec-mono);
+    overflow-wrap: anywhere;
 }
-
-.info-callout a:hover {
-    text-decoration: none;
-    text-shadow: 0 0 12px var(--accent-glow);
+.rec-cmd span { color: var(--rec-accent); }
+.rec-shell h1 {
+    margin: 0;
+    color: var(--text);
+    font: 800 clamp(1.35rem, 6.6cqi, 2rem)/1.25 'SUSE', system-ui, sans-serif;
+    letter-spacing: -.035em;
+    text-shadow: none;
+    overflow-wrap: anywhere;
 }
-
-.dropdown-container {
-    margin: 25px 0;
-}
-
-#section-nav {
-    width: 100%;
-    max-width: 320px;
-    padding: 10px 14px;
-    font-size: 0.85rem;
-    font-family: 'JetBrains Mono', monospace !important;
-    font-weight: 700;
-    color: var(--accent);
-    background-color: transparent;
-    border: 1px dashed var(--border);
-    border-radius: 4px;
-    cursor: pointer;
-    outline: none;
-    transition: all 0.2s ease;
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px top 50%;
-    background-size: 11px auto;
-}
-
-#section-nav:hover, #section-nav:focus {
-    border-color: var(--accent);
-    border-style: solid;
-    box-shadow: 0 0 10px var(--accent-glow);
-}
-
-[data-theme="dark"] #section-nav {
-    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23e2e8f0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-}
-
-.grid-container {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-    margin-top: 30px;
-}
-
-.grid-item {
-    scroll-margin-top: 100px;
-    background: var(--nav-bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 22px;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.grid-item:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: 0 0 20px -6px var(--accent-glow);
-}
-
-.grid-item h3 {
-    margin-top: 0;
-    margin-bottom: 20px;
-    font-size: 1.05rem;
-    color: var(--accent);
-    text-transform: lowercase;
-    letter-spacing: 0.5px;
-    border-bottom: 1px dashed var(--border);
-    padding-bottom: 10px;
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    text-shadow: 0 0 14px var(--accent-glow);
-}
-
-.product-entry {
-    display: flex;
-    flex-direction: column;
-    padding: 18px 0;
-    border-bottom: 1px dashed var(--border);
-}
-
-.product-entry:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-.product-header {
+.rec-shell .rec-intro { color: var(--text-muted); margin: 6px 0 22px; font: inherit; }
+.rec-controls { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) 44%; }
+.rec-control {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 12px;
+    min-width: 0;
+    color: var(--text-muted);
 }
-
-.product-logo {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
-    border-radius: 4px;
-    background-color: var(--bg-solid);
-    padding: 4px;
-    border: 1px solid var(--border);
-    transition: border-color 0.25s ease;
-}
-
-.product-entry:hover .product-logo { border-color: var(--accent); }
-
-.product-name {
-    font-size: 1.1rem;
-    font-weight: 700;
-    text-decoration: none;
+.rec-control svg { position: absolute; left: 14px; pointer-events: none; }
+.rec-control input, .rec-control select {
     color: var(--text);
-    font-family: 'SUSE', sans-serif !important;
-    transition: color 0.25s ease;
-}
-
-.product-name:hover {
-    color: var(--accent);
-    text-shadow: 0 0 12px var(--accent-glow);
-}
-
-.product-details-dropdown {
+    background: var(--nav-bg);
+    border: 1px solid color-mix(in srgb, var(--text) 26%, transparent);
+    border-radius: 8px;
     width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px 10px 42px;
+    font: inherit;
 }
-
-.dropdown-title {
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace !important;
-    font-size: 0.78rem;
+.rec-control input::placeholder { color: var(--text-muted); opacity: 1; }
+.rec-control select { cursor: pointer; appearance: none; padding-right: 36px; text-overflow: ellipsis; }
+.rec-control option { color: var(--text); background: var(--bg-solid); }
+.rec-control .rec-down { left: auto; right: 14px; }
+.rec-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 14px;
+    color: var(--text-muted);
+    font: .78rem/1.6 var(--rec-mono);
+}
+.rec-shell button {
+    background: none;
+    border: none;
+    font: inherit;
+    color: var(--rec-accent);
     cursor: pointer;
-    margin-bottom: 12px;
-    display: list-item;
-    transition: color 0.2s ease;
+    min-height: 44px;
+    padding: 0;
 }
-
-.dropdown-title:hover {
-    color: var(--accent-hover);
-}
-
-.product-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    font-size: 0.92rem;
-    background: rgba(139, 124, 255, 0.04);
-    border: 1px dashed var(--border);
-    border-radius: 4px;
-    padding: 14px;
-}
-
-@media (max-width: 600px) {
-    .product-details {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-}
-
-.pros-title {
-    color: #10b981;
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    font-family: 'JetBrains Mono', monospace !important;
-    font-size: 0.85rem;
-}
-
-.cons-title {
-    color: #ef4444;
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    font-family: 'JetBrains Mono', monospace !important;
-    font-size: 0.85rem;
-}
-
-.product-details ul {
-    list-style: none;
-    padding-left: 0;
-    margin: 0;
-}
-
-.product-details li {
-    margin-bottom: 6px;
+.rec-shell button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rec-section { scroll-margin-top: 18px; }
+.rec-section + .rec-section { margin-top: 30px; }
+.rec-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: var(--text);
-    position: relative;
-    padding-left: 20px;
+    font: 700 1rem/1.45 var(--rec-mono);
+    text-shadow: none;
+    margin: 0 0 12px;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
 }
-
-.product-details li::before {
-    content: ">>";
-    font-family: 'JetBrains Mono', monospace !important;
-    color: var(--accent);
-    opacity: 0.6;
-    position: absolute;
-    left: 0;
-    font-size: 0.85em;
+.rec-section h2 svg { color: var(--rec-accent); flex: none; }
+.rec-count {
+    font: .78rem var(--rec-mono);
+    color: var(--text-muted);
+    display: flex;
+    gap: 12px;
+    flex: 1;
+    align-items: center;
+}
+.rec-count::before { content: ""; flex: 1; border-top: 1px dashed var(--rec-line); }
+.rec-list {
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--text) 2%, transparent);
+    border: 1px solid var(--rec-line);
+}
+.product-entry:first-child { border-radius: 10px 10px 0 0; }
+.product-entry:last-child { border-radius: 0 0 10px 10px; }
+.product-entry:only-child { border-radius: 10px; }
+.product-entry + .product-entry { border-top: 1px solid var(--rec-line); }
+.rec-shell .product-name {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    font-weight: 700;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    min-height: 48px;
+    min-width: 0;
+    line-height: 1.35;
+}
+.rec-shell .product-name:hover { color: var(--rec-accent); }
+.product-name svg { flex: none; color: var(--text-muted); margin-left: -6px; }
+.rec-shell .product-logo {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    object-fit: contain;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    border-radius: 4px;
+}
+.rec-shell .rec-retired { display: block; font: .72rem/1.4 var(--rec-mono); color: var(--rec-bad); }
+.rec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 16px;
+    gap: 12px;
+}
+.rec-row button { display: inline-flex; gap: 8px; align-items: center; flex: none; font: .8rem var(--rec-mono); }
+.rec-row button svg { transition: transform .18s ease; }
+.rec-row button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.product-entry:has(button[aria-expanded="true"]) { background: var(--rec-tint); }
+.rec-shell .product-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    padding: 4px 18px 18px;
+    gap: 22px;
+    font-size: .95rem;
+    overflow-wrap: anywhere;
+}
+.rec-shell .product-details strong { font: 700 .83rem var(--rec-mono); }
+.pros-section { --rec-mark: var(--rec-good); }
+.cons-section { --rec-mark: var(--rec-bad); }
+.product-details strong, .product-details li::before { color: var(--rec-mark); }
+.rec-shell .product-details ul { list-style: none; padding: 0; margin: 0; }
+.rec-shell .product-details li {
+    margin: 7px 0 0;
+    padding-left: 19px;
+    position: relative;
+    color: var(--text);
+}
+.product-details li::before { position: absolute; left: 0; content: "+"; font-family: var(--rec-mono); }
+.cons-section li::before { content: "−"; }
+.rec-shell .rec-note { margin: 28px 0 0; padding-top: 16px; border-top: 1px dashed var(--rec-line); font-size: .92rem; color: var(--text-muted); }
+.rec-shell .rec-empty { padding: 24px 14px; text-align: center; border: 1px dashed var(--rec-line); border-radius: 10px; }
+@container (max-width: 580px) {
+    .rec-controls, .rec-shell .product-details { grid-template-columns: minmax(0,1fr); }
+    .rec-shell .product-details { gap: 12px; padding-inline: 12px; }
+    .rec-row { padding-inline: 10px; gap: 6px; }
+    .rec-shell .product-name { gap: 8px; }
+    .product-name svg { margin-left: -3px; }
+    .rec-row button { justify-content: center; min-width: 44px; }
+}
+@container (max-width: 365px) {
+    .rec-row button { font-size: .72rem; gap: 4px; }
+    .rec-tools { font-size: .72rem; }
+}
+@container (max-width: 285px) {
+    .rec-row button span { display: none; }
+    .rec-row button { background: var(--rec-tint); border-radius: 7px; }
+    .rec-shell .product-logo { width: 26px; height: 26px; }
 }
 </style>
 
 <div class="page-content rec-shell">
-<a href="/tools/" class="rec-back">&larr; cd /tools/</a>
+  <a href="/tools/" class="rec-back">&larr; cd /tools/</a>
+  <div class="rec-cmd"><span>$ cat</span> /recs/recommended-tools.txt</div>
+  <h1>Recommendations</h1>
+  <p class="rec-intro">My recommendations based on personal use and trust. No affiliate links.</p>
 
-  <div class="rec-cmd">
-    <span class="prompt">$</span><span class="cmd"><span class="command-name">cat</span> /recs/recommended-tools.txt</span>
+  <div id="rec-toolbar" hidden>
+    <div class="rec-controls">
+      <label class="rec-control">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>
+        <input type="search" id="rec-search" placeholder="Search tools or categories" aria-label="Search tools or categories" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="rec-control">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h3v3H4zM4 16h3v3H4zM12 6.5h8M12 17.5h8"/></svg>
+        <select id="section-nav" aria-label="Jump to a category">
+          <option value="">Jump to category</option>
+          <option value="#browser">Browser</option>
+          <option value="#calendar">Calendar</option>
+          <option value="#chat">Chat</option>
+          <option value="#cloud-storage">Cloud Storage</option>
+          <option value="#email">Email</option>
+          <option value="#documents">Documents &amp; Spreadsheets</option>
+          <option value="#email-aliasing">Email Aliasing</option>
+          <option value="#notes">Notes</option>
+          <option value="#password-manager">Password Manager</option>
+          <option value="#photo-management">Photo Management</option>
+          <option value="#search-engine">Search Engine</option>
+          <option value="#vpn">VPN</option>
+          <option value="#dns">DNS</option>
+          <option value="#os">OS</option>
+        </select>
+        <svg class="rec-down" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </label>
+    </div>
+    <div class="rec-tools">
+      <output id="rec-status" aria-live="polite"></output>
+      <button id="rec-expand" type="button">Expand all</button>
+    </div>
   </div>
-  <p class="rec-intro">This page contains zero affiliate links.<br>
-  My recommendations based on personal use and trust:</p>
+  <div class="rec-empty" hidden>No matches. <button type="button" id="rec-clear">Clear search</button></div>
 
-  <div class="info-callout">
-      This page is under development. Information may be missing or incorrect.
-      Incorrect information? <a href="https://github.com/PASSK3YS/PASSK3YS.github.io/issues" target="_blank">Open a GitHub issue</a>
-  </div>
-
-  <div class="dropdown-container">
-      <select id="section-nav" aria-label="Jump to section" onchange="if (this.value) window.location.hash = this.value;">
-          <option value="">Jump to a section...</option>
-          <option value="#browser">💻 Browser</option>
-          <option value="#calendar">📆 Calendar</option>
-          <option value="#chat">🗨️ Chat</option>
-          <option value="#cloud-storage">☁️ Cloud Storage</option>
-          <option value="#email">✉️ Email</option>
-          <option value="#documents">📄 Documents & Spreadsheets</option>
-          <option value="#email-aliasing">📧 Email Aliasing</option>
-          <option value="#notes">📓 Notes</option>
-          <option value="#password-manager">🪪 Password Manager</option>
-          <option value="#photo-management">📷 Photo Management</option>
-          <option value="#search-engine">🔍 Search Engine</option>
-          <option value="#vpn">🛡️ VPN</option>
-          <option value="#dns">🌐 DNS</option>
-          <option value="#os">🐧 OS</option>
-      </select>
-  </div>
-
-  <div class="grid-container">
-      <div class="grid-item" id="browser">
-          <h3>💻 Browser</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/vivaldi-browser-icon.svg" alt="Vivaldi Logo" class="product-logo">
-                  <a href="https://vivaldi.com" target="_blank" class="product-name">Vivaldi</a>
+  <section class="rec-section" id="browser">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Browser</span><span class="rec-count" aria-hidden="true">5</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://vivaldi.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/vivaldi-browser-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Vivaldi</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Vivaldi" aria-controls="browser-vivaldi" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="browser-vivaldi">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Group related tabs into named stacks.</li>
+                      <li>Sync bookmarks and other browser data with end-to-end encryption.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Group related tabs into named stacks.</li>
-                              <li>Sync bookmarks and other browser data with end-to-end encryption.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Some parts of the browser have a proprietary licence.</li>
-                              <li>The browser sends Vivaldi a daily usage report with an installation ID.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/helium-app-icon.svg" alt="Helium Logo" class="product-logo">
-                  <a href="https://helium.computer" target="_blank" class="product-name">Helium</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Some parts of the browser have a proprietary licence.</li>
+                      <li>The browser sends Vivaldi a daily usage report with an installation ID.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Built-in ad blocking.</li>
-                              <li>Optional Widevine support allows playback on services such as Netflix.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>The browser is in desktop beta, with no mobile app or built-in device sync.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/brave-icon.svg" alt="Brave Logo" class="product-logo">
-                  <a href="https://brave.com/origin" target="_blank" class="product-name">Brave Origin</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Keeps Brave Shields and lets you switch off extras such as Rewards and Wallet.</li>
-                              <li>Linux users can download it for free.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Windows and macOS require a one-off purchase.</li>
-                              <li>Android and iOS require a paid upgrade within Brave.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/floorp-browser-icon.svg" alt="Floorp Logo" class="product-logo">
-                  <a href="https://floorp.app" target="_blank" class="product-name">Floorp</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Open-source desktop browser based on Firefox.</li>
-                              <li>View two tabs side by side or use Firefox containers to separate logins by workspace.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Only one workspace is visible per window.</li>
-                              <li>The iOS version is still a TestFlight beta.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/mullvad-browser-icon.svg" alt="Mullvad Browser Logo" class="product-logo">
-                  <a href="https://mullvad.net/en/browser" target="_blank" class="product-name">Mullvad Browser</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Letterboxing makes your screen harder to identify by fitting webpages into standard sizes.</li>
-                              <li>The New Identity button clears cookies and browsing history.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Firefox Sync is disabled.</li>
-                              <li>Letterboxing can leave unused space around pages.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-
-      <div class="grid-item" id="calendar">
-          <h3>📆 Calendar</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/proton-calendar-icon.svg" alt="Proton Calendar Logo" class="product-logo">
-                  <a href="https://proton.me/calendar" target="_blank" class="product-name">Proton Calendar</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://helium.computer" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/helium-app-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Helium</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Helium" aria-controls="browser-helium" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="browser-helium">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Built-in ad blocking.</li>
+                      <li>Optional Widevine support allows playback on services such as Netflix.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Event titles, descriptions and locations are end-to-end encrypted.</li>
-                              <li>Import existing calendars and give other Proton users editing access.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>People using a public calendar link can only view events.</li>
-                              <li>Proton can see scheduling details such as start and end times.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>The browser is in desktop beta, with no mobile app or built-in device sync.</li>
+                  </ul>
+              </div>
           </div>
       </div>
-
-      <div class="grid-item" id="chat">
-          <h3>🗨️ Chat</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/signal-app-icon.svg" alt="Signal Logo" class="product-logo">
-                  <a href="https://signal.org" target="_blank" class="product-name">Signal</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://brave.com/origin" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/brave-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Brave Origin</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Brave Origin" aria-controls="browser-brave-origin" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="browser-brave-origin">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Keeps Brave Shields and lets you switch off extras such as Rewards and Wallet.</li>
+                      <li>Linux users can download it for free.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Messages and calls use end-to-end encryption by default.</li>
-                              <li>A username lets you connect without giving new contacts your number.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Registration still requires a phone number.</li>
-                              <li>Username lookup requires an exact match, including the numbers at the end.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/simplex-chat-icon.svg" alt="SimpleX Chat Logo" class="product-logo">
-                  <a href="https://simplex.chat/" target="_blank" class="product-name">SimpleX Chat</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Windows and macOS require a one-off purchase.</li>
+                      <li>Android and iOS require a paid upgrade within Brave.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>No phone number or network-wide user ID is required.</li>
-                              <li>Separate message queues keep connections from sharing a single public identifier.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Starting a conversation requires exchanging an invitation or contact address. There’s no global user directory.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-
-      <div class="grid-item" id="cloud-storage">
-          <h3>☁️ Cloud Storage</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/proton-drive-icon.svg" alt="Proton Drive Logo" class="product-logo">
-                  <a href="https://proton.me/drive" target="_blank" class="product-name">Proton Drive</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://floorp.app" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/floorp-browser-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Floorp</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Floorp" aria-controls="browser-floorp" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="browser-floorp">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Open-source desktop browser based on Firefox.</li>
+                      <li>View two tabs side by side or use Firefox containers to separate logins by workspace.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>File contents and names are end-to-end encrypted.</li>
-                              <li>Password-protected links let you share files outside Proton.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Free storage starts at 2 GB. Complete the welcome checklist within 30 days to raise it to 5 GB.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/filen-app-icon.svg" alt="Filen Logo" class="product-logo">
-                  <a href="https://filen.io" target="_blank" class="product-name">Filen</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Only one workspace is visible per window.</li>
+                      <li>The iOS version is still a TestFlight beta.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Eligible accounts include 10 GB of free storage.</li>
-                              <li>Files are encrypted on your device before upload.</li>
-                              <li>Desktop clients are available for Linux, Windows and macOS.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Registering through a VPN or proxy can affect eligibility for the free storage allowance.</li>
-                              <li>Filen deletes free account data after three months of inactivity.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/cryptomator-icon.svg" alt="Cryptomator Logo" class="product-logo">
-                  <a href="https://cryptomator.org" target="_blank" class="product-name">Cryptomator</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Encrypt individual files and filenames before your sync app uploads them.</li>
-                              <li>Keep using a cloud provider that supports a locally synced folder.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>You supply the storage and sync service.</li>
-                              <li>File sizes and timestamps can still be visible to the storage provider.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-
-      <div class="grid-item" id="email">
-          <h3>✉️ Email</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/proton-mail-icon.svg" alt="Proton Mail Logo" class="product-logo">
-                  <a href="https://proton.me/mail" target="_blank" class="product-name">Proton Mail</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://mullvad.net/en/browser" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/mullvad-browser-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Mullvad Browser</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Mullvad Browser" aria-controls="browser-mullvad-browser" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="browser-mullvad-browser">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Letterboxing makes your screen harder to identify by fitting webpages into standard sizes.</li>
+                      <li>The New Identity button clears cookies and browsing history.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Messages between Proton Mail accounts are end-to-end encrypted automatically.</li>
-                              <li>Password-protected emails extend this to recipients outside Proton.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Sending end-to-end encrypted mail to another provider requires a shared password or PGP.</li>
-                              <li>Subject lines lack end-to-end encryption, even between Proton users.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/tuta-mail-icon.svg" alt="Tuta Logo" class="product-logo">
-                  <a href="https://tuta.com" target="_blank" class="product-name">Tuta Mail</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Firefox Sync is disabled.</li>
+                      <li>Letterboxing can leave unused space around pages.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Tuta includes subject lines and attachments in end-to-end encrypted messages.</li>
-                              <li>A shared password lets you send encrypted messages to people outside Tuta.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>No standard IMAP access for third-party mail clients.</li>
-                              <li>Automatic inbox rules require a paid account.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/fastmail-icon.svg" alt="Fastmail Logo" class="product-logo">
-                  <a href="https://fastmail.com" target="_blank" class="product-name">Fastmail</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Masked Email lets you use a different address for each service.</li>
-                              <li>Schedule outgoing messages or snooze incoming mail.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Basic accounts exclude third-party mail apps and custom domains.</li>
-                              <li>The webmail service does not provide built-in end-to-end message encryption.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
+    </div>
+  </section>
 
-      <div class="grid-item" id="documents">
-          <h3>📄 Documents & Spreadsheets</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/proton-docs-icon.svg" alt="Proton Docs Logo" class="product-logo">
-                  <a href="https://proton.me/docs" target="_blank" class="product-name">Proton Docs</a>
+  <section class="rec-section" id="calendar">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Calendar</span><span class="rec-count" aria-hidden="true">1</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://proton.me/calendar" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/proton-calendar-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Proton Calendar</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Proton Calendar" aria-controls="calendar-proton-calendar" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="calendar-proton-calendar">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Event titles, descriptions and locations are end-to-end encrypted.</li>
+                      <li>Import existing calendars and give other Proton users editing access.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Edit together in real time and see changes as they happen.</li>
-                              <li>Import Word documents and export a copy for use outside Proton.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Editing an imported Word file creates a separate Docs copy. Changes don’t update the original.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/proton-sheets-icon.svg" alt="Proton Sheets Logo" class="product-logo">
-                  <a href="https://proton.me/sheets" target="_blank" class="product-name">Proton Sheets</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>People using a public calendar link can only view events.</li>
+                      <li>Proton can see scheduling details such as start and end times.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Import XLSX, CSV and TSV files.</li>
-                              <li>Several people can edit a sheet at once.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>On Windows and macOS, Drive syncs a placeholder. Export the sheet to use it in another app.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/cryptpad-icon.svg" alt="CryptPad Logo" class="product-logo">
-                  <a href="https://cryptpad.fr" target="_blank" class="product-name">CryptPad</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Guests can collaborate without registering.</li>
-                              <li>Share view-only or editing links for a document.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Guest documents can expire after three months without activity.</li>
-                              <li>Guests can’t upload files such as images or PDFs to their drive.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
+    </div>
+  </section>
 
-      <div class="grid-item" id="email-aliasing">
-          <h3>📧 Email Aliasing</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/simplelogin-icon.svg" alt="SimpleLogin Logo" class="product-logo">
-                  <a href="https://simplelogin.io" target="_blank" class="product-name">SimpleLogin</a>
+  <section class="rec-section" id="chat">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Chat</span><span class="rec-count" aria-hidden="true">2</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://signal.org" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/signal-app-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Signal</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Signal" aria-controls="chat-signal" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="chat-signal">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Messages and calls use end-to-end encryption by default.</li>
+                      <li>A username lets you connect without giving new contacts your number.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>The free plan includes replies from aliases and unlimited forwarding bandwidth.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Free accounts are limited to 10 aliases and one destination mailbox.</li>
-                              <li>Custom domains require Premium.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/addydotio-icon.svg" alt="Addy.io Logo" class="product-logo">
-                  <a href="https://addy.io" target="_blank" class="product-name">Addy.io</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Registration still requires a phone number.</li>
+                      <li>Username lookup requires an exact match, including the numbers at the end.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Unlimited standard aliases on the free plan.</li>
-                              <li>Free accounts can also use up to 10 active shared-domain aliases.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Free forwarding is limited to one recipient. After 10 MB in a month, new mail is rejected until the next month or an upgrade.</li>
-                              <li>Replying from aliases and using your own domain require a paid plan.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-
-      <div class="grid-item" id="notes">
-          <h3>📓 Notes</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/standard-notes-icon.svg" alt="Standard Notes Logo" class="product-logo">
-                  <a href="https://standardnotes.com" target="_blank" class="product-name">Standard Notes</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://simplex.chat/" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/simplex-chat-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>SimpleX Chat</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of SimpleX Chat" aria-controls="chat-simplex-chat" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="chat-simplex-chat">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>No phone number or network-wide user ID is required.</li>
+                      <li>Separate message queues keep connections from sharing a single public identifier.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>End-to-end encrypted notes with offline access and device sync.</li>
-                              <li>Tags and plain text editing are available for free.</li>
-                              <li>Free accounts can export notes and receive daily encrypted email backups.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Rich text, Markdown and checklists in Super notes require a paid plan.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/joplin-icon.svg" alt="Joplin Logo" class="product-logo">
-                  <a href="https://joplinapp.org" target="_blank" class="product-name">Joplin</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Starting a conversation requires exchanging an invitation or contact address. There’s no global user directory.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Notes are stored locally and work offline.</li>
-                              <li>Choose a sync target such as Dropbox, OneDrive or your own WebDAV server.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>End-to-end encryption for sync needs manual setup. Enable it on one device first, then sync the others.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
+    </div>
+  </section>
 
-      <div class="grid-item" id="password-manager">
-          <h3>🪪 Password Manager</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/proton-pass-icon.svg" alt="Proton Pass Logo" class="product-logo">
-                  <a href="https://proton.me/pass" target="_blank" class="product-name">Proton Pass</a>
+  <section class="rec-section" id="cloud-storage">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Cloud Storage</span><span class="rec-count" aria-hidden="true">3</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://proton.me/drive" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/proton-drive-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Proton Drive</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Proton Drive" aria-controls="cloud-storage-proton-drive" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="cloud-storage-proton-drive">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>File contents and names are end-to-end encrypted.</li>
+                      <li>Password-protected links let you share files outside Proton.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Free accounts include unlimited logins, passkeys and sync across devices.</li>
-                              <li>Weak and reused password alerts are included for free.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>The free plan includes 10 email aliases and stores authenticator codes for up to three items.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/bitwarden-icon.svg" alt="Bitwarden Logo" class="product-logo">
-                  <a href="https://bitwarden.com" target="_blank" class="product-name">Bitwarden</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Free storage starts at 2 GB. Complete the welcome checklist within 30 days to raise it to 5 GB.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Unlimited saved logins and device sync on the free plan.</li>
-                              <li>You can run your own Bitwarden server.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>File attachments, emergency access and generating two-factor codes within the vault require a paid plan.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/1password-icon2.svg" alt="1Password Logo" class="product-logo">
-                  <a href="https://1password.com" target="_blank" class="product-name">1Password</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Watchtower flags reused passwords and sites affected by breaches.</li>
-                              <li>Password-based accounts use both a Secret Key and your account password.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Continued use after the trial requires a subscription.</li>
-                              <li>For a password-based account, you’ll also need the Secret Key when setting up a new device.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/keepassxc-icon.svg" alt="KeePassXC Logo" class="product-logo">
-                  <a href="https://keepassxc.org/" target="_blank" class="product-name">KeePassXC</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Keep passwords in an encrypted database on your computer.</li>
-                              <li>The browser extension can fill logins from an unlocked database.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>You manage database backups and arrange your own sync between devices.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-
-      <div class="grid-item" id="photo-management">
-          <h3>📷 Photo Management</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/ente-icon.svg" alt="Ente Logo" class="product-logo">
-                  <a href="https://ente.com" target="_blank" class="product-name">Ente</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://filen.io" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/filen-app-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Filen</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Filen" aria-controls="cloud-storage-filen" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="cloud-storage-filen">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Eligible accounts include 10 GB of free storage.</li>
+                      <li>Files are encrypted on your device before upload.</li>
+                      <li>Desktop clients are available for Linux, Windows and macOS.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Automatic backups and shared albums use end-to-end encryption.</li>
-                              <li>The free plan includes 10 GB.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>On iOS, force-quitting Ente stops background backups until you reopen the app.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/proton-drive-icon.svg" alt="Proton Drive Logo" class="product-logo">
-                  <a href="https://proton.me/drive" target="_blank" class="product-name">Proton Drive</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Registering through a VPN or proxy can affect eligibility for the free storage allowance.</li>
+                      <li>Filen deletes free account data after three months of inactivity.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Back up photos from Android or iOS and organise them into albums.</li>
-                              <li>Android lets you include other folders alongside the camera roll.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Android only backs up the Camera folder by default.</li>
-                              <li>Force-quitting the iOS app interrupts uploads.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/immich-icon.svg" alt="Immich Logo" class="product-logo">
-                  <a href="https://immich.app" target="_blank" class="product-name">Immich</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Back up selected phone albums to a server you control.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>You maintain the server and its storage.</li>
-                              <li>A database backup alone won’t restore your photos. Back up the original files too.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-
-      <div class="grid-item" id="search-engine">
-          <h3>🔍 Search Engine</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/kagi-search-icon.svg" alt="Kagi Logo" class="product-logo">
-                  <a href="https://kagi.com" target="_blank" class="product-name">Kagi</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://cryptomator.org" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/cryptomator-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Cryptomator</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Cryptomator" aria-controls="cloud-storage-cryptomator" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="cloud-storage-cryptomator">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Encrypt individual files and filenames before your sync app uploads them.</li>
+                      <li>Keep using a cloud provider that supports a locally synced folder.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Search results are ad-free.</li>
-                              <li>You can try 100 searches for free.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Continued use requires a subscription. The Starter plan covers 300 searches per month.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/duckduckgo-icon.svg" alt="DuckDuckGo Logo" class="product-logo">
-                  <a href="https://duckduckgo.com" target="_blank" class="product-name">DuckDuckGo</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>You supply the storage and sync service.</li>
+                      <li>File sizes and timestamps can still be visible to the storage provider.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Search ads are based on the current query.</li>
-                              <li>DuckDuckGo combines its own crawler with results from other sources.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Most traditional web links come from Bing, so switching from Bing may give you similar results.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/brave-icon.svg" alt="Brave Search Logo" class="product-logo">
-                  <a href="https://search.brave.com" target="_blank" class="product-name">Brave Search</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Brave builds its own web index, offering a different source of results from Google or Bing.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>The free service can show ads. Removing them through Brave requires a Premium subscription.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
+    </div>
+  </section>
 
-      <div class="grid-item" id="vpn">
-          <h3>🛡️ VPN</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/proton-vpn-icon.svg" alt="Proton VPN Logo" class="product-logo">
-                  <a href="https://protonvpn.com" target="_blank" class="product-name">Proton VPN</a>
+  <section class="rec-section" id="email">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Email</span><span class="rec-count" aria-hidden="true">3</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://proton.me/mail" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/proton-mail-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Proton Mail</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Proton Mail" aria-controls="email-proton-mail" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="email-proton-mail">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Messages between Proton Mail accounts are end-to-end encrypted automatically.</li>
+                      <li>Password-protected emails extend this to recipients outside Proton.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>The free plan has no monthly data cap.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>On the free plan, Proton chooses the next server at random and makes you wait between switches.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/windscribe-icon.svg" alt="Windscribe Logo" class="product-logo">
-                  <a href="https://windscribe.com" target="_blank" class="product-name">Windscribe</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Sending end-to-end encrypted mail to another provider requires a shared password or PGP.</li>
+                      <li>Subject lines lack end-to-end encryption, even between Proton users.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>The free plan lets you pick from a limited set of countries.</li>
-                              <li>You can use it without providing an email address.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>The 2 GB monthly allowance rises to 10 GB if you confirm your email and stay subscribed to promotional emails.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/mullvad-icon.svg" alt="Mullvad VPN Logo" class="product-logo">
-                  <a href="https://mullvad.net" target="_blank" class="product-name">Mullvad VPN</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>The standard rate is €5 a month even if you pay for a single month.</li>
-                              <li>One account covers up to five devices.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Prepaying for a year doesn’t lower the standard monthly rate.</li>
-                              <li>No port forwarding for applications that need an incoming connection.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-
-      <div class="grid-item" id="dns">
-          <h3>🌐 DNS</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/nextdns-icon.svg" alt="NextDNS Logo" class="product-logo">
-                  <a href="https://nextdns.io/" target="_blank" class="product-name">NextDNS</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://tuta.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/tuta-mail-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Tuta Mail</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Tuta Mail" aria-controls="email-tuta-mail" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="email-tuta-mail">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Tuta includes subject lines and attachments in end-to-end encrypted messages.</li>
+                      <li>A shared password lets you send encrypted messages to people outside Tuta.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Choose from built-in blocklists and allow or deny individual domains.</li>
-                              <li>The free plan supports multiple devices.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>After 300,000 queries in a month, the free service still resolves domains but stops filtering until the quota resets.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/controd-icon.svg" alt="Control D Logo" class="product-logo">
-                  <a href="https://controld.com" target="_blank" class="product-name">Control D</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>No standard IMAP access for third-party mail clients.</li>
+                      <li>Automatic inbox rules require a paid account.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Public resolvers offer preset filters without an account.</li>
-                              <li>The free resolvers support encrypted DNS.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Free public resolvers lack analytics and individual device profiles. Custom filtering needs a paid plan.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/mullvad-icon.svg" alt="Mullvad DNS Logo" class="product-logo">
-                  <a href="https://mullvad.net/en/help/dns-over-https-and-dns-over-tls" target="_blank" class="product-name">Mullvad DNS</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Public service discontinued · Pros &amp; Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Mullvad VPN still handles DNS inside the tunnel. VPN users don’t need to configure a separate resolver.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Mullvad announced the closure of its public DNS service for 2 November 2026. If you entered those servers manually, switch to another resolver.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-
-      <div class="grid-item" id="os">
-          <h3>🐧 OS</h3>
-          
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/cachyos-icon.svg" alt="CachyOS Logo" class="product-logo">
-                  <a href="https://cachyos.org/" target="_blank" class="product-name">CachyOS</a>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://fastmail.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/fastmail-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Fastmail</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Fastmail" aria-controls="email-fastmail" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="email-fastmail">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Masked Email lets you use a different address for each service.</li>
+                      <li>Schedule outgoing messages or snooze incoming mail.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>The Arch-based rolling release delivers new packages without a major OS upgrade.</li>
-                              <li>CachyOS builds optimised packages for several CPU generations.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>The standard online installer needs a reliable internet connection.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/fedora-icon.svg" alt="Fedora Logo" class="product-logo">
-                  <a href="https://www.fedoraproject.org/" target="_blank" class="product-name">Fedora</a>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Basic accounts exclude third-party mail apps and custom domains.</li>
+                      <li>The webmail service does not provide built-in end-to-end message encryption.</li>
+                  </ul>
               </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Fedora Workstation offers a GNOME desktop with regular updates from upstream projects.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Each release receives updates for about 13 months. Staying supported means upgrading regularly.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/zorin-os-icon.svg" alt="ZorinOS Logo" class="product-logo">
-                  <a href="https://zorin.com/os/" target="_blank" class="product-name">ZorinOS</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>The free Core edition includes a choice of desktop layouts.</li>
-                              <li>Optional Windows App Support runs some Windows programs through Wine.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Compatibility varies by application.</li>
-                              <li>Some desktop layouts are exclusive to the paid Pro edition.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
-          </div>
-
-          <div class="product-entry">
-              <div class="product-header">
-                  <img src="/assets/icons/linux-mint-icon.svg" alt="Linux Mint Logo" class="product-logo">
-                  <a href="https://linuxmint.com/" target="_blank" class="product-name">Linux Mint</a>
-              </div>
-              <details class="product-details-dropdown">
-                  <summary class="dropdown-title">Pros & Cons</summary>
-                  <div class="product-details">
-                      <div class="pros-section">
-                          <strong class="pros-title">Pros:</strong>
-                          <ul>
-                              <li>Choose between Cinnamon, MATE and Xfce desktops.</li>
-                              <li>The 22.x series receives long-term support until April 2029.</li>
-                          </ul>
-                      </div>
-                      <div class="cons-section">
-                          <strong class="cons-title">Cons:</strong>
-                          <ul>
-                              <li>Major version upgrades can take hours and may require intermediate upgrades. Allow time for a system snapshot first.</li>
-                          </ul>
-                      </div>
-                  </div>
-              </details>
           </div>
       </div>
-  </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="documents">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Documents &amp; Spreadsheets</span><span class="rec-count" aria-hidden="true">3</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://proton.me/docs" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/proton-docs-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Proton Docs</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Proton Docs" aria-controls="documents-proton-docs" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="documents-proton-docs">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Edit together in real time and see changes as they happen.</li>
+                      <li>Import Word documents and export a copy for use outside Proton.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Editing an imported Word file creates a separate Docs copy. Changes don’t update the original.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://proton.me/sheets" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/proton-sheets-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Proton Sheets</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Proton Sheets" aria-controls="documents-proton-sheets" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="documents-proton-sheets">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Import XLSX, CSV and TSV files.</li>
+                      <li>Several people can edit a sheet at once.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>On Windows and macOS, Drive syncs a placeholder. Export the sheet to use it in another app.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://cryptpad.fr" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/cryptpad-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>CryptPad</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of CryptPad" aria-controls="documents-cryptpad" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="documents-cryptpad">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Guests can collaborate without registering.</li>
+                      <li>Share view-only or editing links for a document.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Guest documents can expire after three months without activity.</li>
+                      <li>Guests can’t upload files such as images or PDFs to their drive.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="email-aliasing">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Email Aliasing</span><span class="rec-count" aria-hidden="true">2</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://simplelogin.io" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/simplelogin-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>SimpleLogin</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of SimpleLogin" aria-controls="email-aliasing-simplelogin" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="email-aliasing-simplelogin">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>The free plan includes replies from aliases and unlimited forwarding bandwidth.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Free accounts are limited to 10 aliases and one destination mailbox.</li>
+                      <li>Custom domains require Premium.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://addy.io" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/addydotio-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Addy.io</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Addy.io" aria-controls="email-aliasing-addy-io" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="email-aliasing-addy-io">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Unlimited standard aliases on the free plan.</li>
+                      <li>Free accounts can also use up to 10 active shared-domain aliases.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Free forwarding is limited to one recipient. After 10 MB in a month, new mail is rejected until the next month or an upgrade.</li>
+                      <li>Replying from aliases and using your own domain require a paid plan.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="notes">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Notes</span><span class="rec-count" aria-hidden="true">2</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://standardnotes.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/standard-notes-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Standard Notes</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Standard Notes" aria-controls="notes-standard-notes" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="notes-standard-notes">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>End-to-end encrypted notes with offline access and device sync.</li>
+                      <li>Tags and plain text editing are available for free.</li>
+                      <li>Free accounts can export notes and receive daily encrypted email backups.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Rich text, Markdown and checklists in Super notes require a paid plan.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://joplinapp.org" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/joplin-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Joplin</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Joplin" aria-controls="notes-joplin" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="notes-joplin">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Notes are stored locally and work offline.</li>
+                      <li>Choose a sync target such as Dropbox, OneDrive or your own WebDAV server.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>End-to-end encryption for sync needs manual setup. Enable it on one device first, then sync the others.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="password-manager">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Password Manager</span><span class="rec-count" aria-hidden="true">4</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://proton.me/pass" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/proton-pass-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Proton Pass</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Proton Pass" aria-controls="password-manager-proton-pass" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="password-manager-proton-pass">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Free accounts include unlimited logins, passkeys and sync across devices.</li>
+                      <li>Weak and reused password alerts are included for free.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>The free plan includes 10 email aliases and stores authenticator codes for up to three items.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://bitwarden.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/bitwarden-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Bitwarden</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Bitwarden" aria-controls="password-manager-bitwarden" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="password-manager-bitwarden">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Unlimited saved logins and device sync on the free plan.</li>
+                      <li>You can run your own Bitwarden server.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>File attachments, emergency access and generating two-factor codes within the vault require a paid plan.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://1password.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/1password-icon2.svg" alt="" width="30" height="30" class="product-logo">
+            <span>1Password</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of 1Password" aria-controls="password-manager-1password" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="password-manager-1password">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Watchtower flags reused passwords and sites affected by breaches.</li>
+                      <li>Password-based accounts use both a Secret Key and your account password.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Continued use after the trial requires a subscription.</li>
+                      <li>For a password-based account, you’ll also need the Secret Key when setting up a new device.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://keepassxc.org/" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/keepassxc-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>KeePassXC</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of KeePassXC" aria-controls="password-manager-keepassxc" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="password-manager-keepassxc">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Keep passwords in an encrypted database on your computer.</li>
+                      <li>The browser extension can fill logins from an unlocked database.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>You manage database backups and arrange your own sync between devices.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="photo-management">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Photo Management</span><span class="rec-count" aria-hidden="true">3</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://ente.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/ente-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Ente</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Ente" aria-controls="photo-management-ente" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="photo-management-ente">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Automatic backups and shared albums use end-to-end encryption.</li>
+                      <li>The free plan includes 10 GB.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>On iOS, force-quitting Ente stops background backups until you reopen the app.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://proton.me/drive" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/proton-drive-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Proton Drive</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Proton Drive" aria-controls="photo-management-proton-drive" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="photo-management-proton-drive">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Back up photos from Android or iOS and organise them into albums.</li>
+                      <li>Android lets you include other folders alongside the camera roll.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Android only backs up the Camera folder by default.</li>
+                      <li>Force-quitting the iOS app interrupts uploads.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://immich.app" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/immich-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Immich</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Immich" aria-controls="photo-management-immich" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="photo-management-immich">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Back up selected phone albums to a server you control.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>You maintain the server and its storage.</li>
+                      <li>A database backup alone won’t restore your photos. Back up the original files too.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="search-engine">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>Search Engine</span><span class="rec-count" aria-hidden="true">3</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://kagi.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/kagi-search-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Kagi</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Kagi" aria-controls="search-engine-kagi" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="search-engine-kagi">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Search results are ad-free.</li>
+                      <li>You can try 100 searches for free.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Continued use requires a subscription. The Starter plan covers 300 searches per month.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://duckduckgo.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/duckduckgo-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>DuckDuckGo</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of DuckDuckGo" aria-controls="search-engine-duckduckgo" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="search-engine-duckduckgo">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Search ads are based on the current query.</li>
+                      <li>DuckDuckGo combines its own crawler with results from other sources.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Most traditional web links come from Bing, so switching from Bing may give you similar results.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://search.brave.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/brave-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Brave Search</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Brave Search" aria-controls="search-engine-brave-search" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="search-engine-brave-search">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Brave builds its own web index, offering a different source of results from Google or Bing.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>The free service can show ads. Removing them through Brave requires a Premium subscription.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="vpn">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>VPN</span><span class="rec-count" aria-hidden="true">3</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://protonvpn.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/proton-vpn-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Proton VPN</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Proton VPN" aria-controls="vpn-proton-vpn" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="vpn-proton-vpn">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>The free plan has no monthly data cap.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>On the free plan, Proton chooses the next server at random and makes you wait between switches.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://windscribe.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/windscribe-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Windscribe</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Windscribe" aria-controls="vpn-windscribe" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="vpn-windscribe">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>The free plan lets you pick from a limited set of countries.</li>
+                      <li>You can use it without providing an email address.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>The 2 GB monthly allowance rises to 10 GB if you confirm your email and stay subscribed to promotional emails.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://mullvad.net" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/mullvad-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Mullvad VPN</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Mullvad VPN" aria-controls="vpn-mullvad-vpn" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="vpn-mullvad-vpn">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>The standard rate is €5 a month even if you pay for a single month.</li>
+                      <li>One account covers up to five devices.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Prepaying for a year doesn’t lower the standard monthly rate.</li>
+                      <li>No port forwarding for applications that need an incoming connection.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="dns">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>DNS</span><span class="rec-count" aria-hidden="true">3</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://nextdns.io/" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/nextdns-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>NextDNS</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of NextDNS" aria-controls="dns-nextdns" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="dns-nextdns">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Choose from built-in blocklists and allow or deny individual domains.</li>
+                      <li>The free plan supports multiple devices.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>After 300,000 queries in a month, the free service still resolves domains but stops filtering until the quota resets.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://controld.com" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/controd-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Control D</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Control D" aria-controls="dns-control-d" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="dns-control-d">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Public resolvers offer preset filters without an account.</li>
+                      <li>The free resolvers support encrypted DNS.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Free public resolvers lack analytics and individual device profiles. Custom filtering needs a paid plan.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://mullvad.net/en/help/dns-over-https-and-dns-over-tls" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/mullvad-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Mullvad DNS<small class="rec-retired">Public service discontinued</small></span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Mullvad DNS" aria-controls="dns-mullvad-dns" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="dns-mullvad-dns">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Mullvad VPN still handles DNS inside the tunnel. VPN users don’t need to configure a separate resolver.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Mullvad announced the closure of its public DNS service for 2 November 2026. If you entered those servers manually, switch to another resolver.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-section" id="os">
+    <h2 tabindex="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg><span>OS</span><span class="rec-count" aria-hidden="true">4</span></h2>
+    <div class="rec-list">
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://cachyos.org/" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/cachyos-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>CachyOS</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of CachyOS" aria-controls="os-cachyos" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="os-cachyos">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>The Arch-based rolling release delivers new packages without a major OS upgrade.</li>
+                      <li>CachyOS builds optimised packages for several CPU generations.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>The standard online installer needs a reliable internet connection.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://www.fedoraproject.org/" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/fedora-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Fedora</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Fedora" aria-controls="os-fedora" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="os-fedora">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Fedora Workstation offers a GNOME desktop with regular updates from upstream projects.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Each release receives updates for about 13 months. Staying supported means upgrading regularly.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://zorin.com/os/" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/zorin-os-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>ZorinOS</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of ZorinOS" aria-controls="os-zorinos" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="os-zorinos">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>The free Core edition includes a choice of desktop layouts.</li>
+                      <li>Optional Windows App Support runs some Windows programs through Wine.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Compatibility varies by application.</li>
+                      <li>Some desktop layouts are exclusive to the paid Pro edition.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <div class="product-entry">
+        <div class="rec-row">
+          <a href="https://linuxmint.com/" target="_blank" rel="noopener noreferrer" class="product-name">
+            <img src="/assets/icons/linux-mint-icon.svg" alt="" width="30" height="30" class="product-logo">
+            <span>Linux Mint</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg>
+          </a>
+          <button type="button" aria-label="Pros and cons of Linux Mint" aria-controls="os-linux-mint" aria-expanded="true" hidden><span>Pros &amp; Cons</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="product-details" id="os-linux-mint">
+              <div class="pros-section">
+                  <strong class="pros-title">Pros</strong>
+                  <ul>
+                      <li>Choose between Cinnamon, MATE and Xfce desktops.</li>
+                      <li>The 22.x series receives long-term support until April 2029.</li>
+                  </ul>
+              </div>
+              <div class="cons-section">
+                  <strong class="cons-title">Cons</strong>
+                  <ul>
+                      <li>Major version upgrades can take hours and may require intermediate upgrades. Allow time for a system snapshot first.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="rec-note">This page is under development. Information may be missing or incorrect.
+    <a href="https://github.com/PASSK3YS/PASSK3YS.github.io/issues" target="_blank" rel="noopener noreferrer">Report a correction ↗</a>
+  </p>
 </div>
+
+<script>
+(() => {
+    const root = document.querySelector('.rec-shell');
+    const search = root.querySelector('#rec-search');
+    const nav = root.querySelector('#section-nav');
+    const expand = root.querySelector('#rec-expand');
+    const status = root.querySelector('#rec-status');
+    const sections = [...root.querySelectorAll('.rec-section')];
+    const entries = [...root.querySelectorAll('.product-entry')];
+
+    function toggle(entry, open) {
+        entry.querySelector('button').setAttribute('aria-expanded', String(open));
+        entry.querySelector('.product-details').hidden = !open;
+    }
+
+    function updateExpand() {
+        const visible = entries.filter(entry => !entry.hidden);
+        expand.hidden = !visible.length;
+        expand.textContent = visible.every(entry => !entry.querySelector('.product-details').hidden)
+            ? 'Collapse all' : 'Expand all';
+    }
+
+    function filter() {
+        const terms = search.value.toLowerCase().trim().split(/\s+/);
+        let total = 0;
+        let categories = 0;
+        for (const section of sections) {
+            const category = section.querySelector('h2 span').textContent;
+            let count = 0;
+            for (const entry of section.querySelectorAll('.product-entry')) {
+                const name = entry.querySelector('.product-name span').firstChild.textContent;
+                const text = (name + ' ' + category + ' ' + section.id).toLowerCase();
+                entry.hidden = !terms.every(term => text.includes(term));
+                if (!entry.hidden) count++;
+            }
+            section.hidden = !count;
+            section.querySelector('.rec-count').textContent = count;
+            total += count;
+            if (count) categories++;
+        }
+        status.textContent = total + (total === 1 ? ' listing' : ' listings') +
+            ' · ' + categories + (categories === 1 ? ' category' : ' categories');
+        root.querySelector('.rec-empty').hidden = total > 0;
+        updateExpand();
+    }
+
+    for (const entry of entries) {
+        const button = entry.querySelector('button');
+        toggle(entry, false);
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            toggle(entry, button.getAttribute('aria-expanded') !== 'true');
+            updateExpand();
+        });
+    }
+
+    expand.addEventListener('click', () => {
+        const open = entries.some(entry => !entry.hidden && entry.querySelector('.product-details').hidden);
+        for (const entry of entries) {
+            if (!entry.hidden) toggle(entry, open);
+        }
+        updateExpand();
+    });
+    search.addEventListener('input', filter);
+    root.querySelector('#rec-clear').addEventListener('click', () => {
+        search.value = '';
+        filter();
+        search.focus();
+    });
+
+    function jump() {
+        const target = sections.find(section => '#' + section.id === location.hash);
+        if (!target) return;
+        search.value = '';
+        filter();
+        target.querySelector('h2').focus({preventScroll: true});
+        target.scrollIntoView();
+    }
+    nav.addEventListener('change', () => {
+        if (!nav.value) return;
+        if (nav.value === location.hash) jump();
+        else location.hash = nav.value;
+        nav.value = '';
+    });
+    window.addEventListener('hashchange', jump);
+    root.querySelector('#rec-toolbar').hidden = false;
+    filter();
+    jump();
+})();
+</script>
