@@ -94,10 +94,15 @@
         select('h2').textContent = title;
         const duration = film.minutes && Math.floor(film.minutes / 60) + 'h ' + film.minutes % 60 + 'm';
         select('.film-meta').textContent = [film.release, duration, ...(film.genres || [])].filter(Boolean).join(' · ');
-        const score = document.createElement('b');
-        score.textContent = film.rating ? 'My rating: ' + film.rating : 'Unrated';
         const date = film.notes?.replace(/^Watched /, 'Watched: ') || row.querySelector('.movie-date')?.textContent;
-        select('.film-log').replaceChildren(score, date ? ' · ' + date : '');
+        const log = select('.film-log');
+        if (row.closest('.movie-grid')) {
+            log.textContent = date || '';
+        } else {
+            const score = document.createElement('b');
+            score.textContent = film.rating ? 'My rating: ' + film.rating : 'Unrated';
+            log.replaceChildren(score, date ? ' · ' + date : '');
+        }
         select('.film-summary').textContent = film.summary || '';
         const credits = select('dl');
         credits.replaceChildren();

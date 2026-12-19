@@ -102,20 +102,6 @@
     color: var(--text-muted);
     font: .78rem var(--mono);
 }
-.cinema .personal-rating {
-    font-size: .9rem;
-    color: var(--text-muted);
-}
-.cinema .personal-rating strong {
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-}
-.cinema .personal-rating::before {
-    content: "★" / "";
-    margin-right: .3em;
-    color: #ffcf62;
-}
-[data-theme="light"] .cinema .personal-rating::before { color: #996000; }
 .cinema .movie-info { min-width: 0; }
 .cinema .movie-card .movie-info { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
 .cinema .movie-title { font-size: 1.06rem; font-weight: 700; line-height: 1.25; }
@@ -182,7 +168,7 @@
 @container (max-width: 480px) {
     .cinema .movie-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 12px; }
     .cinema .movie-title { font-size: 1rem; }
-    .cinema .movie-genres, .cinema .personal-rating { font-size: .83rem; }
+    .cinema .movie-genres { font-size: .83rem; }
     .cinema .movie-date { font-size: .74rem; }
     .cinema-years { font-size: .78rem; }
     .cinema-controls:has(#year-filter) { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); }

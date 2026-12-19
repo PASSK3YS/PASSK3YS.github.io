@@ -42,4 +42,4 @@
 {% unless page.url == '/cinema-stats/' %}
 <script id="cinema-data" type="application/json">{{ site.data["movie-ratings"] | jsonify | replace: '</', '<\/' }}</script>
 {% endunless %}
-<script defer src="/assets/film-dialog.js?v=3"></script>
+<script defer src="/assets/film-dialog.js?v={{ site.time | date: '%s' }}"></script>

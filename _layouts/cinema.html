@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<link rel="stylesheet" href="/assets/cinema.css">
+<link rel="stylesheet" href="/assets/cinema.css?v={{ site.time | date: '%s' }}">
 {% assign watchlists = site.pages | where: "layout", "cinema" | where_exp: "item", "item.watch_year" | sort: "watch_year" %}
 {% assign latest_list = watchlists | last %}
 <div class="cinema">
@@ -54,8 +54,10 @@ layout: default
     <select id="cinema-sort" aria-label="Sort films">
       <option value="newest">Newest first</option>
       <option value="oldest">Oldest first</option>
+      {% unless page.watch_year %}
       <option value="high">Highest rated</option>
       <option value="low">Lowest rated</option>
+      {% endunless %}
       <option value="title">Title A–Z</option>
     </select>
   </div>
@@ -79,4 +81,4 @@ layout: default
   {% if page.watch_year %}</div>{% endif %}
   <div class="cinema-end" aria-hidden="true">$ <span class="term-cursor"></span></div>
 </div>
-<script defer src="/assets/cinema.js"></script>
+<script defer src="/assets/cinema.js?v={{ site.time | date: '%s' }}"></script>

@@ -10,19 +10,10 @@
     const clear = status.querySelector('button');
     const feature = root.querySelector('.cinema-feature');
 
-    // The shared film dialog already includes the ratings for all years.
-    const ratings = new Map();
-    if (grid) {
-        const data = document.getElementById('cinema-data');
-        for (const film of JSON.parse(data?.textContent || '[]')) {
-            ratings.set(film.year + '|' + film.title, film.rating);
-        }
-    }
-
     const films = Array.from(list.children, (row, index) => {
         const title = row.querySelector('.movie-title').textContent.trim();
         const genres = row.querySelector('.movie-genres').textContent.trim().split(' · ');
-        const rating = grid ? ratings.get(row.dataset.film) : row.querySelector('strong').textContent;
+        const rating = row.querySelector('.cinema-score strong')?.textContent;
         if (grid) {
             const image = row.querySelector('img');
             const poster = document.createElement('div');
@@ -36,15 +27,6 @@
             }
             image.addEventListener('error', unavailable);
             if (image.complete && !image.naturalWidth) unavailable();
-
-            if (rating) {
-                const line = document.createElement('p');
-                line.className = 'personal-rating';
-                const score = document.createElement('strong');
-                score.textContent = rating;
-                line.append('My rating: ', score);
-                row.querySelector('.movie-title').after(line);
-            }
         }
         return { row, title, genres, index, score: parseFloat(rating) };
     });
