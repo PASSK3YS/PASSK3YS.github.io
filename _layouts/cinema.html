@@ -32,7 +32,7 @@ layout: default
       <span class="cinema-kicker">Latest rating</span>
       <h2>{{ latest.title | escape }}</h2>
       <p>{{ latest.genres | join: " · " | escape }}</p>
-      <p>{{ latest.notes | escape }}</p>
+      <p>Watched: {{ latest.notes | remove_first: "Watched " | escape }}</p>
     </div>
     <strong>{{ latest.rating }}</strong>
   </div>

@@ -124,6 +124,7 @@
 .cinema .movie-card:is(:hover,:focus-within) .movie-title { color: var(--ink); }
 .cinema .movie-card:is(:hover,:focus-within) .cinema-poster { outline: 2px solid var(--ink); outline-offset: 2px; }
 .cinema .movie-date { font: .78rem/1.5 var(--mono); color: var(--text-muted); }
+.cinema .movie-date span { display: inline-block; }
 .cinema .movie-card .movie-date { order: -1; color: var(--ink); }
 .cinema .movie-genres { color: var(--text-muted); font-size: .88rem; }
 .cinema .movie-grid.compact { display: block; }
@@ -154,7 +155,7 @@
 .cinema-feature strong { color: var(--ink); font: 700 1.7rem var(--mono); }
 .cinema .movie-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 120px 175px;
+    grid-template-columns: minmax(0, 1fr) 180px 175px;
     align-items: center;
     gap: 20px;
     padding: 16px 4px;
@@ -175,7 +176,7 @@
     .cinema .movie-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
     .cinema-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
     .cinema-controls:not(:has(#year-filter)) label { grid-column: 1/-1; }
-    .cinema .movie-row { grid-template-columns: minmax(0, 1fr) 120px; gap: 3px 14px; }
+    .cinema .movie-row { grid-template-columns: minmax(0, 1fr) 170px; gap: 3px 14px; }
     .movie-row .movie-info { grid-row: span 2; }
     .movie-row .movie-date { text-align: right; align-self: end; }
     .cinema-score { align-self: start; }

@@ -96,7 +96,7 @@
         select('.film-meta').textContent = [film.release, duration, ...(film.genres || [])].filter(Boolean).join(' · ');
         const score = document.createElement('b');
         score.textContent = film.rating || 'Unrated';
-        const date = film.notes || row.querySelector('.movie-date')?.textContent;
+        const date = film.notes?.replace(/^Watched /, 'Watched: ') || row.querySelector('.movie-date')?.textContent;
         select('.film-log').replaceChildren(score, date ? ' · ' + date : '');
         select('.film-summary').textContent = film.summary || '';
         const credits = select('dl');
