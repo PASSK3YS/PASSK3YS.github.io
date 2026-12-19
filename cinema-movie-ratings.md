@@ -13,7 +13,8 @@ permalink: /cinema-movie-ratings/
       </div>
       <p class="movie-date">Watched: <span>{{ movie.notes | remove_first: "Watched " | escape }}</span></p>
       <div class="cinema-score">
-        <span class="cinema-meter" aria-hidden="true" style="--rating: {{ movie.rating | split: '/' | first | plus: 0 }}"></span>
+        {% assign score = movie.rating | split: '/' | first | plus: 0 %}
+        <span class="cinema-meter {% if score >= 9 %}score-top{% elsif score >= 7 %}score-high{% elsif score >= 5 %}score-mid{% else %}score-low{% endif %}" aria-hidden="true" style="--rating: {{ score }}"></span>
         <strong>{{ movie.rating }}</strong>
       </div>
     </div>

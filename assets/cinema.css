@@ -11,6 +11,7 @@
 .cinema :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .cinema h1, .cinema h2, .cinema p { margin: 0; color: inherit; font: inherit; text-shadow: none; overflow-wrap: anywhere; }
 .cinema h1 { font-size: clamp(1.55rem, 5cqi, 2.15rem); font-weight: 800; letter-spacing: -.04em; margin: 4px 0 18px; }
+.cinema .cinema-intro { margin: -12px 0 20px; color: var(--text-muted); }
 .cinema h1 span, .cinema-bar b, .cinema a, .cinema-end { color: var(--ink); }
 .cinema-bar, .cinema-links, .cinema-status, .cinema-views {
     display: flex;
@@ -149,10 +150,21 @@
 .movie-row .movie-genres { margin-top: 4px; }
 .cinema-score { display: flex; align-items: center; gap: 10px; font: .88rem var(--mono); }
 .cinema-score strong { min-width: 5ch; text-align: right; }
+.cinema .score-low  { --fill: #ff807b; }
+.cinema .score-mid  { --fill: #ffc451; }
+.cinema .score-high { --fill: #57d897; }
+.cinema .score-top  { --fill: #70bcff; }
+[data-theme="light"] .cinema .score-low  { --fill: #bd333c; }
+[data-theme="light"] .cinema .score-mid  { --fill: #9a6000; }
+[data-theme="light"] .cinema .score-high { --fill: #097748; }
+[data-theme="light"] .cinema .score-top  { --fill: #175fcb; }
+.cinema .rating-key { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-block: 6px; color: var(--text); }
+.rating-key span { display: inline-flex; gap: 6px; align-items: center; }
+.rating-key span::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--fill); }
 .cinema-meter {
     flex: 1;
     height: 10px;
-    background: linear-gradient(to right, var(--ink) calc(var(--rating) * 10%), var(--line) 0);
+    background: linear-gradient(to right, var(--fill) calc(var(--rating) * 10%), var(--line) 0);
     mask-image: repeating-linear-gradient(to right, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
 }
 
