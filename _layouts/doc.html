@@ -32,72 +32,68 @@ layout: default
 }
 
 .doc-contrib-card {
-    background: var(--nav-bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    font-family: 'JetBrains Mono', monospace;
-}
-.doc-contrib-row {
+    --doc-accent: color-mix(in srgb, var(--accent) 72%, var(--text));
+    margin-top: 36px;
     padding: 14px 18px;
-    align-items: center;
-    transition: background-color 0.2s ease;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.78rem;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%), var(--nav-bg);
+    color: var(--text-muted);
+    font-size: .875rem;
+    line-height: 1.45;
 }
-a.doc-contrib-row:hover {
-    background-color: var(--accent-glow);
-    color: var(--accent);
-}
-.doc-gh-meta {
+.doc-contrib-card [hidden] { display: none; }
+.doc-contrib-card svg { flex: none; }
+.doc-contrib-meta { min-width: 0; flex: 1; }
+.doc-contrib-head, .doc-contrib-label, .doc-contrib-card a, .doc-authors {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--accent);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    transition: transform 0.25s ease;
 }
-a.doc-contrib-row:hover .doc-gh-meta {
-    transform: translateX(4px);
+.doc-contrib-head { flex-wrap: wrap; gap: 4px 14px; }
+.doc-page-wrapper .doc-contrib-label {
+    font: 600 .8rem/1.5 'JetBrains Mono', monospace !important;
+    color: var(--text);
 }
-.doc-contrib-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-muted);
+.doc-contrib-label svg { color: var(--doc-accent); }
+.doc-contrib-card time { font-size: .83rem; }
+.doc-authors { flex-wrap: wrap; gap: 2px 18px; margin-top: 4px; }
+.doc-contrib-card a {
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    text-shadow: none;
+}
+.doc-authors a { max-width: 100%; min-width: 0; }
+.doc-authors img {
+    width: 32px;
+    height: 32px;
+    flex: none;
     margin: 0;
-    font-weight: 700;
-}
-.avatar-stack {
-    display: flex;
-    align-items: center;
-}
-.avatar-stack img {
-    width: 28px;
-    height: 28px;
     border-radius: 50%;
-    border: 2px solid var(--nav-bg);
-    margin-left: -10px;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-    background: var(--bg-solid);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    object-fit: cover;
 }
-.avatar-stack a:first-child img {
-    margin-left: 0;
+.doc-authors a:hover { color: var(--doc-accent); text-decoration: underline; }
+.doc-contrib-card a:focus-visible { outline: 2px solid var(--doc-accent); outline-offset: 3px; }
+.doc-contrib-card .doc-edit {
+    padding: 8px 14px;
+    border-radius: 7px;
+    color: var(--doc-accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    justify-content: center;
 }
-.avatar-stack a:hover img {
-    transform: translateY(-4px);
-    z-index: 10;
-    position: relative;
-    border-color: var(--accent);
+.doc-contrib-card .doc-edit:hover { border-color: var(--doc-accent); background: var(--accent-glow); }
+@media (max-width: 640px) {
+    .doc-contrib-card { flex-direction: column; align-items: stretch; padding: 14px; }
+    .doc-contrib-head { justify-content: space-between; }
 }
 
 @keyframes blink-cursor {
@@ -125,63 +121,77 @@ a.doc-contrib-row:hover .doc-gh-meta {
       {{ content }}
     </div>
 
-    <div class="doc-contrib-card" style="margin-top: 60px;">
-        <a href="https://github.com/PASSK3YS/PASSK3YS.github.io/edit/main/{{ page.path }}" target="_blank" class="doc-contrib-row" style="text-decoration: none;">
-            <div class="doc-gh-meta">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.419-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                Edit this page on GitHub
-            </div>
-            <span id="last-edited-time">Loading history...</span>
-        </a>
-        
-        <div id="contributors-row" class="doc-contrib-row" style="border-top: 1px dashed var(--border);">
-            <h3 class="doc-contrib-label" style="margin: 0;">&gt;_ Contributors</h3>
-            <div id="contributors-avatars" class="avatar-stack"></div>
+    <div class="doc-contrib-card">
+      <div class="doc-contrib-meta">
+        <div class="doc-contrib-head">
+          <span class="doc-contrib-label" hidden>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3a4 4 0 0 1 0 8m2 4a5 5 0 0 1 4 5v1"/>
+            </svg>
+            <b id="doc-author-label">Contributors</b>
+          </span>
+          <span id="last-edited-time">Loading history…</span>
         </div>
+        <div id="contributors-avatars" class="doc-authors" hidden></div>
+      </div>
+      <a class="doc-edit" href="https://github.com/PASSK3YS/PASSK3YS.github.io/edit/main/{{ page.path }}" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.419-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        Edit on GitHub
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
     </div>
 
   </div>
 </article>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     const repo = "PASSK3YS/PASSK3YS.github.io";
-    const path = "{{ page.path }}";
-    
-    fetch(`https://api.github.com/repos/${repo}/commits?path=${path}`)
-        .then(res => res.json())
-        .then(commits => {
-            const timeEl = document.getElementById('last-edited-time');
-            const avatarsEl = document.getElementById('contributors-avatars');
-            const rowEl = document.getElementById('contributors-row');
-            
-            if (commits && commits.length > 0) {
-                const lastCommitDate = new Date(commits[0].commit.committer.date);
-                timeEl.textContent = 'LAST EDITED: ' + lastCommitDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
-                
-                const authors = new Set();
-                let avatarHtml = '';
-                
-                commits.forEach(c => {
-                    if (c.author && !authors.has(c.author.login)) {
-                        authors.add(c.author.login);
-                        avatarHtml += `<a href="${c.author.html_url}" target="_blank" title="${c.author.login}"><img src="${c.author.avatar_url}&s=60" alt="${c.author.login}"></a>`;
-                    }
-                });
-                
-                if (avatarHtml !== '') {
-                    avatarsEl.innerHTML = avatarHtml;
-                } else {
-                    rowEl.style.display = 'none';
-                }
-            } else {
-                timeEl.textContent = 'LAST EDITED: UNKNOWN';
-                rowEl.style.display = 'none';
-            }
-        })
-        .catch(() => {
-            document.getElementById('last-edited-time').textContent = 'LAST EDITED: UNKNOWN';
-            document.getElementById('contributors-row').style.display = 'none';
+    const path = {{ page.path | jsonify }};
+    const history = document.getElementById('last-edited-time');
+    const authors = document.getElementById('contributors-avatars');
+    const label = document.getElementById('doc-author-label');
+
+    try {
+        const response = await fetch(`https://api.github.com/repos/${repo}/commits?path=${encodeURIComponent(path)}`);
+        if (!response.ok) throw new Error('History unavailable');
+        const commits = await response.json();
+        if (!commits.length) {
+            history.textContent = 'No edit history yet';
+            return;
+        }
+        const date = new Date(commits[0].commit.committer.date);
+        const time = document.createElement('time');
+        time.dateTime = date.toISOString();
+        time.textContent = 'Last edited ' + date.toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric'
         });
+        history.replaceChildren(time);
+
+        const seen = new Set();
+        for (const { author } of commits) {
+            if (!author?.login || seen.has(author.login)) continue;
+            seen.add(author.login);
+            const link = document.createElement('a');
+            link.href = author.html_url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            const avatar = document.createElement('img');
+            avatar.alt = '';
+            avatar.onerror = () => avatar.remove();
+            const url = new URL(author.avatar_url);
+            url.searchParams.set('s', '64');
+            avatar.src = url.href;
+            link.append(avatar, '@' + author.login);
+            authors.append(link);
+        }
+        if (seen.size) {
+            label.textContent = seen.size === 1 ? 'Contributor' : 'Contributors';
+            label.parentElement.hidden = false;
+            authors.hidden = false;
+        }
+    } catch {
+        history.textContent = 'Edit history unavailable';
+    }
 });
 </script>
