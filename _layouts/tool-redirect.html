@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title | escape }} · docs.colfer.net</title>
+  <link rel="canonical" href="{{ page.destination }}">
+  <meta http-equiv="refresh" content="0; url={{ page.destination }}">
+  <script>location.replace({{ page.destination | jsonify }} + location.hash);</script>
+</head>
+<body>
+  <p><a href="{{ page.destination }}">{{ page.title | escape }} has moved to docs.colfer.net</a></p>
+</body>
+</html>

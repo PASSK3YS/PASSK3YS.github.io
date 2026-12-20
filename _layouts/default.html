@@ -392,8 +392,7 @@
             <nav class="term-tabs">
                 <a href="/" {% if page.url == '/' or page.url == '/index.html' %}class="active"{% endif %}>About</a>
                 <a href="/contact/" {% if page.url contains '/contact/' %}class="active"{% endif %}>Contact</a>
-                <a href="/docs/" {% if page.collection == 'docs' or page.url contains '/docs/' %}class="active"{% endif %}>Docs</a>
-                <a href="/tools/" {% if page.url contains '/tools/' %}class="active"{% endif %}>Tools</a>
+                <a href="https://docs.colfer.net/" target="_blank" rel="noopener noreferrer" aria-label="Docs (opens in a new tab or window)">Docs</a>
                 <a href="/blog/" {% if page.url contains '/blog/' or page.layout == 'post' %}class="active"{% endif %}>Blog</a>
             </nav>
             <button class="term-theme-toggle" id="term-theme-toggle" aria-label="Cycle Theme (light / dark / christmas)">
