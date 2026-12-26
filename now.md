@@ -2,7 +2,7 @@
 layout: default
 title: Now
 permalink: /now/
-last_updated: 2026-11-27
+last_updated: 2026-12-26
 ---
 
 <style>
@@ -120,6 +120,7 @@ last_updated: 2026-11-27
         <h3 class="sec-head">&gt;_ watching</h3>
         <ul class="now-list">
             <li><strong>A Knight of the Seven Kingdoms </strong> on HBO Max</li>
+            <li><strong>Harry Potter and the Philosopher's Stone</strong> on HBO Max</li>
         </ul>
     </div>
 
