@@ -1,4 +1,22 @@
 {
+  "2026|Home Alone": {
+    "release": "1990",
+    "minutes": 103,
+    "director": [
+      "Chris Columbus"
+    ],
+    "cast": [
+      "Macaulay Culkin",
+      "Joe Pesci",
+      "Daniel Stern"
+    ],
+    "imdb": "tt0099785",
+    "tmdb": 771,
+    "trailer": "jEDaVHmw7r4",
+    "summary": "Left behind at Christmas, eight-year-old Kevin defends his home from two burglars with a string of homemade traps.",
+    "poster": "https://image.tmdb.org/t/p/w342/i5We88HdO9Nsrv8xLyo4toNsLUM.jpg",
+    "rottenTomatoes": "m/home_alone"
+  },
   "2026|Avengers: Doomsday": {
     "release": "2026",
     "minutes": 152,

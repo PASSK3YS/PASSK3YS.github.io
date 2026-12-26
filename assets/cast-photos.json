@@ -827,6 +827,13 @@
     "license": "CC BY-SA 2.0",
     "url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
+  "Joe Pesci": {
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/JoePesci-2009.jpg/120px-JoePesci-2009.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:JoePesci-2009.jpg",
+    "author": "yausser",
+    "license": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0"
+  },
   "Joey King": {
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Guests_at_the_2026_Met_Gala_072_%28Joey_King%29.jpg/120px-Guests_at_the_2026_Met_Gala_072_%28Joey_King%29.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Guests_at_the_2026_Met_Gala_072_(Joey_King).jpg",
@@ -1062,6 +1069,13 @@
     "author": "User:Celestinesucess",
     "license": "CC BY-SA 4.0",
     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "Macaulay Culkin": {
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Macaulay_Culkin_-_Home_Alone_35th.jpg/120px-Macaulay_Culkin_-_Home_Alone_35th.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Macaulay_Culkin_-_Home_Alone_35th.jpg",
+    "author": "Kevin Paul",
+    "license": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0"
   },
   "Madeleine McGraw": {
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Madeleine_McGraw_at_53rd_Saturn_Awards_2026.jpg/120px-Madeleine_McGraw_at_53rd_Saturn_Awards_2026.jpg",

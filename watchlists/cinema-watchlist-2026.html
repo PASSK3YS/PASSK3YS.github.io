@@ -6,7 +6,15 @@ permalink: /cinema-watchlist/2026/
 ---
 
 {% assign rated = site.data["movie-ratings"] | where: "year", page.watch_year %}
-<div class="movie-card" data-film="2026|Avengers: Doomsday">
+<div class="movie-card" data-film="2026|Home Alone">
+        <img class="movie-thumbnail" loading="lazy" src="https://image.tmdb.org/t/p/w342/i5We88HdO9Nsrv8xLyo4toNsLUM.jpg" alt="Home Alone">
+        <div class="movie-info">
+            <h2 class="movie-title">Home Alone</h2>
+            <p class="movie-date">Watched: <span>24 December</span></p>
+            <p class="movie-genres">{% assign film = rated | where: "title", "Home Alone" | first %}{{ film.genres | join: " · " }}</p>
+        </div>
+    </div>
+        <div class="movie-card" data-film="2026|Avengers: Doomsday">
         <img class="movie-thumbnail" loading="lazy" src="https://image.tmdb.org/t/p/w342/jzPwsojjFStf5lR5Nm07w2hH56G.jpg" alt="Avengers: Doomsday">
         <div class="movie-info">
             <h2 class="movie-title">Avengers: Doomsday</h2>
