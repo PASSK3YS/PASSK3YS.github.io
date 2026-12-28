@@ -1,4 +1,22 @@
 {
+  "2026|Jumanji: Open World": {
+    "release": "2026",
+    "minutes": 121,
+    "director": [
+      "Jake Kasdan"
+    ],
+    "cast": [
+      "Dwayne Johnson",
+      "Jack Black",
+      "Kevin Hart"
+    ],
+    "imdb": "tt26735127",
+    "tmdb": 1260649,
+    "trailer": "zhApeaHMvfs",
+    "summary": "The game breaks free of its console into the real world, and the avatars and players must finish it together.",
+    "poster": "https://image.tmdb.org/t/p/w342/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg",
+    "rottenTomatoes": "m/jumanji_open_world"
+  },
   "2026|Home Alone": {
     "release": "1990",
     "minutes": 103,
