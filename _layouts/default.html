@@ -6,17 +6,10 @@
     <title>{{ page.title }} | kieran.colfer.net</title>
 
     <script>
-        // Theme cycle: light -> dark -> christmas (3-way toggle)
-        const savedTheme = localStorage.getItem('theme') || 'system';
-        let systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-
-        if (savedTheme === 'christmas') {
-            document.documentElement.setAttribute('data-theme', 'christmas');
-        } else if (savedTheme === 'system') {
-            document.documentElement.setAttribute('data-theme', systemTheme);
-        } else {
-            document.documentElement.setAttribute('data-theme', savedTheme);
-        }
+        const savedTheme = localStorage.getItem('theme');
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme',
+            savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme);
     </script>
 
    {% assign seo_title = page.title | default: "kieran.colfer.net" %}
@@ -315,69 +308,6 @@
 
         .scroll-to-top.visible { opacity: 1; visibility: visible; }
         .scroll-to-top:hover { transform: translateY(-4px); border-color: var(--accent); }
-
-        /* ============================================================
-           Christmas theme — data-theme="christmas"
-           Deep pine background, holly-berry accent, snow-white text,
-           warm gold secondary. Variables restyle nearly everything via
-           var() indirection; surfaces with hardcoded purple get
-           explicit overrides below.
-           ============================================================ */
-
-        [data-theme="christmas"] {
-            color-scheme: dark;
-            --bg: linear-gradient(135deg, #07130d 0%, #020604 100%);
-            --bg-solid: #0a1812;
-            --text: #f2f7f4;
-            --text-muted: #9fb8a8;
-            --accent: #e2445c;
-            --accent-hover: #ff6b7d;
-            --accent-glow: rgba(226, 68, 92, 0.25);
-            --nav-bg: rgba(10, 24, 18, 0.7);
-            --border: rgba(255, 255, 255, 0.12);
-            --sh-comment: #6b8a7a;
-            --sh-keyword: #8ee6b8;
-            --sh-string: #ffd166;
-            --sh-class: #ffad5b;
-            --sh-function: #7cc4ff;
-            --sh-variable: #ff8fa3;
-            --sh-number: #ffd166;
-            --sh-operator: #5fd4b0;
-        }
-
-        [data-theme="christmas"] body {
-            background: var(--bg);
-            background-attachment: fixed;
-        }
-
-        [data-theme="christmas"] body > .term-window {
-            background: rgba(8, 20, 14, 0.94);
-            border: 1px solid rgba(226, 68, 92, 0.30);
-            box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(226, 68, 92, 0.08), 0 0 60px -20px rgba(226, 68, 92, 0.28);
-        }
-
-        [data-theme="christmas"] .term-strip {
-            background: rgba(226, 68, 92, 0.06);
-            border-bottom-color: rgba(226, 68, 92, 0.25);
-        }
-        [data-theme="christmas"] .term-dots i:nth-child(1) { background: #e2445c; }
-        [data-theme="christmas"] .term-dots i:nth-child(2) { background: #ffd166; }
-        [data-theme="christmas"] .term-dots i:nth-child(3) { background: #2fbf71; }
-
-        [data-theme="christmas"] .term-tabs a:hover {
-            background: rgba(226, 68, 92, 0.10);
-        }
-
-        [data-theme="christmas"] .term-footer {
-            background: rgba(226, 68, 92, 0.06);
-            border-top-color: rgba(226, 68, 92, 0.25);
-        }
-
-        [data-theme="christmas"] .scroll-to-top {
-            background: rgba(8, 20, 14, 0.96);
-            border-color: rgba(226, 68, 92, 0.35);
-            box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7), 0 0 30px -14px rgba(226, 68, 92, 0.4);
-        }
     </style>
 
     <link rel="alternate" type="application/rss+xml" title="{{ site.title | xml_escape }} - Blog (RSS)" href="{{ '/feed.xml' | absolute_url | xml_escape }}" />
@@ -395,10 +325,9 @@
                 <a href="https://docs.colfer.net/" target="_blank" rel="noopener noreferrer" aria-label="Docs (opens in a new tab or window)">Docs</a>
                 <a href="/blog/" {% if page.url contains '/blog/' or page.layout == 'post' %}class="active"{% endif %}>Blog</a>
             </nav>
-            <button class="term-theme-toggle" id="term-theme-toggle" aria-label="Cycle Theme (light / dark / christmas)">
+            <button class="term-theme-toggle" id="term-theme-toggle" aria-label="Toggle light and dark themes">
                 <svg id="term-sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                 <svg id="term-moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                <svg id="term-tree-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M12 22v-4"></path><path d="M12 2l5 8h-3l4 7H6l4-7H7l5-8z"></path><circle cx="15" cy="13" r="1"></circle><circle cx="9.5" cy="15" r="1"></circle></svg>
             </button>
         </div>
 
@@ -409,7 +338,7 @@
         </div>
 
         <div class="term-footer">
-            <span class="term-copyright">&copy; 2026 Kieran Colfer</span>
+            <span class="term-copyright">&copy; 2027 Kieran Colfer</span>
             <a href="/privacy/" class="term-privacy-link">privacy</a>
             <a class="term-version-link" id="version-link" href="https://github.com/PASSK3YS/PASSK3YS.github.io/commits/main" target="_blank">
                 <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="1.05" y1="12" x2="7" y2="12"></line><line x1="17.01" y1="12" x2="22.96" y2="12"></line></svg>
@@ -425,20 +354,15 @@
 
     <script>
         // ============================================================
-        // Theme handling — 3-way cycle: light -> dark -> christmas
+        // Theme handling
         // ============================================================
         const termToggleButton = document.getElementById('term-theme-toggle');
         const termSunIcon = document.getElementById('term-sun-icon');
         const termMoonIcon = document.getElementById('term-moon-icon');
-        const termTreeIcon = document.getElementById('term-tree-icon');
 
         function updateIcons(theme) {
-            const effective = theme === 'system'
-                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-                : theme;
-            if (termSunIcon) termSunIcon.style.display = effective === 'light' ? 'block' : 'none';
-            if (termMoonIcon) termMoonIcon.style.display = effective === 'dark' ? 'block' : 'none';
-            if (termTreeIcon) termTreeIcon.style.display = effective === 'christmas' ? 'block' : 'none';
+            if (termSunIcon) termSunIcon.style.display = theme === 'light' ? 'block' : 'none';
+            if (termMoonIcon) termMoonIcon.style.display = theme === 'dark' ? 'block' : 'none';
         }
 
         function setTheme(theme) {
@@ -450,13 +374,11 @@
         if (termToggleButton) {
             termToggleButton.addEventListener('click', () => {
                 const current = document.documentElement.getAttribute('data-theme');
-                const order = ['light', 'dark', 'christmas'];
-                const idx = order.indexOf(current);
-                setTheme(order[(idx + 1) % order.length]);
+                setTheme(current === 'light' ? 'dark' : 'light');
             });
         }
 
-        updateIcons(localStorage.getItem('theme') || 'system');
+        updateIcons(document.documentElement.getAttribute('data-theme'));
 
         // ============================================================
         // Page behaviour (scroll-to-top, version, copy)
